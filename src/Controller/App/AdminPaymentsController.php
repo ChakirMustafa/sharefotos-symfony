@@ -41,6 +41,7 @@ final class AdminPaymentsController extends AbstractController
     public function index(): Response
     {
         return $this->render('page/app/admin/payments.html.twig', [
+            'grid' => 'two',
             'overview' => $this->payments->overview(),
         ]);
     }
@@ -55,6 +56,7 @@ final class AdminPaymentsController extends AbstractController
     public function revenue(): Response
     {
         return $this->render('page/app/admin/payments_revenue.html.twig', [
+            'grid' => 'two',
             'overview' => $this->payments->overview(),
         ]);
     }
@@ -76,6 +78,7 @@ final class AdminPaymentsController extends AbstractController
         $page = max(1, min(10000, (int) $request->query->get('page', '1')));
 
         return $this->render('page/app/admin/payments_subscribers.html.twig', [
+            'grid' => 'two',
             'list' => $this->payments->subscribers($filter, $q, $page),
             'filters' => Payments::SUB_FILTERS,
             'filter' => $filter,
@@ -102,6 +105,7 @@ final class AdminPaymentsController extends AbstractController
         $page = max(1, min(10000, (int) $request->query->get('page', '1')));
 
         return $this->render('page/app/admin/payments_invoices.html.twig', [
+            'grid' => 'two',
             'data' => $this->payments->invoices($filter, $q, $month, $page),
             'months' => $this->payments->invoiceMonths(),
             'filters' => Payments::INVOICE_FILTERS,
@@ -155,6 +159,6 @@ final class AdminPaymentsController extends AbstractController
             throw new NotFoundHttpException();
         }
 
-        return $this->render('page/app/admin/payments_customer.html.twig', $data);
+        return $this->render('page/app/admin/payments_customer.html.twig', ['grid' => 'two'] + $data);
     }
 }

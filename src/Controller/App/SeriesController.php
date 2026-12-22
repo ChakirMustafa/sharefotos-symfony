@@ -53,6 +53,7 @@ final class SeriesController extends AbstractController
         }
 
         return $this->render('page/app/series.html.twig', [
+            'grid' => 'two',
             'list' => $this->em->getRepository(SeriesEntity::class)->findBy(['user' => $me], ['createdAt' => 'DESC'], 20),
             'left' => $this->series->left($me),
             'maxPhotos' => (int) (AppExtension::FEATURES[AppExtension::planOf($me)]['series_photos'] ?? 0),
@@ -87,6 +88,7 @@ final class SeriesController extends AbstractController
         }
 
         return $this->render('page/app/series_show.html.twig', [
+            'grid' => 'two',
             's' => $s,
             'photos' => $photos,
             'uploaded' => $uploaded,

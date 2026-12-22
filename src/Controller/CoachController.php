@@ -91,6 +91,7 @@ final class CoachController extends AbstractController
         $usage = $this->usage->thisMonth($me);
 
         return $this->render('page/app/coach.html.twig', [
+            'grid' => 'two',
             'memory' => $this->coach->profile($me),
             'plan' => $plan,
             'extras' => null !== $plan ? $this->coach->extras($plan->getIssue(), $ctx->locale()) : null,
@@ -124,6 +125,7 @@ final class CoachController extends AbstractController
         }
 
         return $this->render('page/app/coach_analysis.html.twig', [
+            'grid' => 'two',
             'a' => $a,
             'exercises' => $this->em->getRepository(Exercise::class)->findBy(['analysis' => $a]),
             'chatLimit' => (int) (AppExtension::FEATURES[AppExtension::planOf($me)]['chat'] ?? 0),
@@ -310,6 +312,7 @@ final class CoachController extends AbstractController
         $response->setStatusCode($status);
 
         return $this->render('page/app/verify.html.twig', [
+            'grid' => 'two',
             'exercise' => $exercise,
             'error' => $error,
         ], $response);

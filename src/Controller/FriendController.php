@@ -43,6 +43,7 @@ final class FriendController extends AbstractController
         }
 
         return $this->render('page/app/friends.html.twig', [
+            'grid' => 'two',
             'tab' => $tab,
             'friends' => $friends->friends($me),
             'received' => $friends->requests($me, true),

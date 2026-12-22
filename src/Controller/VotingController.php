@@ -113,6 +113,7 @@ final class VotingController extends AbstractController
         $preselect = $request->query->get('photo');
 
         return $this->render('page/app/candidates_propose.html.twig', [
+            'grid' => 'two',
             'eligible' => $this->voting->eligiblePhotos($me),
             'mine' => $this->voting->proposedBy($me),
             'preselect' => \is_string($preselect) ? $preselect : null,

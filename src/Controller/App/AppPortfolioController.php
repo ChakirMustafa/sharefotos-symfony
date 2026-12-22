@@ -57,6 +57,7 @@ final class AppPortfolioController extends AbstractController
     {
         if (!$this->allowed($me)) {
             return $this->render('page/app/portfolio.html.twig', [
+                'grid' => 'two',
                 'locked' => true,
                 'photos' => [],
                 'limit' => 0,
@@ -64,6 +65,7 @@ final class AppPortfolioController extends AbstractController
         }
 
         return $this->render('page/app/portfolio.html.twig', [
+            'grid' => 'two',
             'locked' => false,
             'photos' => $this->publicPhotos($me),
             'limit' => $this->portfolio->limit($me),

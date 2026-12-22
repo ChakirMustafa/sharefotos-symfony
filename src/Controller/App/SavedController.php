@@ -51,6 +51,6 @@ final class SavedController extends AbstractController
                 <=> array_search($b->photo->getId()->toRfc4122(), $ids, true);
         });
 
-        return $this->render('page/app/saved.html.twig', ['items' => $items]);
+        return $this->render('page/app/saved.html.twig', ['grid' => 'two', 'items' => $items]);
     }
 }

@@ -45,7 +45,7 @@ final class AdminModerationController extends AbstractController
         $reports = $this->em->getRepository(Report::class)
             ->findBy(['status' => 'OPEN'], ['createdAt' => 'DESC']);
 
-        return $this->render('page/app/admin/moderation.html.twig', ['reports' => $reports]);
+        return $this->render('page/app/admin/moderation.html.twig', ['grid' => 'two', 'reports' => $reports]);
     }
 
     /** Nasconde il contenuto segnalato e chiude il report, oppure lo archivia. */

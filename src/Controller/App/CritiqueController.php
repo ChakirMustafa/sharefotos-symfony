@@ -49,6 +49,7 @@ final class CritiqueController extends AbstractController
         $me = $this->user($ctx);
 
         return $this->render('page/app/critique.html.twig', [
+            'grid' => 'two',
             'queue' => $this->critiques->queue($me),
             'mine' => $this->critiques->myRequests($me),
             'received' => $this->critiques->received($me),
@@ -99,6 +100,7 @@ final class CritiqueController extends AbstractController
     public function write(string $id, ViewContext $ctx): Response
     {
         return $this->render('page/app/critique_write.html.twig', [
+            'grid' => 'two',
             'req' => $this->openRequest($id),
             'form' => ['works' => '', 'tryNext' => ''],
             'error' => null,

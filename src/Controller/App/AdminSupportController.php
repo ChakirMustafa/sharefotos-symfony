@@ -105,6 +105,7 @@ final class AdminSupportController extends AbstractController
         }
 
         return $this->render('page/app/admin/support.html.twig', [
+            'grid' => 'two',
             'tickets' => $list,
             'counts' => $counts,
             'status' => $status,
@@ -139,6 +140,7 @@ final class AdminSupportController extends AbstractController
         ];
 
         return $this->render('page/app/admin/support_ticket.html.twig', [
+            'grid' => 'two',
             'ticket' => $ticket,
             'messages' => $this->support->messages($ticket, true),
             'admins' => $this->em->getRepository(User::class)->findBy(['role' => 'ADMIN'], ['name' => 'ASC']),

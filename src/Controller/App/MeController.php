@@ -75,6 +75,7 @@ final class MeController extends AbstractController
         usort($entries, static fn (array $a, array $b): int => $b['at'] <=> $a['at']);
 
         return $this->render('page/app/me.html.twig', [
+            'grid' => 'two',
             'photos' => $mine,
             'entries' => $entries,
             'reactions' => $reactions,

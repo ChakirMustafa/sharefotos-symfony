@@ -50,6 +50,7 @@ final class AppLightController extends AbstractController
         $active = $this->light->activeSpotlightOf($me);
 
         return $this->render('page/app/light.html.twig', [
+            'grid' => 'two',
             'streak' => $this->light->currentStreak($me),
             'missions' => $this->light->missions($me),
             'history' => $this->light->history($me),

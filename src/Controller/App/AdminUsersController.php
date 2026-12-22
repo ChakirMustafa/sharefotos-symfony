@@ -76,6 +76,7 @@ final class AdminUsersController extends AbstractController
         }
 
         return $this->render('page/app/admin/users.html.twig', [
+            'grid' => 'two',
             'users' => $users,
             'total' => $total,
             'q' => $q,
@@ -116,6 +117,7 @@ final class AdminUsersController extends AbstractController
             }
 
             return $this->render('page/app/admin/user.html.twig', [
+                'grid' => 'two',
                 'user' => $user,
                 'form' => $data,
                 'error' => $error,
@@ -124,6 +126,7 @@ final class AdminUsersController extends AbstractController
         }
 
         return $this->render('page/app/admin/user.html.twig', [
+            'grid' => 'two',
             'user' => $user,
             'form' => $this->formOf($user),
             'error' => null,

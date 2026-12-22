@@ -50,7 +50,7 @@ final class NotificationsController extends AbstractController
             $rows[] = ['n' => $n, 'href' => $this->href($n, $ctx->locale())];
         }
 
-        return $this->render('page/app/notifications.html.twig', ['rows' => $rows]);
+        return $this->render('page/app/notifications.html.twig', ['grid' => 'two', 'rows' => $rows]);
     }
 
     /**

@@ -120,7 +120,7 @@ final class AdminKpiController extends AbstractController
             ['kpi.welcomed', $pct($answered, $waitingPhotos), 'kpi.welcomed_sub', ['%n%' => $spotlights]],
         ];
 
-        return $this->render('page/app/admin/kpi.html.twig', ['tiles' => $tiles]);
+        return $this->render('page/app/admin/kpi.html.twig', ['grid' => 'two', 'tiles' => $tiles]);
     }
 
     /** Quanti utenti distinti hanno generato un evento con quel nome. */

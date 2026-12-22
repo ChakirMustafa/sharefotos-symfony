@@ -72,6 +72,7 @@ final class ChallengeController extends AbstractController
             ->findBy(['user' => $me], ['createdAt' => 'DESC'], 50);
 
         return $this->render('page/app/challenges.html.twig', [
+            'grid' => 'two',
             'active' => $this->challenges->active(),
             'next' => $this->challenges->next(),
             'mine' => $mine,

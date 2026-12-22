@@ -53,7 +53,7 @@ final class SupportAppController extends AbstractController
         $tickets = $this->em->getRepository(SupportTicket::class)
             ->findBy(['user' => $me], ['updatedAt' => 'DESC']);
 
-        return $this->render('page/app/support.html.twig', ['tickets' => $tickets]);
+        return $this->render('page/app/support.html.twig', ['grid' => 'two', 'tickets' => $tickets]);
     }
 
     /** Una richiesta con la sua conversazione, vista dal richiedente. */
