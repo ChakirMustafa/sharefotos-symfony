@@ -1,0 +1,1025 @@
+{
+  "regola-dei-terzi-e-oltre": {
+    "skill": "composizione",
+    "minutes": 6,
+    "it": {
+      "title": "Regola dei terzi (e quando romperla)",
+      "intro": "La regola dei terzi è il primo strumento compositivo che si impara. Serve a creare tensione e respiro, ma non è una legge: è un punto di partenza.",
+      "sections": [
+        {
+          "heading": "Come funziona",
+          "body": [
+            "Dividi il fotogramma con due linee orizzontali e due verticali equidistanti. I quattro punti di intersezione sono zone di forte attenzione visiva.",
+            "Posiziona il soggetto principale o l'elemento di contrasto vicino a uno di questi punti, e la linea dell'orizzonte su uno dei terzi, non al centro."
+          ]
+        },
+        {
+          "heading": "Quando romperla",
+          "body": [
+            "La composizione centrata funziona con soggetti simmetrici, riflessi e ritratti frontali molto intensi.",
+            "Se il soggetto è piccolo in un grande spazio vuoto, spingerlo verso il bordo può comunicare solitudine o movimento."
+          ]
+        }
+      ],
+      "exercise": "Fotografa lo stesso soggetto tre volte: sui terzi, perfettamente centrato e quasi sul bordo. Scrivi una riga su cosa comunica ciascuna versione."
+    },
+    "de": {
+      "title": "Drittelregel (und wann du sie brichst)",
+      "intro": "Die Drittelregel ist das erste Kompositionswerkzeug, das man lernt. Sie schafft Spannung und Raum, ist aber kein Gesetz, sondern ein Ausgangspunkt.",
+      "sections": [
+        {
+          "heading": "So funktioniert sie",
+          "body": [
+            "Teile das Bild mit zwei waagerechten und zwei senkrechten Linien in gleich große Felder. Die vier Schnittpunkte ziehen den Blick besonders stark an.",
+            "Platziere dein Hauptmotiv oder den stärksten Kontrast nahe an einem dieser Punkte und den Horizont auf einem Drittel, nicht in der Mitte."
+          ]
+        },
+        {
+          "heading": "Wann du sie brichst",
+          "body": [
+            "Mittige Kompositionen funktionieren bei symmetrischen Motiven, Spiegelungen und sehr intensiven frontalen Porträts.",
+            "Ist das Motiv klein in einem großen leeren Raum, kann es am Bildrand Einsamkeit oder Bewegung erzählen."
+          ]
+        }
+      ],
+      "exercise": "Fotografiere dasselbe Motiv dreimal: auf einem Drittel, genau mittig und fast am Rand. Schreib zu jeder Version einen Satz, was sie erzählt."
+    },
+    "en": {
+      "title": "Rule of thirds (and when to break it)",
+      "intro": "The rule of thirds is the first composition tool most people learn. It creates tension and breathing room, but it's a starting point, not a law.",
+      "sections": [
+        {
+          "heading": "How it works",
+          "body": [
+            "Split the frame with two horizontal and two vertical lines at equal distances. The four intersections are strong points of visual attention.",
+            "Place your main subject or strongest contrast near one of these points, and put the horizon on a third instead of in the middle."
+          ]
+        },
+        {
+          "heading": "When to break it",
+          "body": [
+            "Centred compositions work for symmetrical subjects, reflections and intense frontal portraits.",
+            "If the subject is small in a large empty space, pushing it towards the edge can express loneliness or movement."
+          ]
+        }
+      ],
+      "exercise": "Shoot the same subject three times: on a third, perfectly centred and almost at the edge. Write one line about what each version says."
+    },
+    "fr": {
+      "title": "La règle des tiers (et quand l'enfreindre)",
+      "intro": "La règle des tiers est le premier outil de composition que l'on apprend. Elle crée de la tension et de l'espace, mais c'est un point de départ, pas une loi.",
+      "sections": [
+        {
+          "heading": "Comment ça marche",
+          "body": [
+            "Divise le cadre avec deux lignes horizontales et deux lignes verticales à égale distance. Les quatre intersections attirent fortement le regard.",
+            "Place ton sujet principal ou le contraste le plus fort près de l'un de ces points, et l'horizon sur un tiers plutôt qu'au milieu."
+          ]
+        },
+        {
+          "heading": "Quand l'enfreindre",
+          "body": [
+            "Les compositions centrées fonctionnent pour les sujets symétriques, les reflets et les portraits frontaux intenses.",
+            "Si le sujet est petit dans un grand espace vide, le pousser vers le bord peut exprimer la solitude ou le mouvement."
+          ]
+        }
+      ],
+      "exercise": "Photographie le même sujet trois fois : sur un tiers, parfaitement centré et presque au bord. Écris une phrase sur ce que raconte chaque version."
+    },
+    "es": {
+      "title": "La regla de los tercios (y cuándo romperla)",
+      "intro": "La regla de los tercios es la primera herramienta de composición que se aprende. Crea tensión y aire, pero es un punto de partida, no una ley.",
+      "sections": [
+        {
+          "heading": "Cómo funciona",
+          "body": [
+            "Divide el encuadre con dos líneas horizontales y dos verticales a la misma distancia. Las cuatro intersecciones atraen mucho la mirada.",
+            "Coloca el sujeto principal o el contraste más fuerte cerca de uno de esos puntos, y el horizonte en un tercio en lugar de en el centro."
+          ]
+        },
+        {
+          "heading": "Cuándo romperla",
+          "body": [
+            "Las composiciones centradas funcionan con sujetos simétricos, reflejos y retratos frontales intensos.",
+            "Si el sujeto es pequeño en un gran espacio vacío, llevarlo hacia el borde puede expresar soledad o movimiento."
+          ]
+        }
+      ],
+      "exercise": "Fotografía el mismo sujeto tres veces: en un tercio, perfectamente centrado y casi en el borde. Escribe una frase sobre lo que cuenta cada versión."
+    },
+    "nl": {
+      "title": "De regel van derden (en wanneer je hem breekt)",
+      "intro": "De regel van derden is het eerste compositie-instrument dat de meeste mensen leren. Hij zorgt voor spanning en ruimte, maar het is een startpunt, geen wet.",
+      "sections": [
+        {
+          "heading": "Zo werkt het",
+          "body": [
+            "Verdeel het beeld met twee horizontale en twee verticale lijnen op gelijke afstand. De vier snijpunten trekken de blik sterk aan.",
+            "Zet je hoofdonderwerp of het sterkste contrast bij een van die punten, en de horizon op een derde in plaats van in het midden."
+          ]
+        },
+        {
+          "heading": "Wanneer je hem breekt",
+          "body": [
+            "Gecentreerde composities werken bij symmetrische onderwerpen, reflecties en intense frontale portretten.",
+            "Is het onderwerp klein in een grote lege ruimte, dan kan het aan de rand eenzaamheid of beweging uitdrukken."
+          ]
+        }
+      ],
+      "exercise": "Fotografeer hetzelfde onderwerp drie keer: op een derde, precies in het midden en bijna aan de rand. Schrijf bij elke versie één zin over wat ze vertelt."
+    },
+    "pl": {
+      "title": "Zasada trójpodziału (i kiedy ją łamać)",
+      "intro": "Zasada trójpodziału to pierwsze narzędzie kompozycji, jakiego uczy się większość osób. Tworzy napięcie i przestrzeń, ale to punkt wyjścia, a nie prawo.",
+      "sections": [
+        {
+          "heading": "Jak to działa",
+          "body": [
+            "Podziel kadr dwiema poziomymi i dwiema pionowymi liniami w równych odstępach. Cztery punkty przecięcia to miejsca silnej uwagi wzrokowej.",
+            "Umieść główny motyw lub najsilniejszy kontrast blisko jednego z tych punktów, a horyzont na linii trójpodziału zamiast pośrodku."
+          ]
+        },
+        {
+          "heading": "Kiedy ją łamać",
+          "body": [
+            "Kompozycje centralne sprawdzają się przy symetrycznych motywach, odbiciach i intensywnych portretach en face.",
+            "Jeśli motyw jest mały w dużej, pustej przestrzeni, przesunięcie go ku krawędzi może wyrazić samotność lub ruch."
+          ]
+        }
+      ],
+      "exercise": "Sfotografuj ten sam motyw trzy razy: na linii trójpodziału, idealnie pośrodku i niemal przy krawędzi. Napisz jedno zdanie o tym, co mówi każda wersja."
+    },
+    "pt": {
+      "title": "Regra dos terços (e quando a quebrar)",
+      "intro": "A regra dos terços é a primeira ferramenta de composição que a maioria aprende. Cria tensão e espaço para respirar, mas é um ponto de partida, não uma lei.",
+      "sections": [
+        {
+          "heading": "Como funciona",
+          "body": [
+            "Divide o enquadramento com duas linhas horizontais e duas verticais à mesma distância. As quatro interseções são pontos fortes de atenção visual.",
+            "Coloca o motivo principal ou o contraste mais forte perto de um destes pontos, e o horizonte num terço em vez de no meio."
+          ]
+        },
+        {
+          "heading": "Quando a quebrar",
+          "body": [
+            "Composições centradas funcionam com motivos simétricos, reflexos e retratos frontais intensos.",
+            "Se o motivo for pequeno num grande espaço vazio, empurrá-lo para a margem pode exprimir solidão ou movimento."
+          ]
+        }
+      ],
+      "exercise": "Fotografa o mesmo motivo três vezes: num terço, perfeitamente centrado e quase na margem. Escreve uma linha sobre o que diz cada versão."
+    },
+    "ar": {
+      "title": "قاعدة الأثلاث (ومتى تكسرها)",
+      "intro": "قاعدة الأثلاث هي أول أداة تكوين يتعلمها معظم الناس. تخلق توترًا ومساحة للتنفس، لكنها نقطة انطلاق وليست قانونًا.",
+      "sections": [
+        {
+          "heading": "كيف تعمل",
+          "body": [
+            "قسّم الإطار بخطين أفقيين وخطين عموديين على مسافات متساوية. نقاط التقاطع الأربع هي مواضع جذب قوية للنظر.",
+            "ضع موضوعك الرئيسي أو أقوى تباين قرب إحدى هذه النقاط، واجعل الأفق على خط ثلث بدل المنتصف."
+          ]
+        },
+        {
+          "heading": "متى تكسرها",
+          "body": [
+            "التكوينات المركزية تنجح مع المواضيع المتناظرة والانعكاسات والبورتريهات الأمامية القوية.",
+            "إذا كان الموضوع صغيرًا في مساحة فارغة كبيرة، فإن دفعه نحو الحافة قد يعبّر عن الوحدة أو الحركة."
+          ]
+        }
+      ],
+      "exercise": "صوّر الموضوع نفسه ثلاث مرات: على خط ثلث، وفي المنتصف تمامًا، وقرب الحافة تقريبًا. اكتب سطرًا عمّا تقوله كل نسخة."
+    }
+  },
+  "leggere-la-luce": {
+    "skill": "luce",
+    "minutes": 8,
+    "it": {
+      "title": "Leggere la luce: direzione, qualità, colore",
+      "intro": "La luce non è solo 'tanta' o 'poca'. Ha una direzione, una qualità (dura o morbida) e un colore. Imparare a vederla cambia ogni scatto.",
+      "sections": [
+        {
+          "heading": "Direzione",
+          "body": [
+            "Frontale: appiattisce e mostra i dettagli. Laterale: scolpisce volumi e texture. Controluce: crea silhouette e bordi luminosi.",
+            "Prima di scattare, osserva dove cadono le ombre: ti dicono da dove arriva la luce."
+          ]
+        },
+        {
+          "heading": "Qualità e colore",
+          "body": [
+            "Una sorgente piccola e lontana (sole a mezzogiorno) dà ombre nette; una grande e vicina (cielo coperto, finestra) le ammorbidisce.",
+            "All'ora d'oro la luce è calda e radente; all'ora blu è fredda e uniforme. Il bilanciamento del bianco può assecondare o correggere questi toni."
+          ]
+        }
+      ],
+      "exercise": "Scegli una finestra di casa e fotografa un oggetto alle 9, alle 13 e alle 17. Confronta ombre e colori."
+    },
+    "de": {
+      "title": "Licht lesen: Richtung, Qualität, Farbe",
+      "intro": "Licht ist nicht nur 'viel' oder 'wenig'. Es hat eine Richtung, eine Qualität (hart oder weich) und eine Farbe. Wer es sehen lernt, verändert jedes Foto.",
+      "sections": [
+        {
+          "heading": "Richtung",
+          "body": [
+            "Frontlicht macht flach und zeigt Details. Seitenlicht modelliert Volumen und Texturen. Gegenlicht erzeugt Silhouetten und leuchtende Kanten.",
+            "Schau vor dem Auslösen, wohin die Schatten fallen: Sie verraten dir, woher das Licht kommt."
+          ]
+        },
+        {
+          "heading": "Qualität und Farbe",
+          "body": [
+            "Eine kleine, weit entfernte Lichtquelle (Mittagssonne) macht harte Schatten, eine große, nahe (bewölkter Himmel, Fenster) macht sie weich.",
+            "In der goldenen Stunde ist das Licht warm und flach, in der blauen Stunde kühl und gleichmäßig. Der Weißabgleich kann das betonen oder korrigieren."
+          ]
+        }
+      ],
+      "exercise": "Fotografiere an einem Fenster zu Hause einen Gegenstand um 9, 13 und 17 Uhr. Vergleiche Schatten und Farben."
+    },
+    "en": {
+      "title": "Reading light: direction, quality, colour",
+      "intro": "Light isn't just 'a lot' or 'a little'. It has direction, quality (hard or soft) and colour. Learning to see it changes every shot.",
+      "sections": [
+        {
+          "heading": "Direction",
+          "body": [
+            "Front light flattens and shows detail. Side light sculpts volume and texture. Backlight creates silhouettes and glowing edges.",
+            "Before you shoot, look at where the shadows fall: they tell you where the light comes from."
+          ]
+        },
+        {
+          "heading": "Quality and colour",
+          "body": [
+            "A small, distant source (midday sun) gives hard shadows; a large, close one (overcast sky, window) softens them.",
+            "Golden hour light is warm and low; blue hour light is cool and even. White balance can embrace or correct these tones."
+          ]
+        }
+      ],
+      "exercise": "Pick a window at home and photograph an object at 9am, 1pm and 5pm. Compare shadows and colours."
+    },
+    "fr": {
+      "title": "Lire la lumière : direction, qualité, couleur",
+      "intro": "La lumière n'est pas seulement « beaucoup » ou « peu ». Elle a une direction, une qualité (dure ou douce) et une couleur. Apprendre à la voir change chaque photo.",
+      "sections": [
+        {
+          "heading": "Direction",
+          "body": [
+            "La lumière de face aplatit et montre les détails. La lumière latérale sculpte les volumes et les textures. Le contre-jour crée des silhouettes et des contours lumineux.",
+            "Avant de déclencher, regarde où tombent les ombres : elles te disent d'où vient la lumière."
+          ]
+        },
+        {
+          "heading": "Qualité et couleur",
+          "body": [
+            "Une source petite et lointaine (soleil de midi) donne des ombres dures ; une source grande et proche (ciel couvert, fenêtre) les adoucit.",
+            "À l'heure dorée la lumière est chaude et basse ; à l'heure bleue elle est froide et uniforme. La balance des blancs peut accentuer ou corriger ces tons."
+          ]
+        }
+      ],
+      "exercise": "Choisis une fenêtre chez toi et photographie un objet à 9 h, 13 h et 17 h. Compare les ombres et les couleurs."
+    },
+    "es": {
+      "title": "Leer la luz: dirección, calidad, color",
+      "intro": "La luz no es solo «mucha» o «poca». Tiene dirección, calidad (dura o suave) y color. Aprender a verla cambia cada foto.",
+      "sections": [
+        {
+          "heading": "Dirección",
+          "body": [
+            "La luz frontal aplana y muestra detalles. La luz lateral modela volúmenes y texturas. El contraluz crea siluetas y bordes luminosos.",
+            "Antes de disparar, mira dónde caen las sombras: te dicen de dónde viene la luz."
+          ]
+        },
+        {
+          "heading": "Calidad y color",
+          "body": [
+            "Una fuente pequeña y lejana (sol de mediodía) da sombras duras; una grande y cercana (cielo nublado, ventana) las suaviza.",
+            "En la hora dorada la luz es cálida y baja; en la hora azul es fría y uniforme. El balance de blancos puede acentuar o corregir esos tonos."
+          ]
+        }
+      ],
+      "exercise": "Elige una ventana en casa y fotografía un objeto a las 9, a las 13 y a las 17. Compara sombras y colores."
+    },
+    "nl": {
+      "title": "Licht lezen: richting, kwaliteit, kleur",
+      "intro": "Licht is niet alleen 'veel' of 'weinig'. Het heeft een richting, een kwaliteit (hard of zacht) en een kleur. Wie het leert zien, verandert elke foto.",
+      "sections": [
+        {
+          "heading": "Richting",
+          "body": [
+            "Frontaal licht maakt plat en toont details. Zijlicht boetseert volume en textuur. Tegenlicht maakt silhouetten en oplichtende randen.",
+            "Kijk voor je afdrukt waar de schaduwen vallen: ze vertellen waar het licht vandaan komt."
+          ]
+        },
+        {
+          "heading": "Kwaliteit en kleur",
+          "body": [
+            "Een kleine, verre lichtbron (middagzon) geeft harde schaduwen; een grote, dichtbije (bewolkte lucht, raam) maakt ze zacht.",
+            "Tijdens het gouden uur is het licht warm en laag, tijdens het blauwe uur koel en gelijkmatig. De witbalans kan die tinten versterken of corrigeren."
+          ]
+        }
+      ],
+      "exercise": "Kies thuis een raam en fotografeer een voorwerp om 9, 13 en 17 uur. Vergelijk schaduwen en kleuren."
+    },
+    "pl": {
+      "title": "Czytanie światła: kierunek, jakość, kolor",
+      "intro": "Światło to nie tylko „dużo” czy „mało”. Ma kierunek, jakość (twarde lub miękkie) i kolor. Nauczenie się go widzieć zmienia każde zdjęcie.",
+      "sections": [
+        {
+          "heading": "Kierunek",
+          "body": [
+            "Światło z przodu spłaszcza i pokazuje szczegóły. Boczne modeluje bryłę i fakturę. Światło z tyłu tworzy sylwetki i świetliste krawędzie.",
+            "Zanim zrobisz zdjęcie, spójrz, gdzie padają cienie: powiedzą ci, skąd pada światło."
+          ]
+        },
+        {
+          "heading": "Jakość i kolor",
+          "body": [
+            "Małe, odległe źródło (słońce w południe) daje twarde cienie; duże i bliskie (zachmurzone niebo, okno) je zmiękcza.",
+            "Światło złotej godziny jest ciepłe i niskie; niebieskiej godziny – chłodne i równe. Balans bieli może te tony podkreślić lub skorygować."
+          ]
+        }
+      ],
+      "exercise": "Wybierz okno w domu i sfotografuj przedmiot o 9:00, 13:00 i 17:00. Porównaj cienie i kolory."
+    },
+    "pt": {
+      "title": "Ler a luz: direção, qualidade, cor",
+      "intro": "A luz não é só 'muita' ou 'pouca'. Tem direção, qualidade (dura ou suave) e cor. Aprender a vê-la muda cada foto.",
+      "sections": [
+        {
+          "heading": "Direção",
+          "body": [
+            "A luz frontal achata e mostra detalhe. A luz lateral esculpe volume e textura. A contraluz cria silhuetas e contornos luminosos.",
+            "Antes de disparar, vê para onde caem as sombras: dizem-te de onde vem a luz."
+          ]
+        },
+        {
+          "heading": "Qualidade e cor",
+          "body": [
+            "Uma fonte pequena e distante (sol do meio-dia) dá sombras duras; uma grande e próxima (céu encoberto, janela) suaviza-as.",
+            "A luz da hora dourada é quente e baixa; a da hora azul é fria e uniforme. O equilíbrio de brancos pode acentuar ou corrigir estes tons."
+          ]
+        }
+      ],
+      "exercise": "Escolhe uma janela em casa e fotografa um objeto às 9h, 13h e 17h. Compara sombras e cores."
+    },
+    "ar": {
+      "title": "قراءة الضوء: الاتجاه والجودة واللون",
+      "intro": "الضوء ليس مجرد «كثير» أو «قليل». له اتجاه وجودة (حاد أو ناعم) ولون. تعلّم رؤيته يغيّر كل لقطة.",
+      "sections": [
+        {
+          "heading": "الاتجاه",
+          "body": [
+            "الضوء الأمامي يسطّح الصورة ويُظهر التفاصيل. الضوء الجانبي ينحت الحجم والملمس. الضوء الخلفي يصنع ظلالًا داكنة وحواف مضيئة.",
+            "قبل التصوير، انظر أين تسقط الظلال: فهي تخبرك من أين يأتي الضوء."
+          ]
+        },
+        {
+          "heading": "الجودة واللون",
+          "body": [
+            "مصدر صغير وبعيد (شمس الظهيرة) يعطي ظلالًا حادة؛ ومصدر كبير وقريب (سماء غائمة، نافذة) يليّنها.",
+            "ضوء الساعة الذهبية دافئ ومنخفض؛ وضوء الساعة الزرقاء بارد ومتجانس. يمكن لتوازن الأبيض أن يبرز هذه الدرجات أو يصححها."
+          ]
+        }
+      ],
+      "exercise": "اختر نافذة في المنزل وصوّر غرضًا في التاسعة صباحًا والواحدة ظهرًا والخامسة مساءً. قارن الظلال والألوان."
+    }
+  },
+  "esposizione-senza-paura": {
+    "skill": "tecnica",
+    "minutes": 7,
+    "it": {
+      "title": "Esposizione senza paura",
+      "intro": "Tempo, diaframma e ISO sono tre leve che regolano la stessa cosa: quanta luce arriva al sensore. Ognuna ha un effetto creativo diverso.",
+      "sections": [
+        {
+          "heading": "Il triangolo",
+          "body": [
+            "Diaframma: controlla la profondità di campo. Tempo: congela o mostra il movimento. ISO: amplifica il segnale, con più rumore.",
+            "Usa la priorità di diaframma (A/Av) quando conta lo sfocato, la priorità di tempi (S/Tv) quando conta il movimento."
+          ]
+        },
+        {
+          "heading": "Leggere l'istogramma",
+          "body": [
+            "Un istogramma schiacciato a destra indica alte luci bruciate; a sinistra, ombre chiuse.",
+            "Nelle scene contrastate proteggi le alte luci: le ombre si recuperano più facilmente in post-produzione."
+          ]
+        }
+      ],
+      "exercise": "Fotografa una scena in movimento (traffico, acqua) a 1/1000, 1/60 e 1/4 di secondo, compensando con diaframma e ISO."
+    },
+    "de": {
+      "title": "Belichtung ohne Angst",
+      "intro": "Verschlusszeit, Blende und ISO sind drei Regler für dieselbe Sache: wie viel Licht auf den Sensor fällt. Jeder hat eine eigene kreative Wirkung.",
+      "sections": [
+        {
+          "heading": "Das Dreieck",
+          "body": [
+            "Die Blende steuert die Schärfentiefe, die Zeit friert Bewegung ein oder zeigt sie, ISO verstärkt das Signal, mit mehr Rauschen.",
+            "Nutze Zeitautomatik (A/Av), wenn die Unschärfe zählt, und Blendenautomatik (S/Tv), wenn Bewegung zählt."
+          ]
+        },
+        {
+          "heading": "Das Histogramm lesen",
+          "body": [
+            "Ein nach rechts gedrücktes Histogramm heißt ausgefressene Lichter, nach links abgesoffene Schatten.",
+            "Bei hohem Kontrast schütze die Lichter: Schatten lassen sich in der Bearbeitung leichter retten."
+          ]
+        }
+      ],
+      "exercise": "Fotografiere eine Szene mit Bewegung (Verkehr, Wasser) mit 1/1000, 1/60 und 1/4 Sekunde und gleiche mit Blende und ISO aus."
+    },
+    "en": {
+      "title": "Exposure without fear",
+      "intro": "Shutter speed, aperture and ISO are three levers for the same thing: how much light reaches the sensor. Each one has its own creative effect.",
+      "sections": [
+        {
+          "heading": "The triangle",
+          "body": [
+            "Aperture controls depth of field, shutter speed freezes or shows motion, ISO amplifies the signal with more noise.",
+            "Use aperture priority (A/Av) when blur matters, shutter priority (S/Tv) when motion matters."
+          ]
+        },
+        {
+          "heading": "Reading the histogram",
+          "body": [
+            "A histogram pushed to the right means blown highlights; to the left, crushed shadows.",
+            "In high-contrast scenes protect the highlights: shadows are easier to recover in editing."
+          ]
+        }
+      ],
+      "exercise": "Shoot a moving scene (traffic, water) at 1/1000, 1/60 and 1/4 of a second, compensating with aperture and ISO."
+    },
+    "fr": {
+      "title": "L'exposition sans peur",
+      "intro": "Vitesse, ouverture et ISO sont trois réglages pour la même chose : la quantité de lumière qui atteint le capteur. Chacun a son propre effet créatif.",
+      "sections": [
+        {
+          "heading": "Le triangle",
+          "body": [
+            "L'ouverture contrôle la profondeur de champ, la vitesse fige ou montre le mouvement, l'ISO amplifie le signal avec plus de bruit.",
+            "Utilise la priorité à l'ouverture (A/Av) quand le flou compte, la priorité à la vitesse (S/Tv) quand le mouvement compte."
+          ]
+        },
+        {
+          "heading": "Lire l'histogramme",
+          "body": [
+            "Un histogramme poussé vers la droite signifie des hautes lumières brûlées ; vers la gauche, des ombres bouchées.",
+            "Dans les scènes très contrastées, protège les hautes lumières : les ombres se récupèrent plus facilement en retouche."
+          ]
+        }
+      ],
+      "exercise": "Photographie une scène en mouvement (circulation, eau) à 1/1000, 1/60 et 1/4 s, en compensant avec l'ouverture et l'ISO."
+    },
+    "es": {
+      "title": "Exposición sin miedo",
+      "intro": "Velocidad, diafragma e ISO son tres mandos para lo mismo: cuánta luz llega al sensor. Cada uno tiene su propio efecto creativo.",
+      "sections": [
+        {
+          "heading": "El triángulo",
+          "body": [
+            "El diafragma controla la profundidad de campo, la velocidad congela o muestra el movimiento, el ISO amplifica la señal con más ruido.",
+            "Usa prioridad de apertura (A/Av) cuando importa el desenfoque y prioridad de velocidad (S/Tv) cuando importa el movimiento."
+          ]
+        },
+        {
+          "heading": "Leer el histograma",
+          "body": [
+            "Un histograma pegado a la derecha significa altas luces quemadas; a la izquierda, sombras empastadas.",
+            "En escenas con mucho contraste protege las altas luces: las sombras se recuperan más fácilmente en la edición."
+          ]
+        }
+      ],
+      "exercise": "Fotografía una escena con movimiento (tráfico, agua) a 1/1000, 1/60 y 1/4 s, compensando con diafragma e ISO."
+    },
+    "nl": {
+      "title": "Belichting zonder angst",
+      "intro": "Sluitertijd, diafragma en ISO zijn drie knoppen voor hetzelfde: hoeveel licht er op de sensor valt. Elk heeft een eigen creatief effect.",
+      "sections": [
+        {
+          "heading": "De driehoek",
+          "body": [
+            "Het diafragma bepaalt de scherptediepte, de sluitertijd bevriest beweging of laat haar zien, ISO versterkt het signaal met meer ruis.",
+            "Gebruik diafragmavoorkeur (A/Av) als onscherpte telt, sluitervoorkeur (S/Tv) als beweging telt."
+          ]
+        },
+        {
+          "heading": "Het histogram lezen",
+          "body": [
+            "Een histogram tegen de rechterkant betekent uitgebeten hooglichten; tegen de linkerkant dichtgelopen schaduwen.",
+            "Bescherm bij veel contrast de hooglichten: schaduwen zijn bij het bewerken makkelijker te redden."
+          ]
+        }
+      ],
+      "exercise": "Fotografeer een bewegende scène (verkeer, water) met 1/1000, 1/60 en 1/4 seconde en compenseer met diafragma en ISO."
+    },
+    "pl": {
+      "title": "Ekspozycja bez strachu",
+      "intro": "Czas naświetlania, przysłona i ISO to trzy dźwignie tej samej rzeczy: ile światła dociera do matrycy. Każda ma własny efekt twórczy.",
+      "sections": [
+        {
+          "heading": "Trójkąt",
+          "body": [
+            "Przysłona decyduje o głębi ostrości, czas zamraża lub pokazuje ruch, ISO wzmacnia sygnał kosztem szumu.",
+            "Używaj preselekcji przysłony (A/Av), gdy liczy się rozmycie, a preselekcji czasu (S/Tv), gdy liczy się ruch."
+          ]
+        },
+        {
+          "heading": "Czytanie histogramu",
+          "body": [
+            "Histogram przesunięty w prawo oznacza przepalone światła; w lewo – zatopione cienie.",
+            "W scenach o wysokim kontraście chroń jasne partie: cienie łatwiej odzyskać w obróbce."
+          ]
+        }
+      ],
+      "exercise": "Sfotografuj ruchomą scenę (ruch uliczny, wodę) przy 1/1000, 1/60 i 1/4 sekundy, kompensując przysłoną i ISO."
+    },
+    "pt": {
+      "title": "Exposição sem medo",
+      "intro": "Velocidade, abertura e ISO são três alavancas para a mesma coisa: quanta luz chega ao sensor. Cada uma tem o seu efeito criativo.",
+      "sections": [
+        {
+          "heading": "O triângulo",
+          "body": [
+            "A abertura controla a profundidade de campo, a velocidade congela ou mostra o movimento, o ISO amplifica o sinal com mais ruído.",
+            "Usa prioridade à abertura (A/Av) quando o desfoque importa e prioridade à velocidade (S/Tv) quando o movimento importa."
+          ]
+        },
+        {
+          "heading": "Ler o histograma",
+          "body": [
+            "Um histograma encostado à direita significa altas luzes queimadas; à esquerda, sombras empastadas.",
+            "Em cenas de alto contraste protege as altas luzes: as sombras recuperam-se mais facilmente na edição."
+          ]
+        }
+      ],
+      "exercise": "Fotografa uma cena em movimento (trânsito, água) a 1/1000, 1/60 e 1/4 de segundo, compensando com abertura e ISO."
+    },
+    "ar": {
+      "title": "التعريض بلا خوف",
+      "intro": "سرعة الغالق والفتحة وISO ثلاث روافع للشيء نفسه: كمية الضوء التي تصل إلى المستشعر. لكل منها أثر إبداعي خاص.",
+      "sections": [
+        {
+          "heading": "المثلث",
+          "body": [
+            "الفتحة تتحكم في عمق الميدان، والغالق يجمّد الحركة أو يُظهرها، وISO يضخّم الإشارة مع تشويش أكثر.",
+            "استخدم أولوية الفتحة (A/Av) عندما يهم التمويه، وأولوية الغالق (S/Tv) عندما تهم الحركة."
+          ]
+        },
+        {
+          "heading": "قراءة المدرج التكراري",
+          "body": [
+            "المدرج المدفوع إلى اليمين يعني إضاءات محترقة؛ وإلى اليسار ظلالًا مطموسة.",
+            "في المشاهد عالية التباين احمِ الإضاءات العالية: الظلال أسهل في الاسترجاع عند التعديل."
+          ]
+        }
+      ],
+      "exercise": "صوّر مشهدًا متحركًا (مرور، ماء) عند 1/1000 و1/60 و1/4 من الثانية، معوّضًا بالفتحة وISO."
+    }
+  },
+  "linee-guida-e-profondita": {
+    "skill": "composizione",
+    "minutes": 5,
+    "it": {
+      "title": "Linee guida e profondità",
+      "intro": "Strade, ringhiere, fiumi e ombre possono guidare lo sguardo verso il soggetto e dare profondità a un'immagine bidimensionale.",
+      "sections": [
+        {
+          "heading": "Primo piano, piano medio, sfondo",
+          "body": [
+            "Nei paesaggi, includere un elemento in primo piano crea scala e invita a entrare nella scena.",
+            "Abbassati: cambiare l'altezza della fotocamera di 50 cm trasforma il rapporto tra i piani."
+          ]
+        }
+      ],
+      "exercise": "Trova tre tipi di linee (diagonale, curva a S, convergente) e costruisci uno scatto attorno a ciascuna."
+    },
+    "de": {
+      "title": "Führungslinien und Tiefe",
+      "intro": "Straßen, Geländer, Flüsse und Schatten können den Blick zum Motiv führen und einem flachen Bild Tiefe geben.",
+      "sections": [
+        {
+          "heading": "Vordergrund, Mittelgrund, Hintergrund",
+          "body": [
+            "Ein Element im Vordergrund gibt Landschaften Maßstab und lädt ein, ins Bild einzutreten.",
+            "Geh in die Knie: 50 Zentimeter tiefer verändert das Verhältnis zwischen den Ebenen komplett."
+          ]
+        }
+      ],
+      "exercise": "Finde drei Arten von Linien (diagonal, S-Kurve, fluchtend) und baue um jede ein Foto."
+    },
+    "en": {
+      "title": "Leading lines and depth",
+      "intro": "Roads, railings, rivers and shadows can guide the eye to the subject and give depth to a flat image.",
+      "sections": [
+        {
+          "heading": "Foreground, middle ground, background",
+          "body": [
+            "In landscapes, a foreground element adds scale and invites the viewer into the scene.",
+            "Get low: changing camera height by 50 cm transforms the relationship between layers."
+          ]
+        }
+      ],
+      "exercise": "Find three kinds of lines (diagonal, S-curve, converging) and build a shot around each one."
+    },
+    "fr": {
+      "title": "Lignes directrices et profondeur",
+      "intro": "Routes, rambardes, rivières et ombres peuvent guider le regard vers le sujet et donner de la profondeur à une image plate.",
+      "sections": [
+        {
+          "heading": "Premier plan, plan moyen, arrière-plan",
+          "body": [
+            "En paysage, un élément au premier plan donne l'échelle et invite à entrer dans la scène.",
+            "Baisse-toi : changer la hauteur de l'appareil de 50 cm transforme le rapport entre les plans."
+          ]
+        }
+      ],
+      "exercise": "Trouve trois types de lignes (diagonale, courbe en S, fuyantes) et construis une photo autour de chacune."
+    },
+    "es": {
+      "title": "Líneas guía y profundidad",
+      "intro": "Carreteras, barandillas, ríos y sombras pueden guiar la mirada hacia el sujeto y dar profundidad a una imagen plana.",
+      "sections": [
+        {
+          "heading": "Primer plano, plano medio, fondo",
+          "body": [
+            "En paisaje, un elemento en primer plano da escala e invita a entrar en la escena.",
+            "Agáchate: cambiar la altura de la cámara 50 cm transforma la relación entre los planos."
+          ]
+        }
+      ],
+      "exercise": "Encuentra tres tipos de líneas (diagonal, curva en S, fugantes) y construye una foto alrededor de cada una."
+    },
+    "nl": {
+      "title": "Leidende lijnen en diepte",
+      "intro": "Wegen, leuningen, rivieren en schaduwen kunnen de blik naar het onderwerp leiden en een plat beeld diepte geven.",
+      "sections": [
+        {
+          "heading": "Voorgrond, middengrond, achtergrond",
+          "body": [
+            "In landschappen geeft een element op de voorgrond schaal en nodigt het uit om de scène binnen te stappen.",
+            "Ga door je knieën: 50 cm lager verandert de verhouding tussen de lagen volledig."
+          ]
+        }
+      ],
+      "exercise": "Zoek drie soorten lijnen (diagonaal, S-curve, convergerend) en bouw rond elk een foto."
+    },
+    "pl": {
+      "title": "Linie prowadzące i głębia",
+      "intro": "Drogi, poręcze, rzeki i cienie mogą prowadzić wzrok do motywu i nadawać głębię płaskiemu obrazowi.",
+      "sections": [
+        {
+          "heading": "Pierwszy plan, plan środkowy, tło",
+          "body": [
+            "W krajobrazie element na pierwszym planie dodaje skali i zaprasza widza do sceny.",
+            "Zejdź nisko: zmiana wysokości aparatu o 50 cm zmienia relacje między planami."
+          ]
+        }
+      ],
+      "exercise": "Znajdź trzy rodzaje linii (ukośną, krzywą S, zbieżne) i zbuduj zdjęcie wokół każdej z nich."
+    },
+    "pt": {
+      "title": "Linhas condutoras e profundidade",
+      "intro": "Estradas, corrimãos, rios e sombras podem guiar o olhar até ao motivo e dar profundidade a uma imagem plana.",
+      "sections": [
+        {
+          "heading": "Primeiro plano, plano médio, fundo",
+          "body": [
+            "Em paisagem, um elemento em primeiro plano dá escala e convida quem vê a entrar na cena.",
+            "Baixa-te: mudar a altura da câmara 50 cm transforma a relação entre os planos."
+          ]
+        }
+      ],
+      "exercise": "Encontra três tipos de linhas (diagonal, curva em S, convergentes) e constrói uma foto à volta de cada uma."
+    },
+    "ar": {
+      "title": "الخطوط الموجِّهة والعمق",
+      "intro": "الطرق والدرابزين والأنهار والظلال يمكن أن تقود العين إلى الموضوع وتمنح الصورة المسطحة عمقًا.",
+      "sections": [
+        {
+          "heading": "المقدمة والوسط والخلفية",
+          "body": [
+            "في المناظر الطبيعية، عنصر في المقدمة يضيف مقياسًا ويدعو المشاهد إلى المشهد.",
+            "انخفض: تغيير ارتفاع الكاميرا بمقدار 50 سم يغيّر العلاقة بين الطبقات."
+          ]
+        }
+      ],
+      "exercise": "ابحث عن ثلاثة أنواع من الخطوط (قطري، منحنى S، متقارب) وابنِ لقطة حول كل منها."
+    }
+  },
+  "creare-impatto": {
+    "skill": "impatto",
+    "minutes": 6,
+    "it": {
+      "title": "Creare impatto: semplificare",
+      "intro": "Le foto che colpiscono di più spesso contengono meno elementi. L'impatto nasce da un'idea chiara, non da una scena affollata.",
+      "sections": [
+        {
+          "heading": "Togliere invece di aggiungere",
+          "body": [
+            "Chiediti: qual è il soggetto? Tutto ciò che non lo sostiene distrae.",
+            "Avvicinati, cambia angolazione o usa uno sfondo neutro per isolare il soggetto."
+          ]
+        },
+        {
+          "heading": "Contrasto di idee",
+          "body": [
+            "Grande/piccolo, luce/ombra, vecchio/nuovo, statico/in movimento: i contrasti creano storie in un solo fotogramma."
+          ]
+        }
+      ],
+      "exercise": "Fai 10 scatti di una scena complessa, togliendo un elemento a ogni scatto finché resta solo l'essenziale."
+    },
+    "de": {
+      "title": "Wirkung erzeugen: weglassen",
+      "intro": "Die stärksten Fotos enthalten oft weniger Elemente. Wirkung entsteht aus einer klaren Idee, nicht aus einer vollen Szene.",
+      "sections": [
+        {
+          "heading": "Weglassen statt hinzufügen",
+          "body": [
+            "Frag dich: Was ist das Motiv? Alles, was es nicht unterstützt, lenkt ab.",
+            "Geh näher ran, wechsle den Blickwinkel oder nutze einen ruhigen Hintergrund, um das Motiv freizustellen."
+          ]
+        },
+        {
+          "heading": "Kontraste von Ideen",
+          "body": [
+            "Groß/klein, Licht/Schatten, alt/neu, ruhig/bewegt: Kontraste erzählen Geschichten in einem einzigen Bild."
+          ]
+        }
+      ],
+      "exercise": "Mach 10 Fotos einer vollen Szene und lass bei jedem ein Element weg, bis nur das Wesentliche bleibt."
+    },
+    "en": {
+      "title": "Creating impact: simplify",
+      "intro": "The photos that hit hardest often contain fewer elements. Impact comes from a clear idea, not a crowded scene.",
+      "sections": [
+        {
+          "heading": "Remove instead of add",
+          "body": [
+            "Ask yourself: what is the subject? Anything that doesn't support it is a distraction.",
+            "Get closer, change your angle or use a clean background to isolate the subject."
+          ]
+        },
+        {
+          "heading": "Contrasting ideas",
+          "body": [
+            "Big/small, light/shadow, old/new, still/moving: contrasts tell stories in a single frame."
+          ]
+        }
+      ],
+      "exercise": "Take 10 shots of a busy scene, removing one element each time until only the essential remains."
+    },
+    "fr": {
+      "title": "Créer de l'impact : simplifier",
+      "intro": "Les photos les plus fortes contiennent souvent moins d'éléments. L'impact naît d'une idée claire, pas d'une scène encombrée.",
+      "sections": [
+        {
+          "heading": "Enlever plutôt qu'ajouter",
+          "body": [
+            "Demande-toi : quel est le sujet ? Tout ce qui ne le soutient pas est une distraction.",
+            "Approche-toi, change d'angle ou utilise un fond neutre pour isoler le sujet."
+          ]
+        },
+        {
+          "heading": "Contrastes d'idées",
+          "body": [
+            "Grand/petit, lumière/ombre, ancien/neuf, immobile/en mouvement : les contrastes racontent des histoires en une seule image."
+          ]
+        }
+      ],
+      "exercise": "Prends 10 photos d'une scène chargée en retirant à chaque fois un élément, jusqu'à ce qu'il ne reste que l'essentiel."
+    },
+    "es": {
+      "title": "Crear impacto: simplificar",
+      "intro": "Las fotos que más impactan suelen tener menos elementos. El impacto nace de una idea clara, no de una escena abarrotada.",
+      "sections": [
+        {
+          "heading": "Quitar en lugar de añadir",
+          "body": [
+            "Pregúntate: ¿cuál es el sujeto? Todo lo que no lo apoya es una distracción.",
+            "Acércate, cambia el ángulo o usa un fondo limpio para aislar el sujeto."
+          ]
+        },
+        {
+          "heading": "Contrastes de ideas",
+          "body": [
+            "Grande/pequeño, luz/sombra, viejo/nuevo, quieto/en movimiento: los contrastes cuentan historias en una sola imagen."
+          ]
+        }
+      ],
+      "exercise": "Haz 10 fotos de una escena llena quitando cada vez un elemento, hasta que solo quede lo esencial."
+    },
+    "nl": {
+      "title": "Impact maken: vereenvoudigen",
+      "intro": "De sterkste foto's bevatten vaak minder elementen. Impact komt uit een helder idee, niet uit een volle scène.",
+      "sections": [
+        {
+          "heading": "Weglaten in plaats van toevoegen",
+          "body": [
+            "Vraag jezelf: wat is het onderwerp? Alles wat het niet ondersteunt, leidt af.",
+            "Kom dichterbij, verander van standpunt of gebruik een rustige achtergrond om het onderwerp vrij te stellen."
+          ]
+        },
+        {
+          "heading": "Contrasten van ideeën",
+          "body": [
+            "Groot/klein, licht/schaduw, oud/nieuw, stil/bewegend: contrasten vertellen verhalen in één beeld."
+          ]
+        }
+      ],
+      "exercise": "Maak 10 foto's van een drukke scène en laat telkens één element weg, tot alleen het wezenlijke overblijft."
+    },
+    "pl": {
+      "title": "Siła przekazu: upraszczaj",
+      "intro": "Zdjęcia, które działają najmocniej, często zawierają mniej elementów. Siła wynika z jasnej idei, a nie z zatłoczonej sceny.",
+      "sections": [
+        {
+          "heading": "Usuwaj zamiast dodawać",
+          "body": [
+            "Zapytaj siebie: co jest motywem? Wszystko, co go nie wspiera, rozprasza.",
+            "Podejdź bliżej, zmień kąt lub użyj czystego tła, by wyizolować motyw."
+          ]
+        },
+        {
+          "heading": "Kontrastujące idee",
+          "body": [
+            "Duże/małe, światło/cień, stare/nowe, nieruchome/w ruchu: kontrasty opowiadają historie w jednym kadrze."
+          ]
+        }
+      ],
+      "exercise": "Zrób 10 zdjęć zatłoczonej sceny, za każdym razem usuwając jeden element, aż zostanie tylko to, co najważniejsze."
+    },
+    "pt": {
+      "title": "Criar impacto: simplifica",
+      "intro": "As fotos com mais impacto contêm muitas vezes menos elementos. O impacto vem de uma ideia clara, não de uma cena cheia.",
+      "sections": [
+        {
+          "heading": "Tirar em vez de acrescentar",
+          "body": [
+            "Pergunta a ti mesmo: qual é o motivo? Tudo o que não o apoia é uma distração.",
+            "Aproxima-te, muda de ângulo ou usa um fundo limpo para isolar o motivo."
+          ]
+        },
+        {
+          "heading": "Ideias em contraste",
+          "body": [
+            "Grande/pequeno, luz/sombra, velho/novo, parado/em movimento: os contrastes contam histórias num só enquadramento."
+          ]
+        }
+      ],
+      "exercise": "Faz 10 fotos de uma cena cheia, tirando um elemento de cada vez até ficar só o essencial."
+    },
+    "ar": {
+      "title": "صنع التأثير: بسّط",
+      "intro": "الصور الأقوى تأثيرًا تحتوي غالبًا عناصر أقل. التأثير يأتي من فكرة واضحة لا من مشهد مزدحم.",
+      "sections": [
+        {
+          "heading": "احذف بدل أن تضيف",
+          "body": [
+            "اسأل نفسك: ما الموضوع؟ كل ما لا يدعمه هو تشتيت.",
+            "اقترب، أو غيّر زاويتك، أو استخدم خلفية نظيفة لعزل الموضوع."
+          ]
+        },
+        {
+          "heading": "أفكار متباينة",
+          "body": [
+            "كبير/صغير، ضوء/ظل، قديم/جديد، ساكن/متحرك: التباينات تروي قصصًا في إطار واحد."
+          ]
+        }
+      ],
+      "exercise": "التقط 10 صور لمشهد مزدحم، مزيلًا عنصرًا في كل مرة حتى يبقى الجوهري فقط."
+    }
+  },
+  "ritratto-luce-naturale": {
+    "skill": "luce",
+    "minutes": 7,
+    "it": {
+      "title": "Il ritratto con luce naturale",
+      "intro": "Una finestra è la luce da ritratto più economica e bella che esista. Bastano posizione e un pannello bianco.",
+      "sections": [
+        {
+          "heading": "La finestra come softbox",
+          "body": [
+            "Posiziona la persona a 45° rispetto alla finestra: metà volto in luce, metà in ombra morbida.",
+            "Un foglio bianco sul lato in ombra riflette luce e apre le ombre. Metti a fuoco sull'occhio più vicino."
+          ]
+        }
+      ],
+      "exercise": "Ritrai la stessa persona con la finestra frontale, a 45° e a 90°. Quale versione racconta meglio il suo carattere?"
+    },
+    "de": {
+      "title": "Porträts mit natürlichem Licht",
+      "intro": "Ein Fenster ist das günstigste und schönste Porträtlicht, das es gibt. Du brauchst nur die richtige Position und ein weißes Blatt.",
+      "sections": [
+        {
+          "heading": "Das Fenster als Softbox",
+          "body": [
+            "Stell die Person im 45-Grad-Winkel zum Fenster: eine Gesichtshälfte im Licht, die andere im weichen Schatten.",
+            "Ein weißes Blatt auf der Schattenseite reflektiert Licht und hellt auf. Fokussiere auf das nähere Auge."
+          ]
+        }
+      ],
+      "exercise": "Porträtiere dieselbe Person mit dem Fenster frontal, im 45- und im 90-Grad-Winkel. Welche Version erzählt am meisten über sie?"
+    },
+    "en": {
+      "title": "Portraits with natural light",
+      "intro": "A window is the cheapest and most beautiful portrait light there is. All you need is the right position and a white sheet of paper.",
+      "sections": [
+        {
+          "heading": "The window as a softbox",
+          "body": [
+            "Place the person at 45° to the window: half the face in light, half in soft shadow.",
+            "A white sheet on the shadow side bounces light and opens up the shadows. Focus on the nearer eye."
+          ]
+        }
+      ],
+      "exercise": "Portrait the same person with the window in front, at 45° and at 90°. Which version tells the most about their character?"
+    },
+    "fr": {
+      "title": "Portraits en lumière naturelle",
+      "intro": "Une fenêtre est la lumière de portrait la moins chère et la plus belle qui soit. Il te suffit de la bonne position et d'une feuille blanche.",
+      "sections": [
+        {
+          "heading": "La fenêtre comme softbox",
+          "body": [
+            "Place la personne à 45° de la fenêtre : une moitié du visage dans la lumière, l'autre dans une ombre douce.",
+            "Une feuille blanche du côté de l'ombre renvoie la lumière et éclaircit. Fais la mise au point sur l'œil le plus proche."
+          ]
+        }
+      ],
+      "exercise": "Photographie la même personne avec la fenêtre de face, à 45° et à 90°. Quelle version en dit le plus sur elle ?"
+    },
+    "es": {
+      "title": "Retratos con luz natural",
+      "intro": "Una ventana es la luz de retrato más barata y bonita que existe. Solo necesitas la posición correcta y una hoja blanca.",
+      "sections": [
+        {
+          "heading": "La ventana como softbox",
+          "body": [
+            "Coloca a la persona a 45° de la ventana: media cara en la luz y media en sombra suave.",
+            "Una hoja blanca en el lado de la sombra rebota la luz y la abre. Enfoca el ojo más cercano."
+          ]
+        }
+      ],
+      "exercise": "Retrata a la misma persona con la ventana de frente, a 45° y a 90°. ¿Qué versión cuenta más de su carácter?"
+    },
+    "nl": {
+      "title": "Portretten met natuurlijk licht",
+      "intro": "Een raam is het goedkoopste en mooiste portretlicht dat er is. Je hebt alleen de juiste positie en een wit vel papier nodig.",
+      "sections": [
+        {
+          "heading": "Het raam als softbox",
+          "body": [
+            "Zet de persoon onder 45° ten opzichte van het raam: de helft van het gezicht in het licht, de andere helft in zachte schaduw.",
+            "Een wit vel aan de schaduwkant kaatst licht terug en verzacht. Stel scherp op het dichtstbijzijnde oog."
+          ]
+        }
+      ],
+      "exercise": "Portretteer dezelfde persoon met het raam van voren, onder 45° en onder 90°. Welke versie vertelt het meest over haar of hem?"
+    },
+    "pl": {
+      "title": "Portrety w naturalnym świetle",
+      "intro": "Okno to najtańsze i najpiękniejsze światło portretowe. Potrzebujesz tylko właściwej pozycji i białej kartki papieru.",
+      "sections": [
+        {
+          "heading": "Okno jako softbox",
+          "body": [
+            "Ustaw osobę pod kątem 45° do okna: połowa twarzy w świetle, połowa w miękkim cieniu.",
+            "Biała kartka po stronie cienia odbija światło i otwiera cienie. Ustaw ostrość na bliższe oko."
+          ]
+        }
+      ],
+      "exercise": "Sportretuj tę samą osobę z oknem na wprost, pod kątem 45° i 90°. Która wersja mówi najwięcej o jej charakterze?"
+    },
+    "pt": {
+      "title": "Retratos com luz natural",
+      "intro": "Uma janela é a luz de retrato mais barata e bonita que existe. Só precisas da posição certa e de uma folha de papel branca.",
+      "sections": [
+        {
+          "heading": "A janela como softbox",
+          "body": [
+            "Coloca a pessoa a 45° da janela: metade do rosto na luz, metade numa sombra suave.",
+            "Uma folha branca do lado da sombra reflete a luz e abre as sombras. Foca o olho mais próximo."
+          ]
+        }
+      ],
+      "exercise": "Retrata a mesma pessoa com a janela à frente, a 45° e a 90°. Que versão diz mais sobre o seu carácter?"
+    },
+    "ar": {
+      "title": "البورتريه بالضوء الطبيعي",
+      "intro": "النافذة أرخص وأجمل ضوء للبورتريه. كل ما تحتاجه هو الموضع الصحيح وورقة بيضاء.",
+      "sections": [
+        {
+          "heading": "النافذة كصندوق ضوء",
+          "body": [
+            "ضع الشخص بزاوية 45° من النافذة: نصف الوجه في الضوء ونصفه في ظل ناعم.",
+            "ورقة بيضاء على جهة الظل تعكس الضوء وتفتح الظلال. ركّز على العين الأقرب."
+          ]
+        }
+      ],
+      "exercise": "صوّر الشخص نفسه والنافذة أمامه، ثم بزاوية 45°، ثم 90°. أي نسخة تقول أكثر عن شخصيته؟"
+    }
+  }
+}
