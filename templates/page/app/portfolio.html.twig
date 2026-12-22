@@ -50,13 +50,13 @@
         <section>
             <div class="row between">
                 <h2 class="h3">{{ 'portfolio.photos'|trans }}</h2>
-                <p class="small muted"><si-count for="photos" max="{{ limit }}"></si-count> / {{ limit }}</p>
+                <p class="small muted"><si-count for="photos[]" max="{{ limit }}"></si-count> / {{ limit }}</p>
             </div>
             <p class="small muted mt-1">{{ 'portfolio.photos_help'|trans }}</p>
             {% if photos|length %}
                 <si-sort class="pick-grid mt-4">
                     {% for p in photos %}
-                    <label class="pick" draggable="true"><input type="checkbox" name="photos" value="{{ p.id }}"{% if p.portfolioPos is not null %} checked{% endif %}>{{ ui.img(p, 'thumb') }}
+                    <label class="pick" draggable="true"><input type="checkbox" name="photos[]" value="{{ p.id }}"{% if p.portfolioPos is not null %} checked{% endif %}>{{ ui.img(p, 'thumb') }}
                         <span class="pick-bar"><button type="button" data-move="-1" aria-label="←">←</button><span class="truncate xs">{{ p.title }}</span><button type="button" data-move="1" aria-label="→">→</button></span></label>
                     {% endfor %}
                 </si-sort>

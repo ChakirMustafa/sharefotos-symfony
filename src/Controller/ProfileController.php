@@ -110,8 +110,8 @@ final class ProfileController extends AbstractController
     private function reactedPhotos(EntityManagerInterface $em, User $user): array
     {
         return $em->createQuery(
-            'SELECT p FROM App\Entity\Reaction r JOIN r.photo p JOIN p.user u'
-            .' WHERE r.user = :u AND p.visibility = :vis AND p.hidden = false AND u.blockedAt IS NULL'
+            'SELECT p FROM App\Entity\Photo p JOIN p.user u, App\Entity\Reaction r'
+            .' WHERE r.photo = p AND r.user = :u AND p.visibility = :vis AND p.hidden = false AND u.blockedAt IS NULL'
             .' ORDER BY r.createdAt DESC'
         )->setParameter('u', $user)->setParameter('vis', 'PUBLIC')->setMaxResults(48)->getResult();
     }

@@ -89,6 +89,7 @@ final class UploadController extends AbstractController
         $response->setStatusCode($status);
 
         return $this->render('page/app/upload.html.twig', [
+            'grid' => 'two',
             'form' => $values,
             'error' => $error,
             'quota' => $quota,

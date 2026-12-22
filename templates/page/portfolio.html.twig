@@ -22,7 +22,7 @@
     {% if author.bio %}<p class="pf-bio">{{ author.bio }}</p>{% endif %}
     <div class="row mt-6" style="--gap:10px;justify-content:center">
         {% if author.contactEmail %}<a class="btn btn-lime" href="mailto:{{ author.contactEmail }}?subject={{ 'portfolio.mail_subject'|trans|url_encode }}">{{ 'portfolio.contact_btn'|trans }}</a>{% endif %}
-        <a class="btn btn-ghost" href="{{ u('app_profile', {username: author.username}) }}">{{ 'portfolio.community'|trans }}</a>
+        <a class="btn btn-white" href="{{ u('app_profile', {username: author.username}) }}">{{ 'portfolio.community'|trans }}</a>
     </div>
 </header>
 <main class="wrap pf-gallery pf-{{ author.portfolioLayout }}">
