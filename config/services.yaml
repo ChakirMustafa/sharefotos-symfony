@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    app.url: '%env(APP_URL)%'
+    # CDN opzionale: se la variabile e' vuota o assente resta una stringa vuota.
+    app.cdn_url: '%env(default:app.cdn_url_empty:CDN_URL)%'
+    app.cdn_url_empty: ''
+    app.default_locale: '%env(APP_DEFAULT_LOCALE)%'
+    # Lingue supportate, usate come requisito del segnaposto {_locale} nelle rotte.
+    app.locales_regex: 'de|en|fr|es|it|nl|pl|pt|ar'
+    # Cartella dei media (immagini piene + miniature), condivisa con il progetto Node.
+    app.storage_dir_default: '%kernel.project_dir%/../sharefotos/storage'
+    app.storage_dir: '%env(default:app.storage_dir_default:APP_STORAGE_DIR)%'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        bind:
+            string $cdnUrl: '%app.cdn_url%'
+            string $defaultLocale: '%app.default_locale%'
+            string $storageDir: '%app.storage_dir%'
+            string $contentDir: '%kernel.project_dir%/content'
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

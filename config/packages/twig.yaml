@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema.json
+twig:
+    file_name_pattern: '*.twig'
+    default_path: '%kernel.project_dir%/templates'
+    form_themes: []
+    globals:
+        ctx: '@App\Service\ViewContext'
+        app_url: '%app.url%'
+        app_default_locale: '%app.default_locale%'
+
+when@test:
+    twig:
+        strict_variables: true
