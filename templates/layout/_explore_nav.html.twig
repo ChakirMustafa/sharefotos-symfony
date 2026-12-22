@@ -1,0 +1,34 @@
+{#
+ # Navigazione laterale della sezione Esplora: elenco dei generi con le
+ # rispettive sottocategorie, espanse solo lungo il ramo attivo.
+ # Variabile attesa: `explore` = {genre, section, order, q}.
+ #}
+{% import '_macros.html.twig' as ui %}
+
+{% macro section_links(genre, sections_list, explore, base_params, prefix) %}
+    {% for section in sections_list %}
+        {% set path = prefix ? prefix ~ '.' ~ section.key : section.key %}
+        {% set active = explore.section == path %}
+        <a class="side-category-item{{ active ? ' active' : '' }}" href="{{ u('app_explore', base_params|merge({genre: genre, section: path})) }}"{% if active %} aria-current="page"{% endif %}>{{ ('section.' ~ genre ~ '.' ~ path)|trans }}</a>
+        {% if explore.section and (explore.section == path or explore.section starts with (path ~ '.')) and section.children is defined and section.children is not empty %}
+            <div class="side-category-children">{{ _self.section_links(genre, section.children, explore, base_params, path) }}</div>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+{% set base_params = {} %}
+{% if explore.order == 'popular' %}{% set base_params = base_params|merge({sort: 'top'}) %}{% endif %}
+{% if explore.q %}{% set base_params = base_params|merge({q: explore.q}) %}{% endif %}
+
+<a href="{{ u('app_feed') }}">{{ ui.icon('home') }}{{ 'nav.feed'|trans }}</a>
+<div class="side-categories" aria-label="{{ 'explore.categories'|trans }}">
+    <p class="side-label">{{ 'explore.categories'|trans }}</p>
+    <a class="side-category-item{{ explore.genre ? '' : ' active' }}" href="{{ u('app_explore', base_params) }}"{% if not explore.genre %} aria-current="page"{% endif %}>{{ 'explore.all'|trans }}</a>
+    {% for genre in genres %}
+        {% set genre_active = explore.genre == genre and not explore.section %}
+        <a class="side-category-item{{ genre_active ? ' active' : '' }}" href="{{ u('app_explore', base_params|merge({genre: genre})) }}"{% if genre_active %} aria-current="page"{% endif %}>{{ ('genre.' ~ genre)|trans }}</a>
+        {% if explore.genre == genre %}
+            <div class="side-category-children">{{ _self.section_links(genre, sections[genre], explore, base_params, '') }}</div>
+        {% endif %}
+    {% endfor %}
+</div>

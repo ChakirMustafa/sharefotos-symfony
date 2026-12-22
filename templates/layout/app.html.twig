@@ -1,0 +1,129 @@
+{#
+ # Layout dell'area autenticata: barra superiore con ricerca, saldo "luce" e
+ # notifiche; navigazione laterale; colonna principale; barra inferiore su mobile.
+ #}
+{% extends 'base.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% set app_nav = [
+    {'route': 'app_feed',           'key': 'nav.feed',       'icon': 'home',      'match': ['/app']},
+    {'route': 'app_explore',        'key': 'nav.explore',    'icon': 'explore',   'match': ['/explore']},
+    {'route': 'app_map',            'key': 'nav.map',        'icon': 'pin',       'match': ['/map']},
+    {'route': 'app_upload',         'key': 'nav.upload',     'icon': 'plus',      'match': ['/app/upload']},
+    {'route': 'app_critique',       'key': 'nav.critique',   'icon': 'critique',  'match': ['/app/critique']},
+    {'route': 'app_coach',          'key': 'nav.coach',      'icon': 'coach',     'match': ['/app/coach', '/app/exercises']},
+    {'route': 'app_series',         'key': 'nav.series',     'icon': 'stack',     'match': ['/app/series']},
+    {'route': 'app_challenges_app', 'key': 'nav.challenges', 'icon': 'challenge', 'match': ['/app/challenges']},
+    {'route': 'app_candidates',     'key': 'nav.voting',     'icon': 'star',      'match': ['/candidates', '/top', '/app/candidates']},
+] %}
+
+{% block body_class %}app{{ ctx.matchesAny(['/explore']) ? ' explore' : '' }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block body %}
+    {% set user = ctx.user %}
+    {% set counts = ctx.counts %}
+    {% set mine = [
+        {'route': 'app_me',          'key': 'nav.me',         'icon': 'me',       'match': ['/app/me', '/app/photo'], 'params': {}},
+        {'route': 'app_friends',     'key': 'friends.title',  'icon': 'friends',  'match': ['/app/friends'], 'params': {}},
+        {'route': 'app_portfolio',   'key': 'portfolio.title','icon': 'folio',    'match': ['/app/portfolio'], 'params': {}},
+        {'route': 'app_saved',       'key': 'nav.saved',      'icon': 'bookmark', 'match': ['/app/saved'], 'params': {}},
+        {'route': 'app_light',       'key': 'light.title',    'icon': 'spark',    'match': ['/app/light'], 'params': {}},
+        {'route': 'app_wrapped',     'key': 'wrapped.title',  'icon': 'calendar', 'match': ['/app/wrapped'], 'params': {}},
+        {'route': 'app_profile',     'key': 'profile.public', 'icon': 'globe',    'match': [], 'params': {'username': user.username}},
+        {'route': 'app_settings',    'key': 'nav.settings',   'icon': 'gear',     'match': ['/app/settings'], 'params': {}},
+        {'route': 'app_features',    'key': 'features.help',  'icon': 'help',     'match': ['/features'], 'params': {}},
+        {'route': 'app_support_app', 'key': 'support.menu',   'icon': 'life',     'match': ['/app/support', '/support'], 'params': {}},
+    ] %}
+    {% set admin_nav = [
+        {'route': 'app_admin_users',      'key': 'admin.users',      'label': 'admin.users'|trans,           'icon': 'users', 'match': ['/app/admin/users']},
+        {'route': 'app_admin_support',    'key': 'support.admin',    'label': 'support.admin'|trans,         'icon': 'life',  'match': ['/app/admin/support']},
+        {'route': 'app_admin_moderation', 'key': 'admin.moderation', 'label': 'admin.moderation'|trans,      'icon': 'flag',  'match': ['/app/admin/moderation']},
+        {'route': 'app_admin_payments',   'key': 'pay.title',        'label': 'pay.title'|trans,             'icon': 'card',  'match': ['/app/admin/payments']},
+        {'route': 'app_admin_kpi',        'key': null,               'label': 'KPI',                          'icon': 'chart', 'match': ['/app/admin/kpi']},
+    ] %}
+
+    <div class="app">
+        <header class="app-top">
+            <div class="wrap bar">
+                {{ ui.logo(u('app_feed')) }}
+                <si-search class="top-search"
+                           api="{{ u('api_search') }}?lang={{ ctx.locale }}"
+                           people="{{ 'search.people'|trans }}"
+                           photos="{{ 'search.photos'|trans }}"
+                           all="{{ 'search.all'|trans }}"
+                           none="{{ 'search.none'|trans }}">
+                    <button type="button" class="icon-btn search-toggle" aria-label="{{ 'search.label'|trans }}" aria-expanded="false">{{ ui.icon('search', 22) }}</button>
+                    <form action="{{ u('app_explore') }}" role="search" class="search-box">
+                        {{ ui.icon('search', 18) }}
+                        <input name="q" type="search" autocomplete="off" placeholder="{{ 'search.placeholder'|trans }}" aria-label="{{ 'search.label'|trans }}">
+                    </form>
+                </si-search>
+                <div class="row" style="--gap:4px">
+                    <a href="{{ u('app_light') }}" class="light-pill" aria-label="{{ 'light.pill_label'|trans({'%n%': user.light, '%s%': counts.streak}) }}">
+                        <span aria-hidden="true">✦</span> <b data-light-balance>{{ user.light }}</b>{% if counts.streak %} <span class="hide-xs" aria-hidden="true">· 🔥 <span data-light-streak>{{ counts.streak }}</span></span>{% endif %}
+                    </a>
+                    <span class="row hide-narrow" style="--gap:4px">{{ ui.theme_switch() }}{{ ui.lang_switch() }}</span>
+                    <a href="{{ u('app_messages') }}" class="icon-btn bell" data-chat-inbox aria-label="{{ 'messages.title'|trans }}" title="{{ 'messages.title'|trans }}">{{ ui.icon('chat', 24) }}<span class="dot" data-msg-badge{% if not counts.messages %} hidden{% endif %}>{{ counts.messages > 9 ? '9+' : counts.messages }}</span></a>
+                    <si-bell>
+                        <a href="{{ u('app_notifications') }}" class="icon-btn bell" aria-label="{{ 'nav.notifications'|trans }}">{{ ui.icon('bell', 24) }}{% if counts.unread > 0 %}<span class="dot" data-ref="dot">{{ counts.unread > 9 ? '9+' : counts.unread }}</span>{% endif %}</a>
+                    </si-bell>
+                    <details class="menu user-menu">
+                        <summary aria-label="{{ 'nav.account'|trans }}" title="{{ 'nav.account'|trans }}">{{ ui.avatar(user, 'xs') }}{% if counts.friends %}<span class="dot" aria-hidden="true"></span>{% endif %}</summary>
+                        <div class="menu-pop">
+                            <a href="{{ u('app_profile', {username: user.username}) }}" class="um-head">{{ ui.avatar(user, 'sm') }}<span style="min-width:0"><b class="truncate" style="display:block">{{ user.name }}</b><span class="xs muted truncate" style="display:block">@{{ user.username }} · {{ plan_label(user) }}</span></span></a>
+                            {% for item in mine %}
+                                <a href="{{ u(item.route, item.params) }}"{% if item.match is not empty and ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.key|trans }}</span>{% if item.route == 'app_friends' and counts.friends %}<span class="badge badge-pink">{{ counts.friends }}</span>{% endif %}</a>
+                            {% endfor %}
+                            {% if is_admin(user) %}
+                                <p class="side-label">Admin</p>
+                                {% for item in admin_nav %}
+                                    <a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.label }}</span></a>
+                                {% endfor %}
+                            {% endif %}
+                            <div class="um-foot">
+                                {% if is_paid(user) %}
+                                    <a href="{{ u('app_settings') }}" class="um-pro is-pro">✦ {{ 'nav.plan_active'|trans({'%plan%': plan_label(user)}) }}</a>
+                                {% else %}
+                                    <a href="{{ u('app_pricing') }}" class="btn btn-lime btn-block">✦ {{ 'nav.go_premium'|trans }}</a>
+                                {% endif %}
+                                <form method="post" action="{{ u('app_logout') }}">{{ ui.hidden() }}<button class="btn btn-ghost btn-block">{{ 'nav.logout'|trans }}</button></form>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap app-grid{% if grid is defined and grid %} {{ grid }}{% endif %}">
+            <nav class="side-nav{% if explore is defined and explore %} explore-nav{% endif %}" aria-label="App">
+                {% if explore is defined and explore %}
+                    {% include 'layout/_explore_nav.html.twig' with {explore: explore} %}
+                {% else %}
+                    {% for item in app_nav %}
+                        <a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon) }}{{ item.key|trans }}</a>
+                    {% endfor %}
+                {% endif %}
+                {% if not is_pro(user) %}
+                    <a href="{{ u('app_pricing') }}" class="side-upgrade">{{ ui.icon('spark') }}{{ 'upgrade.cta'|trans({'%plan%': plan_label(user.plan == 'PLUS' ? 'PRO' : 'PLUS')}) }}</a>
+                {% endif %}
+            </nav>
+
+            <main class="main-col">{{ ui.flashes() }}<div class="in-app">{% block content %}{% endblock %}</div></main>
+
+            {% block rail %}{% endblock %}
+        </div>
+
+        {{ ui.chat_dock(u('app_messages') ~ '/', u('app_profile', {username: '__u__'})|replace({'__u__': ''})) }}
+
+        <nav class="bottom-nav" aria-label="App">
+            <ul>
+                {% for item in app_nav %}
+                    {% if item.route in ['app_feed', 'app_explore', 'app_upload', 'app_critique', 'app_map'] %}
+                        <li><a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}><span class="ic{{ item.icon == 'plus' ? ' plus' : '' }}">{{ ui.icon(item.icon, 24) }}</span>{{ item.key|trans }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
