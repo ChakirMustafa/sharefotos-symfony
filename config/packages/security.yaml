@@ -53,6 +53,9 @@ security:
     access_control:
         # Risorse statiche e media pubblici (la visibilita' e' controllata dall'app)
         - { path: '^/(_profiler|_wdt|assets|build|media|avatar)/', roles: PUBLIC_ACCESS }
+        # Anteprime del visore: commenti e dettagli di una foto pubblica sono
+        # leggibili anche da un visitatore anonimo (la scrittura resta riservata).
+        - { path: '^/api/photos/[^/]+/(comments|details)$', roles: PUBLIC_ACCESS, methods: [GET] }
         # Area riservata e API di scrittura richiedono l'accesso
         - { path: '^/api/', roles: ROLE_USER }
         - { path: '^/[a-z]{2}/app(/|$)', roles: ROLE_USER }
