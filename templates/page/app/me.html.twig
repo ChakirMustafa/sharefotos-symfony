@@ -1,0 +1,119 @@
+{#
+ # Pagina personale "Io": intestazione con avatar modificabile e collegamenti
+ # rapidi, statistiche, attivita' recente, foto pubbliche, foto private e
+ # reazioni date. Porting di me() di src/views/app.ts.
+ # Variabili attese: photos, entries (attivita' gia' ordinata), reactions,
+ # statistics.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.me'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{# Foto pubbliche e private (escluse quelle nascoste) mostrate nelle rispettive schede #}
+{% set public_photos = [] %}
+{% set private_photos = [] %}
+{% for p in photos %}
+    {% if p.visibility == 'PUBLIC' and not p.hidden %}
+        {% set public_photos = public_photos|merge([p]) %}
+    {% elseif p.visibility == 'PRIVATE' and not p.hidden %}
+        {% set private_photos = private_photos|merge([p]) %}
+    {% endif %}
+{% endfor %}
+
+{% set stats = [
+    ['me.stats.uploads', statistics.uploads],
+    ['profile.tab.public_photos', public_photos|length],
+    ['profile.tab.private_photos', private_photos|length],
+    ['me.stats.likes_received', statistics.likesReceived],
+    ['me.stats.likes_given', statistics.likesGiven],
+    ['me.stats.comments_received', statistics.commentsReceived],
+    ['me.stats.comments_given', statistics.commentsGiven],
+    ['profile.followers', statistics.followers],
+    ['me.stats.following', statistics.following],
+    ['coach.analyses', statistics.analyses],
+    ['me.stats.exercises_done', statistics.exercisesDone],
+    ['critique.credits_short', statistics.credits],
+] %}
+
+<div class="stack" style="--gap:28px">
+    <div class="row" style="--gap:18px">
+        {{ ui.avatar_edit('md') }}
+        <div class="grow">
+            <h1 class="h2">{{ me.name }}</h1>
+            <p class="small muted">@{{ me.username }} · {{ ('level.' ~ me.level)|trans }} · {{ plan_label(me) }}{% if me.karma > 0 %} · ★ {{ 'profile.karma'|trans({'%count%': me.karma}) }}{% endif %}</p>
+        </div>
+        <div class="row" style="--gap:8px">
+            <a href="{{ u('app_wrapped') }}" class="btn btn-ghost btn-sm">{{ 'wrapped.title'|trans }}</a>
+            <a href="{{ u('app_portfolio') }}" class="btn btn-ghost btn-sm">{{ 'portfolio.title'|trans }}</a>
+            <a href="{{ u('app_saved') }}" class="btn btn-ghost btn-sm">{{ 'nav.saved'|trans }}</a>
+            <a href="{{ u('app_profile', {username: me.username}) }}" class="btn btn-ghost btn-sm">{{ 'profile.public'|trans }}</a>
+            <a href="{{ u('app_settings') }}" class="btn btn-ghost btn-sm">{{ 'nav.settings'|trans }}</a>
+        </div>
+    </div>
+
+    <si-tabs class="profile-tabs">
+        <nav class="tabs profile-tab-list" role="tablist" aria-label="{{ 'profile.public'|trans }}">
+            <a href="#activity" role="tab" id="me-tab-activity" aria-controls="me-panel-activity" aria-current="page">{{ 'profile.tab.activity'|trans }}</a>
+            <a href="#statistics" role="tab" id="me-tab-statistics" aria-controls="me-panel-statistics">{{ 'me.stats.title'|trans }}</a>
+            <a href="#public-photos" role="tab" id="me-tab-public" aria-controls="me-panel-public">{{ 'profile.tab.public_photos'|trans }}</a>
+            <a href="#private-photos" role="tab" id="me-tab-private" aria-controls="me-panel-private">{{ 'profile.tab.private_photos'|trans }}</a>
+            <a href="#reactions" role="tab" id="me-tab-reactions" aria-controls="me-panel-reactions">{{ 'profile.tab.reactions'|trans }}</a>
+        </nav>
+
+        <section id="me-panel-activity" class="profile-tab-panel" role="tabpanel" aria-labelledby="me-tab-activity">
+            <div class="row between">
+                <h2 class="h3">{{ 'profile.tab.activity'|trans }}</h2>
+                <a href="{{ u('app_upload') }}" class="link small">+ {{ 'nav.upload'|trans }}</a>
+            </div>
+            {% if entries|length %}
+                <div class="mt-4">{{ ui.profile_activity(entries) }}</div>
+            {% else %}
+                <p class="empty mt-3">{{ 'profile.empty_own'|trans }} <a href="{{ u('app_upload') }}" class="link">{{ 'nav.upload'|trans }}</a></p>
+            {% endif %}
+        </section>
+
+        <section id="me-panel-statistics" class="profile-tab-panel" role="tabpanel" aria-labelledby="me-tab-statistics">
+            <h2 class="h3">{{ 'me.stats.title'|trans }}</h2>
+            <dl class="cols cols-4 mt-4" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+                {% for stat in stats %}<div class="card pad-sm stat"><dt>{{ stat[0]|trans }}</dt><dd class="big-num" style="font-size:28px">{{ stat[1] }}</dd></div>{% endfor %}
+            </dl>
+        </section>
+
+        <section id="me-panel-public" class="profile-tab-panel" role="tabpanel" aria-labelledby="me-tab-public">
+            <div class="row between">
+                <h2 class="h3">{{ 'profile.tab.public_photos'|trans }}</h2>
+                <a href="{{ u('app_upload') }}" class="link small">+ {{ 'nav.upload'|trans }}</a>
+            </div>
+            {% if public_photos|length %}
+                <div class="thumbs mt-4" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))" data-gallery data-gallery-previous="{{ 'photo.previous'|trans }}" data-gallery-next="{{ 'photo.next'|trans }}">
+                    {% for p in public_photos %}<a href="{{ u('app_photo_edit', {id: p.id}) }}" data-gallery-photo>{{ ui.img(p, 'thumb', 'r-1') }}</a>{% endfor %}
+                </div>
+            {% else %}
+                <p class="empty mt-3">{{ 'profile.empty_own'|trans }} <a href="{{ u('app_upload') }}" class="link">{{ 'nav.upload'|trans }}</a></p>
+            {% endif %}
+        </section>
+
+        <section id="me-panel-private" class="profile-tab-panel" role="tabpanel" aria-labelledby="me-tab-private">
+            <div class="row between">
+                <h2 class="h3">{{ 'profile.tab.private_photos'|trans }}</h2>
+                <span class="small muted">{{ 'faq.private.a'|trans }}</span>
+            </div>
+            {% if private_photos|length %}
+                <div class="thumbs mt-4" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))" data-gallery data-gallery-previous="{{ 'photo.previous'|trans }}" data-gallery-next="{{ 'photo.next'|trans }}">
+                    {% for p in private_photos %}<a href="{{ u('app_photo_edit', {id: p.id}) }}" data-gallery-photo>{{ ui.img(p, 'thumb', 'r-1') }}<span class="b bl badge">🔒</span></a>{% endfor %}
+                </div>
+            {% else %}
+                <p class="empty mt-3">{{ 'profile.empty_private'|trans }}</p>
+            {% endif %}
+        </section>
+
+        <section id="me-panel-reactions" class="profile-tab-panel" role="tabpanel" aria-labelledby="me-tab-reactions">
+            <h2 class="h3">{{ 'profile.tab.reactions'|trans }}</h2>
+            {% if reactions|length %}{{ ui.masonry(reactions, 'profile.empty_reactions', false) }}{% else %}<p class="empty mt-3">{{ 'profile.empty_reactions'|trans }}</p>{% endif %}
+        </section>
+    </si-tabs>
+</div>
+{% endblock %}

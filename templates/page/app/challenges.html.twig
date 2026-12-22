@@ -1,0 +1,53 @@
+{#
+ # Sfide viste dall'area autenticata: quella in corso, la prossima in programma
+ # e le partecipazioni dell'utente. Porting di challenges() di src/views/app.ts.
+ # Variabili attese: active (Challenge|null), next (Challenge|null),
+ # mine (ChallengeEntry con challenge e photo).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.challenges'|trans }}{% endblock %}
+
+{% block content %}
+<div class="stack" style="--gap:22px">
+    <h1 class="h2">{{ 'nav.challenges'|trans }}</h1>
+
+    {% if active %}
+        <div class="panel-aurora" style="padding:28px">
+            <p class="eyebrow" style="color:var(--lime-ink)">{{ 'challenge.weekly'|trans }}</p>
+            <h2 class="display mt-3" style="font-size:40px">{{ challenge_text(active, 'title') }}</h2>
+            <p class="mt-1" style="opacity:.8">{{ challenge_text(active, 'brief') }}</p>
+            <p class="small mt-4" style="background:rgba(0,0,0,.12);border-radius:12px;padding:12px"><b>{{ 'challenge.goal'|trans }}:</b> {{ challenge_text(active, 'goal') }}</p>
+            <p class="small mt-3" style="opacity:.7">{{ 'challenge.until'|trans({'%d%': date_long(active.endsAt)}) }}</p>
+            <a href="{{ u('app_challenge', {slug: active.slug}) }}" class="btn mt-6" style="background:var(--lime-ink);color:#fff">{{ 'challenge.join'|trans }}</a>
+        </div>
+    {% endif %}
+
+    {% if next %}
+        <div class="card pad">
+            <p class="xs muted semi">{{ 'challenge.next'|trans }}</p>
+            <p class="h3 mt-1">{{ challenge_text(next, 'title') }}</p>
+            <p class="small muted">{{ 'challenge.from'|trans({'%d%': date_long(next.startsAt)}) }}</p>
+        </div>
+    {% endif %}
+
+    <section>
+        <h2 class="h3">{{ 'challenge.mine'|trans }}</h2>
+        {% if mine|length %}
+            <div class="thumbs mt-3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+                {% for entry in mine %}
+                    <a href="{{ u('app_challenge', {slug: entry.challenge.slug}) }}">
+                        {{ ui.img(entry.photo, 'thumb', 'r-1') }}
+                        <span class="b bl badge">{{ challenge_text(entry.challenge, 'title') }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="small muted mt-2">{{ 'challenge.none_yet'|trans }}</p>
+        {% endif %}
+    </section>
+
+    <a href="{{ u('app_challenges') }}" class="link small">{{ 'challenge.archive'|trans }} →</a>
+</div>
+{% endblock %}

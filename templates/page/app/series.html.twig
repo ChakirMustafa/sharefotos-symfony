@@ -1,0 +1,48 @@
+{#
+ # Serie di scatti: elenco delle serie dell'utente e modulo di creazione,
+ # oppure invito al piano Plus quando la quota del piano non lo consente.
+ # Porting di seriesIndex() di src/views/coach.ts.
+ # Variabili attese: list (Series[]), left (int), maxPhotos (int).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'series.title'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% set allowed = plan_feature(me, 'series_month') > 0 %}
+
+<div class="stack" style="--gap:28px">
+    <div>
+        <p class="eyebrow">AI Coach</p>
+        <h1 class="h2 mt-1">{{ 'series.title'|trans }}</h1>
+        <p class="soft mt-2" style="max-width:60ch">{{ 'series.sub'|trans }}</p>
+    </div>
+
+    {% if not allowed %}
+        <div style="max-width:640px">{{ ui.upgrade_box(plan_label('PLUS'), 'series.title'|trans, 'upgrade.series'|trans({'%m%': plan_feature('PLUS', 'series_month'), '%n%': plan_feature('PLUS', 'series_photos')})) }}</div>
+    {% else %}
+        <form method="post" action="{{ u('app_series') }}" class="card pad stack" style="max-width:560px" data-busy>
+            {{ ui.hidden() }}
+            <div><label class="label" for="title">{{ 'series.name'|trans }}</label><input class="input" id="title" name="title" maxlength="100" placeholder="{{ 'series.name_ph'|trans }}" required></div>
+            <div><label class="label" for="genre">{{ 'upload.genre'|trans }}</label><select class="input" id="genre" name="genre">{% for g in genres %}<option value="{{ g }}"{{ g in genre_list(me) ? ' selected' : '' }}>{{ ('genre.' ~ g)|trans }}</option>{% endfor %}</select></div>
+            <p class="xs muted">{{ 'series.quota'|trans({'%left%': left, '%max%': plan_feature(me, 'series_photos')}) }}{% if not is_pro(me) %} · <a class="link" href="{{ u('app_pricing') }}">{{ 'series.quota_pro'|trans }}</a>{% endif %}</p>
+            <button class="btn btn-lime"{{ left <= 0 ? ' disabled' : '' }} data-busy-text="…">{{ 'series.create'|trans }}</button>
+        </form>
+    {% endif %}
+
+    {% if list|length %}
+        <section>
+            <h2 class="h3">{{ 'series.yours'|trans }}</h2>
+            <ul class="list mt-3">
+                {% for s in list %}
+                    {% set r = s.result %}
+                    <li><a href="{{ u('app_series_item', {id: s.id}) }}"><span class="grow"><span class="semi" style="display:block">{{ s.title }}</span><span class="small muted">{{ ('genre.' ~ s.genre)|trans }} · {{ time_ago(s.createdAt) }}</span></span>
+                    <span class="badge {{ s.status == 'DONE' ? 'badge-lime' : '' }}">{% if s.status == 'DONE' and r %}{{ 'series.status_done'|trans({'%n%': r.picks|length, '%total%': r.total}) }}{% else %}{{ 'series.status_open'|trans }}{% endif %}</span></a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

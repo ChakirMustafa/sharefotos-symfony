@@ -1,0 +1,80 @@
+{#
+ # Amicizie: elenco degli amici e richieste ricevute o inviate, raggruppate per
+ # stato (in sospeso, accettate, rifiutate). Porting di page() di
+ # src/views/friends.ts.
+ # Variabili attese: tab, friends (list<{request, user}>), received, sent.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'friends.title'|trans }}{% endblock %}
+
+{% block content %}
+{% set pending_in = received|filter(r => r.status == 'PENDING')|length %}
+{% set pending_out = sent|filter(r => r.status == 'PENDING')|length %}
+{% set tabs = [['friends', friends|length], ['received', pending_in], ['sent', pending_out]] %}
+
+<div class="stack" style="max-width:760px;--gap:20px">
+    <div>
+        <h1 class="h2">{{ 'friends.title'|trans }}</h1>
+        <p class="soft mt-1">{{ 'friends.sub'|trans }}</p>
+    </div>
+
+    <nav class="tabs" aria-label="{{ 'friends.title'|trans }}">
+        {% for name, count in tabs %}
+            <a href="{{ u('app_friends', name == 'friends' ? {} : {tab: name}) }}"{% if tab == name %} aria-current="page"{% endif %}>{{ ('friends.tab.' ~ name)|trans }}{% if count %} <span class="{{ name == 'received' ? 'badge badge-pink' : 'muted' }}">{{ count }}</span>{% endif %}</a>
+        {% endfor %}
+    </nav>
+
+    {% if tab == 'friends' %}
+        {% if friends|length %}
+            <ul class="card row-list">
+                {% for f in friends %}
+                    <li class="list-row">
+                        <a href="{{ u('app_profile', {username: f.user.username}) }}" class="row nowrap grow" style="--gap:12px;min-width:0">{{ ui.avatar(f.user, 'sm') }}
+                            <span style="min-width:0"><b class="truncate" style="display:block">{{ f.user.name }}{{ ui.pro_tag(f.user) }}</b><span class="xs muted truncate" style="display:block">@{{ f.user.username }} · {{ 'friends.since'|trans({'%d%': date_long(f.request.respondedAt ?? f.request.createdAt, true)}) }}</span></span></a>
+                        <div class="row nowrap" style="--gap:6px">
+                            <form method="post" action="{{ u('app_friend_remove', {username: f.user.username}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ ctx.here }}"><button class="btn btn-ghost btn-sm">{{ 'friends.remove'|trans }}</button></form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">{{ 'friends.empty_friends'|trans }}</p>
+        {% endif %}
+    {% else %}
+        {% set list = tab == 'received' ? received : sent %}
+        {% if not list|length %}
+            <p class="empty">{{ ('friends.empty_' ~ tab)|trans }}</p>
+        {% else %}
+            {% for status in ['PENDING', 'ACCEPTED', 'DECLINED'] %}
+                {% set rows = list|filter(r => r.status == status) %}
+                {% if rows|length %}
+                    <section>
+                        <h2 class="small bold row" style="--gap:8px"><span class="badge {{ status == 'ACCEPTED' ? 'badge-lime' : (status == 'DECLINED' ? 'badge-pink' : '') }}">{{ ('friends.status.' ~ status)|trans }}</span><span class="muted">{{ rows|length }}</span></h2>
+                        <ul class="card row-list mt-3">
+                            {% for r in rows %}
+                                {% set other = tab == 'received' ? r.from : r.to %}
+                                <li class="list-row">
+                                    <a href="{{ u('app_profile', {username: other.username}) }}" class="row nowrap grow" style="--gap:12px;min-width:0">{{ ui.avatar(other, 'sm') }}
+                                        <span style="min-width:0"><b class="truncate" style="display:block">{{ other.name }}{{ ui.pro_tag(other) }}</b><span class="xs muted truncate" style="display:block">@{{ other.username }} · {{ date_long(r.respondedAt ?? r.createdAt, true) }}</span></span></a>
+                                    <div class="row nowrap" style="--gap:6px">
+                                        {% if status == 'PENDING' and tab == 'received' %}
+                                            <form method="post" action="{{ u('app_friend_accept', {id: r.id.toRfc4122}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ ctx.here }}"><button class="btn btn-lime btn-sm">{{ 'friends.accept'|trans }}</button></form>
+                                            <form method="post" action="{{ u('app_friend_decline', {id: r.id.toRfc4122}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ ctx.here }}"><button class="btn btn-ghost btn-sm">{{ 'friends.decline'|trans }}</button></form>
+                                        {% elseif status == 'PENDING' %}
+                                            <form method="post" action="{{ u('app_friend_cancel', {id: r.id.toRfc4122}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ ctx.here }}"><button class="btn btn-ghost btn-sm">{{ 'friends.cancel'|trans }}</button></form>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+
+    <p class="xs muted">{{ 'friends.vs_follow'|trans }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{#
+ # "Luce": saldo, serie, missioni del giorno, post extra e vetrina Prime.
+ # Porting di page() di src/views/light.ts.
+ # Variabili attese: streak, missions, history, active, spotlight_time, free,
+ # photos, extras, rules, extra_cost, extra_days, streak_bonus.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'light.title'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+<div class="stack" style="--gap:24px">
+    <div class="cols cols-2" style="gap:12px">
+        <section class="light-hero"><p class="eyebrow" style="color:var(--lime-ink)">{{ 'light.title'|trans }}</p><p class="light-big"><span aria-hidden="true">✦</span> <span data-light-balance>{{ me.light }}</span></p><p class="small" style="opacity:.8">{{ 'light.sub'|trans }}</p></section>
+        <section class="card pad streak-card"><p class="eyebrow">{{ 'light.streak'|trans }}</p><p class="light-big">🔥 {{ streak }}</p>
+            <p class="small muted">{{ 'light.streak_best'|trans({'%count%': max(me.streakBest, 1)}) }} · {{ 'light.streak_next'|trans({'%count%': 7 - (streak % 7), '%bonus%': streak_bonus}) }}</p>
+            {% if is_pro(me) %}<p class="xs muted mt-2">{{ 'light.freeze_pro'|trans }}</p>{% endif %}</section>
+    </div>
+
+    <section class="card pad" id="missions">
+        <div class="row between"><h2 class="h3">{{ 'light.missions'|trans }}</h2><span class="badge badge-lime">+{{ rules.missions[0] }} ✦</span></div>
+        <p class="small muted mt-1">{{ 'light.missions_sub'|trans }}</p>
+        <ul class="missions mt-4">
+            {% for m in missions %}
+                <li class="mission{{ m.done ? ' done' : '' }}"><span class="m-check" aria-hidden="true">{{ m.done ? '✓' : '' }}</span>
+                    <span class="grow"><span class="small semi">{{ ('light.m.' ~ m.key)|trans({'%count%': m.target}) }}</span>
+                        <span class="meter mt-1" role="progressbar" aria-valuemin="0" aria-valuemax="{{ m.target }}" aria-valuenow="{{ m.progress }}" aria-label="{{ ('light.m.' ~ m.key)|trans({'%count%': m.target}) }}"><i style="width:{{ (m.progress / m.target) * 100 }}%"></i></span></span>
+                    <span class="xs muted tabular">{{ m.progress }}/{{ m.target }}</span></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="card pad"><h2 class="h3">{{ 'light.earn'|trans }}</h2>
+        <ul class="earn mt-3">
+            <li><b>+{{ rules.like[0] }}</b> {{ 'light.r.like'|trans({'%cap%': rules.like[1]}) }}</li>
+            <li><b>+{{ rules.remark[0] }}</b> {{ 'light.r.remark'|trans({'%cap%': rules.remark[1]}) }}</li>
+            <li><b>+{{ rules.comment[0] }}</b> {{ 'light.r.comment'|trans({'%cap%': rules.comment[1]}) }}</li>
+            <li><b>+{{ rules.welcome[0] }}</b> {{ 'light.r.welcome'|trans }} <a class="link" href="{{ u('app_feed') }}?tab=welcome">{{ 'light.tab_welcome'|trans }} →</a></li>
+            <li><b>+{{ rules.post[0] }}</b> {{ 'light.r.post'|trans }}</li>
+            <li><b>+{{ rules.missions[0] }}</b> {{ 'light.r.missions'|trans }}</li>
+            <li><b>+{{ streak_bonus }}</b> {{ 'light.r.streak'|trans }}</li>
+        </ul>
+        <p class="xs muted mt-3">{{ 'light.fair'|trans }}</p>
+    </section>
+
+    <section class="card pad" id="extra">
+        <div class="row between"><h2 class="h3">{{ 'light.extra.title'|trans }}</h2><span class="badge badge-lime">{{ extra_cost }} ✦ = +1</span></div>
+        <p class="small soft mt-1">{{ 'light.extra.rule'|trans({'%n%': extra_cost, '%days%': extra_days}) }}</p>
+        <div class="meter mt-4" role="progressbar" aria-valuemin="0" aria-valuemax="{{ extra_cost }}" aria-valuenow="{{ me.light }}" aria-label="{{ 'light.extra.title'|trans }}"><i style="width:{{ min(100, (me.light / extra_cost) * 100) }}%"></i></div>
+        <p class="xs muted mt-1">{{ 'light.extra.next'|trans({'%n%': extra_cost - me.light}) }}</p>
+        {% if extras|length %}
+            <ul class="list mt-4">
+                {% for e in extras %}<li class="li"><span class="grow small semi">＋ {{ 'light.extra.one'|trans }}</span><span class="xs muted">{{ 'light.extra.until'|trans({'%date%': date_long(e.expiresAt)}) }}</span></li>{% endfor %}
+            </ul>
+            <a class="btn btn-lime btn-sm mt-4" href="{{ u('app_upload') }}">{{ 'nav.upload'|trans }}</a>
+        {% else %}
+            <p class="small muted mt-4">{{ 'light.extra.none'|trans }}</p>
+        {% endif %}
+    </section>
+
+    {% if is_pro(me) %}
+        <section class="card pad" id="spotlight">
+            <div class="row between"><h2 class="h3">{{ 'light.spotlight'|trans }}</h2><span class="badge">{{ 'light.free_pro'|trans }}</span></div>
+            <p class="small soft mt-1">{{ 'light.spotlight_sub'|trans }}</p>
+            {% if active %}
+                <div class="row nowrap mt-4" style="--gap:12px"><span class="rounded-sm" style="width:64px;flex-shrink:0">{{ ui.img(active.photo, 'thumb', 'r-1') }}</span><p class="small"><b>{{ active.photo.title }}</b><br><span class="muted">{{ 'light.spotlight_until'|trans({'%time%': spotlight_time}) }}</span></p></div>
+            {% elseif not free %}
+                <p class="small muted mt-3">{{ 'light.error.month_used'|trans }}</p>
+            {% elseif not photos|length %}
+                <p class="small muted mt-3">{{ 'light.no_public'|trans }}</p>
+            {% else %}
+                <form method="post" action="{{ u('app_light_spotlight') }}" class="stack mt-4" style="--gap:12px">{{ ui.hidden() }}
+                    <fieldset class="pick-grid"><legend class="sr-only">{{ 'vote.pick'|trans }}</legend>
+                        {% for p in photos %}<label class="pick"><input type="radio" name="photo" value="{{ p.id }}" required{{ loop.first ? ' checked' : '' }}>{{ ui.img(p, 'thumb', 'r-1') }}<span class="xs semi truncate">{{ p.title }}</span></label>{% endfor %}
+                    </fieldset>
+                    <button class="btn btn-lime" style="width:fit-content">{{ 'light.spotlight_free_cta'|trans }}</button>
+                </form>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {% if history|length %}
+        <section><h2 class="h3">{{ 'light.history'|trans }}</h2>
+            <ul class="list mt-3">
+                {% for e in history %}<li class="li"><span class="grow small">{{ ('light.h.' ~ e.reason)|trans }}</span><span class="xs muted">{{ time_ago(e.createdAt) }}</span><b class="tabular {{ e.amount >= 0 ? 'delta-up' : 'delta-down' }}">{{ e.amount >= 0 ? '+' : '' }}{{ e.amount }}</b></li>{% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

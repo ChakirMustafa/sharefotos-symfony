@@ -1,0 +1,56 @@
+{#
+ # Verifica di un'esercitazione: l'utente carica la foto-prova e il coach
+ # dice se l'esercizio e' stato applicato. Il caricamento e' riservato ai piani
+ # con la funzione "verify". Porting di verify() di src/views/coach.ts.
+ # Variabili attese: exercise (Exercise), error (stringa, chiave di traduzione).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'verify.title'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% set pro = is_pro(me) %}
+{% set v = exercise.verdict %}
+
+<a href="{{ u('app_coach') }}" class="small muted">← AI Coach</a>
+
+<div class="cols cols-2 mt-4" style="align-items:start">
+    <section class="panel-lime">
+        <p class="eyebrow" style="color:var(--lime-ink)">{{ 'coach.your_ex'|trans }}{% if exercise.issue %} · {{ ('issue.' ~ exercise.issue)|trans }}{% endif %}</p>
+        <h1 class="h2 mt-2">{{ exercise.title }}</h1>
+        <p class="mt-2" style="opacity:.85;line-height:1.6">{{ exercise.instructions }}</p>
+        {% if exercise.status == 'DONE' %}<p class="semi mt-4">✓ {{ ('coach.ex_done_undo'|trans)|split(' – ')|first }}</p>{% endif %}
+    </section>
+
+    <div class="stack" style="--gap:16px">
+        {% if v and exercise.proofPhoto %}
+            <section class="card pad">
+                <div class="rounded" style="background:#000">{{ ui.img(exercise.proofPhoto, 'full', '', true) }}</div>
+                <p class="h3 mt-4{{ v.applied ? ' delta-up' : '' }}">{{ v.applied ? '✓ ' ~ ('verify.applied'|trans) : ('verify.not_yet'|trans) }}</p>
+                <p class="soft mt-2" style="line-height:1.7">{{ v.feedback }}</p>
+                {% if v.provider == 'simulated' %}<p class="alert alert-warn xs mt-3">{{ 'verify.sim_note'|trans }}</p>{% endif %}
+            </section>
+        {% endif %}
+
+        {% if pro %}
+            <form method="post" enctype="multipart/form-data" class="card pad stack" data-busy>
+                {{ ui.hidden() }}
+                <h2 class="h3">{{ (v ? 'verify.again' : 'verify.upload_title')|trans }}</h2>
+                <p class="small soft">{{ 'verify.upload_sub'|trans }}</p>
+                <label for="file" class="dropzone"><img id="preview" alt="" hidden><span id="placeholder" style="padding:24px"><span class="h3" style="display:block">{{ 'upload.pick'|trans }}</span><span class="small muted" style="display:block;margin-top:4px">{{ 'upload.formats'|trans }}</span></span></label>
+                <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" data-preview="#preview" data-placeholder="#placeholder">
+                {% if error %}<p class="alert alert-error">{{ error|trans }}</p>{% endif %}
+                <button class="btn btn-lime btn-block" data-busy-text="{{ 'coach.analyzing'|trans }}">{{ 'verify.submit'|trans }}</button>
+            </form>
+        {% else %}
+            <section class="card pad">
+                <h2 class="h3">{{ 'verify.upload_title'|trans }}</h2>
+                <p class="soft mt-2">{{ 'verify.pro_pitch'|trans }}</p>
+                <a href="{{ u('app_pricing') }}" class="btn btn-lime mt-4">{{ 'pro.unlock'|trans }}</a>
+            </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

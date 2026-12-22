@@ -1,0 +1,98 @@
+{#
+ # Gestione di una fotografia caricata: immagine, dati, diritti e licenza,
+ # luogo, categorie, visibilita' ed eliminazione. Porting di photo(),
+ # rightsCard() e placeCard() di src/views/app.ts.
+ # Variabili attese: photo, categories, asks.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ photo.title }}{% endblock %}
+
+{% block content %}
+{% set p = photo %}
+{% set toggle = p.visibility == 'PUBLIC' ? 'PRIVATE' : 'PUBLIC' %}
+<div class="cols cols-2" style="align-items:start">
+    <div class="rounded" style="background:#000">{{ ui.img(p, 'full', '', true, true) }}</div>
+
+    <div class="stack" style="--gap:16px">
+        <div class="card pad">
+            <h1 class="h2">{{ p.title }}</h1>
+            <p class="small muted mt-1">{{ ui.category_trail(categories) }} · {{ date_long(p.createdAt) }} · {{ ('upload.vis.' ~ p.visibility)|trans }}</p>
+            {% if p.hidden %}<p class="alert alert-error mt-3">{{ 'photo.hidden'|trans }}</p>{% endif %}
+            {% if p.description %}<p class="small soft mt-3">{{ p.description }}</p>{% endif %}
+        </div>
+
+        <div class="card pad" id="rights">
+            <h2 class="semi">© {{ 'rights.title'|trans }}</h2>
+            <form method="post" action="{{ u('app_photo_rights', {id: p.id}) }}" class="stack mt-3" style="--gap:12px">
+                {{ ui.hidden() }}
+                <div>
+                    <label class="label" for="license">{{ 'rights.license'|trans }}</label>
+                    <select class="input" id="license" name="license">{% for l in licenses %}<option value="{{ l }}"{% if l == p.license %} selected{% endif %}>{{ ('license.' ~ l)|trans }}</option>{% endfor %}</select>
+                    <p class="help">{{ 'rights.license_help'|trans }}</p>
+                </div>
+                <label class="check"><input type="checkbox" name="watermark"{% if p.watermark %} checked{% endif %}> <span>{{ 'rights.watermark'|trans }}<span class="xs muted" style="display:block">{{ 'rights.watermark_help'|trans }}</span></span></label>
+                <div><button class="btn btn-white btn-sm">{{ 'action.save'|trans }}</button></div>
+            </form>
+            <h3 class="small bold mt-6">{{ 'license.requests'|trans }} <span class="muted">({{ asks|length }})</span></h3>
+            {% if asks|length %}
+                <ul class="stack mt-3" style="--gap:10px">
+                    {% for a in asks %}
+                        <li class="ask{% if a.status == 'DONE' %} done{% endif %}">
+                            <div class="row nowrap between"><span class="small"><b>{{ a.user.name }}</b> · <span class="badge">{{ ('license.use.' ~ a.usage)|trans }}</span></span><span class="xs muted">{{ date_long(a.createdAt) }}</span></div>
+                            <p class="small soft mt-2 pre">{{ a.message }}</p>
+                            <div class="row mt-2" style="--gap:8px">
+                                <a class="btn btn-lime btn-sm" href="mailto:{{ a.user.email }}?subject={{ (('license.mail_subject'|trans) ~ ': ' ~ p.title)|url_encode }}">{{ 'license.reply'|trans }}</a>
+                                <form method="post" action="{{ u('app_license_done', {id: a.id}) }}">{{ ui.hidden() }}<button class="btn btn-ghost btn-sm">{{ (a.status == 'DONE' ? 'license.reopen' : 'license.done')|trans }}</button></form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="xs muted mt-2">{{ 'license.none'|trans }}</p>
+            {% endif %}
+        </div>
+
+        <div class="card pad" id="place">
+            <h2 class="semi">📍 {{ 'place.title'|trans }}</h2>
+            <p class="small muted mt-1">{{ 'place.pick_help'|trans }}</p>
+            <form method="post" action="{{ u('app_photo_place', {id: p.id}) }}" class="stack mt-3" style="--gap:12px">
+                {{ ui.hidden() }}
+                <si-geo-pick class="map map-pick" lat="{{ p.lat ?? '' }}" lng="{{ p.lng ?? '' }}"><input type="hidden" name="lat" value="" data-ref="lat"><input type="hidden" name="lng" value="" data-ref="lng"></si-geo-pick>
+                <div>
+                    <label class="label" for="geo">{{ 'place.show'|trans }}</label>
+                    <select class="input" id="geo" name="geo">{% for m in ['off', 'approx', 'exact'] %}<option value="{{ m }}"{% if m == (p.lat is not null ? (p.geoExact ? 'exact' : 'approx') : 'off') %} selected{% endif %}>{{ ('place.mode.' ~ m)|trans }}</option>{% endfor %}</select>
+                </div>
+                <div>
+                    <label class="label" for="place-name">{{ 'place.name'|trans }} <span class="muted">({{ 'action.optional'|trans }})</span></label>
+                    <input class="input" id="place-name" name="place" maxlength="80" value="{{ p.place ?? '' }}" placeholder="{{ 'place.name_ph'|trans }}">
+                </div>
+                {% if p.visibility != 'PUBLIC' %}<p class="xs muted">{{ 'place.private_note'|trans }}</p>{% endif %}
+                <div><button class="btn btn-white btn-sm">{{ 'action.save'|trans }}</button></div>
+            </form>
+        </div>
+
+        <form method="post" action="{{ u('app_photo_category', {id: p.id}) }}" class="card pad stack" style="--gap:12px" id="category">
+            {{ ui.hidden() }}
+            {{ ui.category_picker(categories) }}
+            <div><button class="btn btn-white btn-sm">{{ 'action.save'|trans }}</button></div>
+        </form>
+
+        <div class="card pad">
+            <h2 class="semi">{{ 'upload.visibility'|trans }}</h2>
+            <p class="small muted mt-1">{{ ('upload.vis_d.' ~ p.visibility)|trans }}</p>
+            <div class="row mt-4" style="--gap:8px">
+                <form method="post" action="{{ u('app_photo_visibility', {id: p.id}) }}">{{ ui.hidden() }}<input type="hidden" name="visibility" value="{{ toggle }}"><button class="btn btn-white btn-sm">{{ (p.visibility == 'PUBLIC' ? 'photo.make_private' : 'photo.make_public')|trans }}</button></form>
+                {% if p.visibility == 'PUBLIC' %}<a href="{{ u('app_photo', {id: p.id}) }}" class="btn btn-ghost btn-sm">{{ 'photo.view_post'|trans }}</a>{% endif %}
+            </div>
+        </div>
+
+        <details class="danger">
+            <summary>{{ 'photo.delete'|trans }}</summary>
+            <p class="small soft mt-2">{{ 'photo.delete_d'|trans }}</p>
+            <form method="post" action="{{ u('app_photo_delete', {id: p.id}) }}" class="mt-3">{{ ui.hidden() }}<button class="btn btn-danger">{{ 'photo.delete_confirm'|trans }}</button></form>
+        </details>
+    </div>
+</div>
+{% endblock %}

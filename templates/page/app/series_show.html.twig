@@ -1,0 +1,68 @@
+{#
+ # Dettaglio di una serie: caricamento degli scatti (componente si-series),
+ # avvio del culling, oppure riepilogo degli scatti scelti e di quelli scartati.
+ # Porting di seriesShow() di src/views/coach.ts.
+ # Variabili attese: s (Series), photos (mappa id->Photo), uploaded (Photo[]),
+ # max (int).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ s.title }}{% endblock %}
+
+{% block content %}
+{% set r = s.result %}
+{% set head %}
+<a href="{{ u('app_series') }}" class="small muted">← {{ 'series.title'|trans }}</a>
+<div class="row between mt-3">
+    <div><h1 class="h2">{{ s.title }}</h1><p class="small muted">{{ ('genre.' ~ s.genre)|trans }} · {{ date_long(s.createdAt) }}</p></div>
+    <form method="post" action="{{ u('app_series_delete', {id: s.id}) }}">{{ ui.hidden() }}<button class="btn btn-ghost btn-sm">{{ 'series.delete'|trans }}</button></form>
+</div>
+{% endset %}
+
+<div class="stack" style="--gap:0">
+{{ head|raw }}
+
+{% if s.status != 'DONE' or not r %}
+    <si-series class="card pad mt-6" url="{{ u('api_series_photos', {id: s.id}) }}?lang={{ ctx.locale }}" max="{{ max - (uploaded|length) }}" error="{{ 'series.too_many'|trans({'%n%': max}) }}">
+        <label for="files" class="dropzone" style="min-height:160px"><span style="padding:24px"><span class="h3" style="display:block">{{ 'series.drop'|trans }}</span><span class="small muted" style="display:block;margin-top:4px">{{ 'series.drop_sub'|trans({'%n%': max}) }}</span></span></label>
+        <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" class="sr-only" data-ref="input">
+        <p class="small mt-3" data-ref="status" role="status" aria-live="polite">{{ 'series.count'|trans({'%count%': uploaded|length}) }}</p>
+        <div class="thumbs mt-3" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))" data-ref="grid">{% for p in uploaded %}<span>{{ ui.img(p, 'thumb', 'r-1') }}</span>{% endfor %}</div>
+        <form method="post" action="{{ u('app_series_cull', {id: s.id}) }}" class="mt-6" data-busy>{{ ui.hidden() }}
+            <button class="btn btn-lime btn-lg" data-ref="cull" data-busy-text="{{ 'series.culling'|trans }}"{{ uploaded|length < 3 ? ' disabled' : '' }}>{{ 'series.cull'|trans }}</button><p class="xs muted mt-2">{{ 'series.cull_help'|trans }}</p>
+        </form>
+    </si-series>
+{% else %}
+    <p class="soft mt-4">{{ 'series.summary'|trans({'%total%': r.total, '%rejects%': r.rejects|length, '%dupes%': r.duplicates|length, '%picks%': r.picks|length}) }}</p>
+    {% if r.provider == 'simulated' %}<p class="alert alert-warn xs mt-3">{{ 'series.sim_note'|trans }}</p>{% endif %}
+
+    <section class="mt-6">
+        <h2 class="h3">{{ 'series.picks'|trans }}</h2>
+        {% if r.sequence %}<p class="small soft mt-1">{{ r.sequence }}</p>{% endif %}
+        <ol class="picks mt-4">
+            {% for pick in r.picks %}
+                {% if photos[pick.photo] is defined %}{% set p = photos[pick.photo] %}
+                <li class="card"><span class="pick-n" aria-hidden="true">{{ loop.index }}</span><div class="pick-img">{{ ui.img(p, 'thumb') }}</div><div class="pad-sm stack" style="--gap:8px"><p class="small">{{ pick.reason }}</p>
+                {% if p.series is not null %}
+                    <form method="post" action="{{ u('app_series_keep', {id: s.id, photo: p.id}) }}">{{ ui.hidden() }}<button class="btn btn-ghost btn-sm">{{ 'series.keep'|trans }}</button></form>
+                {% else %}
+                    <a href="{{ u('app_photo', {id: p.id}) }}" class="small semi delta-up">✓ {{ 'series.in_portfolio'|trans }}</a>
+                {% endif %}</div></li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+    </section>
+
+    {% set discarded = [] %}
+    {% for id, why in r.rejects %}{% if photos[id] is defined %}{% set discarded = discarded|merge([{id: id, why: why}]) %}{% endif %}{% endfor %}
+    {% for id in r.duplicates|keys %}{% if photos[id] is defined %}{% set discarded = discarded|merge([{id: id, why: 'duplicate'}]) %}{% endif %}{% endfor %}
+    {% if discarded|length %}
+        <section class="mt-8">
+            <h2 class="h3">{{ 'series.discarded'|trans }}</h2>
+            <div class="thumbs mt-3" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">{% for d in discarded %}<span class="discard">{{ ui.img(photos[d.id], 'thumb', 'r-1') }}<span class="b bl badge">{{ ('series.reject.' ~ d.why)|trans }}</span></span>{% endfor %}</div>
+        </section>
+    {% endif %}
+{% endif %}
+</div>
+{% endblock %}

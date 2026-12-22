@@ -1,0 +1,146 @@
+{#
+ # AI Coach dell'area autenticata: memoria dei problemi ricorrenti, piano della
+ # settimana, esercizi aperti, foto non ancora analizzate e storico delle
+ # analisi. Porting di coach() di src/views/coach.ts.
+ # Variabili attese: memory, plan, extras, seriesLeft, remaining, history, open,
+ # unanalyzed, min.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}AI Coach{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% set pro = is_pro(me) %}
+{% set m = memory %}
+
+<div class="stack" style="--gap:28px">
+    <div class="cols cols-2">
+        <div class="card pad glow">
+            <p class="eyebrow">AI Coach</p>
+            <h1 class="h2 mt-2">{{ 'coach.app_h1'|trans }}</h1>
+            <p class="soft mt-2">{{ 'coach.app_sub'|trans }}</p>
+            <a href="{{ u('app_upload') }}" class="btn btn-lime mt-6">{{ 'coach.app_cta'|trans }}</a>
+            <p class="xs muted mt-4">{{ 'coach.remaining'|trans({'%count%': remaining}) }}</p>
+        </div>
+        <div class="stack" style="--gap:12px">
+            <a href="{{ u('app_series') }}" class="card pad tool-card">
+                <span class="tool-ic" aria-hidden="true">{{ ui.icon('stack', 22) }}</span>
+                <span class="grow"><b>{{ 'series.title'|trans }}</b><span class="small muted" style="display:block">{{ 'series.teaser'|trans }}</span></span>
+                <span class="badge">{{ 'series.left_short'|trans({'%n%': seriesLeft}) }}</span>
+            </a>
+            <a href="{{ u('app_wrapped') }}" class="card pad tool-card">
+                <span class="tool-ic" aria-hidden="true">{{ ui.icon('calendar', 22) }}</span>
+                <span class="grow"><b>{{ 'wrapped.title'|trans }}</b><span class="small muted" style="display:block">{{ 'wrapped.teaser'|trans }}</span></span>
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+
+    <section id="memory" class="card pad">
+        <div class="row between">
+            <div><p class="eyebrow">{{ 'memory.eyebrow'|trans }}</p><h2 class="h2 mt-1">{{ 'memory.title'|trans }}</h2></div>
+            {% if not pro %}<span class="badge badge-lime">Prime</span>{% endif %}
+        </div>
+        {% if m.total < min %}
+            <p class="soft mt-3">{{ 'memory.need_more'|trans({'%n%': min}) }}</p>
+            <div class="meter mt-3" role="progressbar" aria-valuemin="0" aria-valuemax="{{ min }}" aria-valuenow="{{ m.total }}" aria-label="{{ 'memory.title'|trans }}"><i style="width:{{ (m.total / min) * 100 }}%"></i></div>
+            <p class="xs muted mt-2">{{ m.total }} / {{ min }}</p>
+        {% elseif m.patterns|length == 0 %}
+            <p class="soft mt-3">{{ 'memory.no_patterns'|trans({'%n%': m.total}) }}</p>
+        {% else %}
+            <p class="soft mt-2">{{ 'memory.sub'|trans({'%n%': m.total}) }}</p>
+            <ul class="patterns mt-4">
+                {% for p in m.patterns %}
+                    {% if pro or loop.index0 == 0 %}
+                    <li>
+                        <div class="row between nowrap"><span class="semi">{{ ('issue.' ~ p.issue)|trans }}</span><span class="small muted tabular">{{ 'memory.in_photos'|trans({'%n%': p.count, '%total%': m.total}) }}</span></div>
+                        <div class="meter mt-2" aria-hidden="true"><i style="width:{{ (p.count / m.total) * 100 }}%"></i></div>
+                        {% if p.improving %}<p class="xs delta-up mt-1">{{ 'memory.improving'|trans({'%n%': p.recent, '%total%': p.recentTotal}) }}</p>{% endif %}
+                    </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% if not pro and m.patterns|length > 1 %}<p class="locked mt-3">{{ 'memory.more_locked'|trans({'%count%': m.patterns|length - 1}) }}</p>{% endif %}
+            {% if pro and m.skills|length %}
+                <div class="cols mt-4" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+                    {% for k, s in m.skills %}
+                        <div class="mini-stat"><p class="xs muted">{{ ('skill.' ~ k)|trans }}</p><p class="semi">{{ ('grade.' ~ grade(s.now))|trans }} {% if s.now != s.before %}<span class="xs {{ s.now > s.before ? 'delta-up' : 'delta-down' }}">{{ s.now > s.before ? '↑' : '↓' }}</span>{% endif %}</p></div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="plan-box mt-6">
+                {% if plan %}
+                    <p class="eyebrow" style="color:var(--lime-ink)">{{ 'plan.this_week'|trans }}</p>
+                    <h3 class="h3 mt-1">{{ ('issue.' ~ plan.issue)|trans }}</h3>
+                    {% if plan.note %}<p class="small mt-2" style="opacity:.85;line-height:1.6">{{ plan.note }}</p>{% endif %}
+                    <ol class="plan-steps mt-4">
+                        {% if plan.exercise %}
+                            <li><b>{{ 'plan.step_ex'|trans }}</b> {{ plan.exercise.title }}<br><span class="small" style="opacity:.8">{{ plan.exercise.instructions }}</span>
+                                <div class="mt-2"><a href="{{ u('app_exercise_verify', {id: plan.exercise.id}) }}" class="btn btn-sm" style="background:var(--lime-ink);color:#fff">{{ plan.exercise.status == 'DONE' ? '✓ ' ~ 'verify.applied'|trans : 'verify.cta'|trans }}</a></div></li>
+                        {% endif %}
+                        {% if extras and extras.lesson %}
+                            <li><b>{{ 'plan.step_lesson'|trans }}</b> <a class="link-ink" href="{{ u('app_academy_lesson', {slug: extras.lesson.slug}) }}">{{ extras.lesson.title }}</a> · {{ extras.lesson.minutes }} min</li>
+                        {% endif %}
+                        {% if extras and extras.challenge %}
+                            <li><b>{{ 'plan.step_challenge'|trans }}</b> <a class="link-ink" href="{{ u('app_challenge', {slug: extras.challenge.slug}) }}">{{ challenge_text(extras.challenge, 'title') }}</a></li>
+                        {% endif %}
+                    </ol>
+                {% else %}
+                    <p class="eyebrow" style="color:var(--lime-ink)">{{ 'plan.this_week'|trans }}</p>
+                    <p class="small mt-2">{{ 'plan.pitch'|trans }}</p>
+                    {% if pro %}
+                        <form method="post" action="{{ u('app_plan_start') }}" class="mt-3" data-busy>{{ ui.hidden() }}<button class="btn btn-sm" data-busy-text="{{ 'coach.analyzing'|trans }}">{{ 'plan.start'|trans }}</button></form>
+                    {% else %}
+                        <a href="{{ u('app_pricing') }}" class="btn btn-sm mt-3" style="background:var(--lime-ink);color:#fff">{{ 'pro.unlock'|trans }}</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card pad">
+        <h2 class="h3">{{ 'coach.open_ex'|trans }}</h2>
+        {% if open|length %}
+            <ul class="stack mt-3" style="--gap:10px">
+                {% for e in open %}
+                    <li class="exercise">
+                        <div class="grow"><p class="semi">{{ e.title }}</p><p class="xs muted">{{ ('skill_it.' ~ e.skill)|trans }}{% if e.issue %} · {{ ('issue.' ~ e.issue)|trans }}{% endif %}</p></div>
+                        <a href="{{ u('app_exercise_verify', {id: e.id}) }}" class="btn btn-ghost btn-sm">{{ 'verify.cta_short'|trans }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="small muted mt-2">{{ 'coach.no_ex'|trans }}</p>
+        {% endif %}
+        <a href="{{ u('app_me') }}#exercises" class="link small mt-4" style="display:inline-block">{{ 'coach.all_ex'|trans }} →</a>
+    </section>
+
+    {% if unanalyzed|length %}
+        <section>
+            <h2 class="h3">{{ 'coach.unanalyzed'|trans }}</h2>
+            <div class="thumbs mt-3" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">
+                {% for p in unanalyzed %}<a href="{{ u('app_photo_edit', {id: p.id}) }}">{{ ui.img(p, 'thumb', 'r-1') }}</a>{% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section>
+        <h2 class="h3">{{ 'coach.history'|trans }}</h2>
+        {% if history|length %}
+            <ul class="list mt-3">
+                {% for a in history %}
+                    <li><a href="{{ u('app_coach_analysis', {id: a.id}) }}">
+                        <span class="rounded-sm" style="width:56px;flex-shrink:0">{{ ui.img(a.photo, 'thumb', 'r-1') }}</span>
+                        <span class="grow" style="min-width:0"><span class="semi truncate" style="display:block">{{ a.photo.title }}</span><span class="small muted truncate" style="display:block">{{ a.nextStep ?: ('genre.' ~ a.genre)|trans }}</span></span>
+                        <span class="xs muted">{{ time_ago(a.createdAt) }}</span>
+                    </a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty mt-3">{{ 'coach.no_history'|trans }}</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

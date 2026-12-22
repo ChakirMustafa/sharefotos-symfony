@@ -1,0 +1,36 @@
+{#
+ # Scrittura di una critica: la foto richiesta e la domanda del suo autore a
+ # sinistra, il modulo con i suggerimenti del coach a destra. Porting di
+ # write() di src/views/critique.ts.
+ # Variabili attese: req, form ({works, tryNext}), error, min.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'critique.write_title'|trans }}{% endblock %}
+
+{% block content %}
+<a href="{{ u('app_critique') }}" class="small muted">← {{ 'nav.critique'|trans }}</a>
+<div class="cols cols-2 mt-4" style="align-items:start">
+    <div class="stack">
+        <div class="rounded" style="background:#000">{{ ui.img(req.photo, 'full', '', true, true) }}</div>
+        <div class="row nowrap">{{ ui.avatar(req.requester, 'sm', true) }}<div class="grow"><p class="semi">{{ req.photo.title }}</p><p class="xs muted">{{ req.requester.name }} · {{ ('genre.' ~ req.photo.genre)|trans }} · {{ ('level.' ~ req.requester.level)|trans }}</p></div></div>
+        {% if req.question %}<p class="alert alert-warn">💬 „{{ req.question }}“</p>{% endif %}
+    </div>
+    <form method="post" class="card pad stack">{{ ui.hidden() }}
+        <h1 class="h3">{{ 'critique.write_title'|trans }}</h1>
+        <p class="small soft">{{ 'critique.write_sub'|trans }}</p>
+        <si-hints class="hints-box" url="{{ u('api_critique_hints', {id: req.id}) }}?lang={{ ctx.locale }}" busy="{{ 'critique.hints_busy'|trans }}">
+            <div class="row between nowrap"><p class="small semi">{{ 'critique.hints_title'|trans }}</p><button type="button" class="btn btn-ghost btn-sm" data-ref="button">{{ 'critique.hints_cta'|trans }}</button></div>
+            <p class="xs muted mt-1">{{ 'critique.hints_help'|trans }}</p>
+            <ul class="hints mt-2" data-ref="list" hidden></ul>
+            <p class="alert alert-error xs mt-2" data-ref="error" hidden></p>
+        </si-hints>
+        <div><label class="label" for="works">👍 {{ 'critique.works'|trans }}</label><textarea class="input" id="works" name="works" rows="4" required>{{ form.works }}</textarea></div>
+        <div><label class="label" for="tryNext">🎯 {{ 'critique.try'|trans }}</label><textarea class="input" id="tryNext" name="tryNext" rows="4" required>{{ form.tryNext }}</textarea></div>
+        <p class="help">{{ 'critique.min'|trans({'%n%': min}) }}</p>
+        {% if error %}<p class="alert alert-error">{{ error|trans }}</p>{% endif %}
+        <button class="btn btn-lime btn-block btn-lg">{{ 'critique.send'|trans }}</button>
+    </form>
+</div>
+{% endblock %}

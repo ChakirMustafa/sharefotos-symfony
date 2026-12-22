@@ -1,0 +1,72 @@
+{#
+ # Portfolio dell'autore: pubblicazione, dati di contatto, layout e scelta
+ # ordinata delle foto pubbliche. Porting di portfolioEditor() e
+ # portfolioLocked() di src/views/app.ts.
+ # Variabili attese: locked, photos, limit.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'portfolio.title'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% if locked %}
+<div class="stack" style="--gap:22px">
+    <h1 class="h2">{{ 'portfolio.title'|trans }}</h1>
+    <div class="mt-6" style="max-width:640px">
+        {{ ui.upgrade_box(plan_names['PLUS'], 'portfolio.title'|trans, 'upgrade.portfolio'|trans({'%n%': plan_feature('PLUS', 'portfolio_photos')})) }}
+    </div>
+</div>
+{% else %}
+{% set link = u('app_portfolio_public', {username: me.username}) %}
+<div class="stack" style="--gap:22px;max-width:960px">
+    <div class="row between">
+        <div>
+            <h1 class="h2">{{ 'portfolio.title'|trans }}</h1>
+            <p class="soft mt-1">{{ 'portfolio.sub'|trans }}</p>
+        </div>
+        <a href="{{ link }}" class="btn btn-ghost" target="_blank" rel="noopener">{{ (me.portfolioOn ? 'portfolio.open' : 'portfolio.preview')|trans }} ↗</a>
+    </div>
+
+    <form method="post" action="{{ u('app_portfolio') }}" class="stack" style="--gap:22px">
+        {{ ui.hidden() }}
+        <section class="card pad stack" style="--gap:14px">
+            <label class="check"><input type="checkbox" name="on"{% if me.portfolioOn %} checked{% endif %}> <span><b>{{ 'portfolio.publish'|trans }}</b><span class="xs muted" style="display:block">{{ 'portfolio.publish_help'|trans }} <span class="mono">{{ link }}</span></span></span></label>
+            <div class="cols cols-2" style="gap:12px">
+                <div><label class="label" for="headline">{{ 'portfolio.headline'|trans }}</label><input class="input" id="headline" name="headline" maxlength="100" value="{{ me.headline ?? '' }}" placeholder="{{ 'portfolio.headline_ph'|trans }}"></div>
+                <div><label class="label" for="city">{{ 'portfolio.city'|trans }}</label><input class="input" id="city" name="city" maxlength="60" value="{{ me.city ?? '' }}"></div>
+                <div><label class="label" for="website">{{ 'portfolio.website'|trans }}</label><input class="input" id="website" name="website" type="url" maxlength="200" value="{{ me.website ?? '' }}" placeholder="https://"></div>
+                <div><label class="label" for="contactEmail">{{ 'portfolio.contact'|trans }}</label><input class="input" id="contactEmail" name="contactEmail" type="email" value="{{ me.contactEmail ?? '' }}"><p class="help">{{ 'portfolio.contact_help'|trans }}</p></div>
+            </div>
+            <fieldset>
+                <legend class="label">{{ 'portfolio.layout'|trans }}</legend>
+                <div class="cols cols-3" style="gap:8px">
+                    {% for l in layouts %}<label><input type="radio" name="layout" value="{{ l }}" class="sr-only"{% if me.portfolioLayout == l %} checked{% endif %}><span class="option layout-opt"><i class="lo lo-{{ l }}" aria-hidden="true"><b></b><b></b><b></b><b></b></i><b>{{ ('portfolio.layout.' ~ l)|trans }}</b></span></label>{% endfor %}
+                </div>
+            </fieldset>
+        </section>
+
+        <section>
+            <div class="row between">
+                <h2 class="h3">{{ 'portfolio.photos'|trans }}</h2>
+                <p class="small muted"><si-count for="photos" max="{{ limit }}"></si-count> / {{ limit }}</p>
+            </div>
+            <p class="small muted mt-1">{{ 'portfolio.photos_help'|trans }}</p>
+            {% if photos|length %}
+                <si-sort class="pick-grid mt-4">
+                    {% for p in photos %}
+                    <label class="pick" draggable="true"><input type="checkbox" name="photos" value="{{ p.id }}"{% if p.portfolioPos is not null %} checked{% endif %}>{{ ui.img(p, 'thumb') }}
+                        <span class="pick-bar"><button type="button" data-move="-1" aria-label="←">←</button><span class="truncate xs">{{ p.title }}</span><button type="button" data-move="1" aria-label="→">→</button></span></label>
+                    {% endfor %}
+                </si-sort>
+            {% else %}
+                <p class="empty mt-3">{{ 'portfolio.no_public'|trans }}</p>
+            {% endif %}
+        </section>
+
+        <div class="row"><button class="btn btn-lime btn-lg">{{ 'action.save'|trans }}</button></div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{#
+ # Messaggi: elenco delle conversazioni e conversazione scelta. La parte viva
+ # (elenco e thread) e' gestita dai Web Component si-inbox e si-thread.
+ # Porting di inbox() di src/views/messages.ts.
+ # Variabili attese: selected, rows (list<{other, last, unread, at}>),
+ # msg_base, user_base.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'messages.title'|trans }}{% endblock %}
+
+{% block content %}
+<div class="inbox{{ selected ? ' has-thread' }}">
+    <section class="inbox-list card">
+        <header class="inbox-head">
+            <h1 class="h3">{{ 'messages.title'|trans }}</h1>
+            <button type="button" class="btn btn-lime btn-sm" data-chat-new>{{ ui.icon('critique', 18) }} {{ 'messages.new'|trans }}</button>
+        </header>
+        <si-inbox class="inbox-rows" i18n="{{ chat_i18n() }}" selected="{{ selected }}" base="{{ msg_base }}">
+            {% if rows|length %}
+                {% for r in rows %}
+                <a class="inbox-row{{ r.unread ? ' unread' }}" href="{{ u('app_messages', {username: r.other.username}) }}"{% if r.other.username == selected %} aria-current="page"{% endif %}>
+                    {{ ui.avatar(r.other, 'sm') }}
+                    <span class="grow" style="min-width:0">
+                        <span class="row nowrap between" style="--gap:8px"><b class="truncate">{{ r.other.name }}{{ ui.pro_tag(r.other) }}</b><span class="xs muted" style="flex:none">{{ time_ago(r.at) }}</span></span>
+                        <span class="row nowrap between" style="--gap:8px"><span class="small muted truncate">{% if r.last.sender.id.toRfc4122 == ctx.user.id.toRfc4122 %}{{ 'messages.you'|trans }} {% endif %}{{ r.last.deletedAt ? 'messages.deleted'|trans : r.last.body }}</span>{% if r.unread %}<span class="badge badge-pink">{{ r.unread }}</span>{% endif %}</span>
+                    </span>
+                </a>
+                {% endfor %}
+            {% else %}
+                <p class="empty" style="margin:16px">{{ 'messages.inbox_empty'|trans }}</p>
+            {% endif %}
+        </si-inbox>
+    </section>
+    <section class="inbox-thread card">
+        {% if selected %}
+            <a class="inbox-back small" href="{{ u('app_messages') }}">← {{ 'messages.title'|trans }}</a><si-thread username="{{ selected }}" i18n="{{ chat_i18n() }}" base="{{ user_base }}"></si-thread>
+        {% else %}
+            <div class="inbox-pick">
+                <span class="inbox-pick-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg></span>
+                <p class="h3">{{ 'messages.pick'|trans }}</p>
+                <p class="small muted">{{ 'messages.rule'|trans }}</p>
+                <button type="button" class="btn btn-lime mt-4" data-chat-new>{{ 'messages.new'|trans }}</button>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

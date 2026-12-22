@@ -1,0 +1,161 @@
+{#
+ # Dettaglio di un'analisi del coach: anteprima del ritaglio e dell'edit
+ # suggeriti, rubrica dei criteri, punti di forza e margini di miglioramento,
+ # esercitazioni collegate, domande di follow-up e voto di utilita'.
+ # Porting di analysis() di src/views/coach.ts.
+ # Variabili attese: a (Analysis), exercises (Exercise[]), chatLimit (int).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ a.photo.title }} · AI Coach{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% set pro = is_pro(me) %}
+{% set crop = a.crop %}
+{% set edit = a.edit %}
+{% set e = a.photo.exif %}
+{% set asked = a.chat|filter(m => m.role == 'user')|length %}
+{% set scores = {composition: a.composition, light: a.light, impact: a.impact, technique: a.technique} %}
+{% set ink %}style="background:var(--lime-ink);color:#fff"{% endset %}
+
+{# Riga descrittiva dell'edit suggerito, mostrata sotto l'anteprima. #}
+{% set editLine = '' %}
+{% if edit %}
+    {% set ev = (edit.exposure >= 0 ? '+' : '') ~ edit.exposure|number_format(1, '.', '') %}
+    {% set cnum = (edit.contrast >= 0 ? '+' : '') ~ edit.contrast|number_format(0, '.', '') %}
+    {% set snum = (edit.saturation >= 0 ? '+' : '') ~ edit.saturation|number_format(0, '.', '') %}
+    {% set editLine = 'lens.edit_values'|trans({'%ev%': ev, '%c%': cnum, '%s%': snum}) ~ ' · ' ~ (edit.reason|default('')) %}
+{% endif %}
+
+<div class="cols cols-2" style="align-items:start">
+    <div class="stack" style="--gap:16px">
+        <si-lens class="lens" crop="{{ crop|json_encode }}" edit="{{ edit|json_encode }}">
+            <div class="lens-frame">
+                <div class="lens-view" data-ref="view"><img src="{{ media_url(a.photo, 'full') }}" alt="{{ a.photo.title }}" data-ref="img"{% if a.photo.width and a.photo.height %} width="{{ a.photo.width }}" height="{{ a.photo.height }}"{% endif %}></div>
+                <div class="lens-grid" data-ref="grid" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            {% if crop or edit %}
+                <div class="lens-bar">
+                    <div class="seg" role="group" aria-label="{{ 'lens.label'|trans }}">
+                        <button type="button" class="seg-btn" aria-pressed="true" data-mode="original">{{ 'lens.original'|trans }}</button>
+                        {% if crop %}<button type="button" class="seg-btn" aria-pressed="false" data-mode="crop">{{ 'lens.crop'|trans }}</button>{% endif %}
+                        {% if edit %}<button type="button" class="seg-btn" aria-pressed="false" data-mode="edit">{{ 'lens.edit'|trans }}</button>{% endif %}
+                        {% if crop and edit %}<button type="button" class="seg-btn" aria-pressed="false" data-mode="both">{{ 'lens.both'|trans }}</button>{% endif %}
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" aria-pressed="false" data-ref="grid-btn">{{ 'lens.grid'|trans }}</button>
+                </div>
+                <p class="small soft lens-caption" data-ref="caption" data-crop="{{ crop.reason|default('') }}" data-edit="{{ editLine }}">{{ 'lens.hint'|trans }}</p>
+            {% endif %}
+        </si-lens>
+
+        <div class="row between">
+            <div><h1 class="h3">{{ a.photo.title }}</h1><p class="small muted">{{ ('genre.' ~ a.genre)|trans }} · {{ date_long(a.createdAt) }}</p></div>
+            <a href="{{ u('app_photo_edit', {id: a.photo.id}) }}" class="btn btn-ghost btn-sm">{{ 'photo.manage'|trans }}</a>
+        </div>
+
+        <section class="card pad-sm">
+            <h2 class="h3">{{ 'exif.title'|trans }}</h2>
+            {% if exif_line(e) %}
+                <p class="mono small mt-2">{{ exif_line(e) }}{% if e.model %} <span class="muted">· {{ e.make|default('') }} {{ e.model }}</span>{% endif %}</p>
+                {% if a.exifNotes|length %}<ul class="dots mt-2">{% for n in a.exifNotes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+            {% else %}
+                <p class="small muted mt-1">{{ 'exif.missing'|trans }}</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="stack" style="--gap:16px">
+        <section class="card pad">
+            <h2 class="h3">{{ (a.provider == 'simulated' ? 'coach.feedback_demo' : 'coach.feedback')|trans }}</h2>
+            {% if a.nextStep %}
+                <div class="next-step mt-4"><p class="eyebrow" style="color:var(--lime-ink)">{{ 'coach.next_step'|trans }}</p><p class="h3 mt-1" style="line-height:1.35">{{ a.nextStep }}</p></div>
+            {% endif %}
+            <p class="mt-4 soft" style="line-height:1.75">{{ a.summary }}</p>
+            {% if a.provider == 'simulated' %}<p class="alert alert-warn xs mt-4">{{ 'coach.sim_note'|trans }}</p>{% endif %}
+        </section>
+
+        <section class="card pad">
+            <div class="row between nowrap"><h2 class="h3">{{ 'rubric.title'|trans }}</h2><span class="xs muted">{{ 'rubric.sub'|trans }}</span></div>
+            <div class="rubric mt-4">
+                {% for skill in skills %}
+                    {% set lv = grade(scores[skill]) %}
+                    <details class="rubric-skill"{{ lv == 'base' ? ' open' : '' }}>
+                        <summary><span class="semi">{{ ('skill.' ~ skill)|trans }}</span><span class="grade grade-{{ lv }}">{{ ('grade.' ~ lv)|trans }}</span></summary>
+                        {% if a.rubric[skill] is defined and a.rubric[skill] %}
+                            <ul class="checks">
+                                {% for k, ok in a.rubric[skill] %}
+                                    <li class="{{ ok ? 'ok' : 'ko' }}"><span aria-hidden="true">{{ ok ? '✓' : '✗' }}</span><span class="sr-only">{{ (ok ? 'action.yes' : 'action.no')|trans }}:</span> {{ ('rubric.' ~ k)|trans }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </details>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="cols cols-2" style="gap:12px">
+            <div class="card pad-sm"><h3 class="semi">{{ 'coach.strengths'|trans }}</h3><ul class="dots">{% for s in a.strengths %}<li>{{ s }}</li>{% endfor %}</ul></div>
+            <div class="card pad-sm"><h3 class="semi">{{ 'coach.improve'|trans }}</h3><ul class="dots warn">{% for s in a.improvements %}<li>{{ s }}</li>{% endfor %}</ul></div>
+        </section>
+
+        {% if exercises|length %}
+            <section class="panel-lime">
+                <p class="eyebrow" style="color:var(--lime-ink)">{{ 'coach.your_ex'|trans }}</p>
+                {% for x in exercises %}
+                    {% set v = x.verdict %}
+                    <p class="h3 mt-3">{{ x.title }}</p><p class="small mt-1" style="opacity:.8;line-height:1.6">{{ x.instructions }}</p>
+                    {% if v %}<p class="small mt-2 semi">{{ v.applied ? '✓ ' ~ ('verify.applied'|trans) : ('verify.not_yet'|trans) }}</p>{% endif %}
+                    <div class="row mt-3" style="--gap:8px">
+                        <a href="{{ u('app_exercise_verify', {id: x.id}) }}" class="btn btn-sm" {{ ink|raw }}>{{ 'verify.cta'|trans }}{{ pro ? '' : ' · Prime' }}</a>
+                        <form method="post" action="{{ u('app_exercise_toggle', {id: x.id}) }}">{{ ui.hidden() }}<button class="btn btn-sm btn-on-lime">{{ x.status == 'DONE' ? '✓ ' ~ ('coach.ex_done_undo'|trans) : ('coach.ex_mark_done'|trans) }}</button></form>
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <section class="card pad" id="chat">
+            <div class="row between nowrap">
+                <h2 class="h3">{{ 'chat.title'|trans }}</h2>
+                {% if chatLimit %}<span class="xs muted">{{ 'chat.left'|trans({'%n%': chatLimit - asked}) }}</span>{% else %}<span class="badge badge-lime">Prime</span>{% endif %}
+            </div>
+            {% if a.chat|length %}
+                <ol class="chat mt-4">
+                    {% for m in a.chat %}
+                        <li class="msg msg-{{ m.role }}"><span class="sr-only">{{ m.role == 'user' ? ('chat.you'|trans) : 'AI Coach' }}:</span>{{ m.text }}</li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+            {% if chatLimit %}
+                {% if asked < chatLimit %}
+                    <form method="post" action="{{ u('app_coach_ask', {id: a.id}) }}" class="mt-4 stack" style="--gap:8px" data-busy>
+                        {{ ui.hidden() }}
+                        <label class="label" for="question">{{ 'chat.label'|trans }}</label>
+                        <textarea class="input" id="question" name="question" rows="2" maxlength="500" required placeholder="{{ 'chat.placeholder'|trans }}"></textarea>
+                        <button class="btn btn-lime btn-sm" data-busy-text="{{ 'chat.busy'|trans }}">{{ 'chat.send'|trans }}</button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <p class="small soft mt-2">{{ 'chat.teaser'|trans }}</p>
+                <a href="{{ u('app_pricing') }}" class="btn btn-lime btn-sm mt-3">{{ 'pro.unlock'|trans }}</a>
+            {% endif %}
+        </section>
+
+        <section class="card pad-sm row between">
+            <p class="small semi">{{ 'coach.useful'|trans }}</p>
+            {% if a.helpful is null %}
+                <form method="post" action="{{ u('app_coach_rate', {id: a.id}) }}" class="row" style="--gap:8px">
+                    {{ ui.hidden() }}
+                    <button name="helpful" value="1" class="btn btn-ghost btn-sm">{{ 'action.yes'|trans }}</button>
+                    <button name="helpful" value="0" class="btn btn-ghost btn-sm">{{ 'action.no'|trans }}</button>
+                </form>
+            {% else %}
+                <p class="small muted">{{ 'coach.thanks_rating'|trans }}</p>
+            {% endif %}
+        </section>
+
+        <a href="{{ u('app_critique') }}" class="card pad-sm row between" style="display:flex"><span><b class="small">{{ 'coach.ask_humans'|trans }}</b><span class="xs muted" style="display:block">{{ 'coach.ask_humans_sub'|trans }}</span></span><span aria-hidden="true">→</span></a>
+    </div>
+</div>
+{% endblock %}

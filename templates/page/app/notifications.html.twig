@@ -1,0 +1,35 @@
+{#
+ # Notifiche: elenco delle attivita' recenti con destinazione, attore e
+ # miniatura. Porting di notifications() di src/views/app.ts.
+ # Variabili attese: rows (lista di {n, href}).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.notifications'|trans }}{% endblock %}
+
+{% block content %}
+<div style="max-width:640px">
+    <h1 class="h2">{{ 'nav.notifications'|trans }}</h1>
+    {% if rows|length %}
+        <ul class="list mt-6">
+            {% for row in rows %}
+                {% set n = row.n %}
+                <li class="{{ n.readAt ? '' : 'unread' }}">
+                    <a href="{{ row.href }}">
+                        {% if n.actor %}{{ ui.avatar(n.actor, 'sm', not n.readAt) }}{% endif %}
+                        <span class="grow small">
+                            <b>{{ n.actor ? n.actor.name : 'Fotoshare' }}</b>{% if n.actor %}{{ ui.pro_tag(n.actor) }}{% endif %} {{ ('notif.' ~ n.type)|trans }}{% if n.type == 'reaction' and n.detail %} {{ n.detail }}{% endif %}
+                            {% if n.detail and n.type in ['comment', 'reply', 'license', 'message'] %}<span class="soft clamp-2" style="display:block">„{{ n.detail }}“</span>{% endif %}
+                            <span class="xs muted" style="display:block">{{ time_ago(n.createdAt) }}</span>
+                        </span>
+                        {% if n.photo %}<span class="rounded-sm" style="width:48px;flex-shrink:0">{{ ui.img(n.photo, 'thumb', 'r-1') }}</span>{% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty mt-6">{{ 'notif.empty'|trans }}</p>
+    {% endif %}
+</div>
+{% endblock %}

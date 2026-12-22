@@ -1,0 +1,111 @@
+{#
+ # Bacheca delle critiche tra pari: come funziona l'economia dei crediti, la
+ # coda delle foto in attesa, la richiesta di una critica per una propria foto
+ # e le critiche ricevute. Porting di hub() di src/views/critique.ts.
+ # Variabili attese: queue, mine, received, cost, my_photos.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.critique'|trans }}{% endblock %}
+
+{% block content %}
+{% set me = ctx.user %}
+{% set short = me.critiqueCredits < cost %}
+
+<div class="stack" style="--gap:28px">
+    <div class="card pad glow">
+        <div class="row between">
+            <div>
+                <p class="eyebrow">{{ 'nav.critique'|trans }}</p>
+                <h1 class="h2 mt-2">{{ 'critique.hub_h1'|trans }}</h1>
+                <p class="soft mt-2" style="max-width:34rem">{{ 'critique.hub_sub'|trans({'%cost%': cost}) }}</p>
+            </div>
+            <div class="center">
+                <p class="big-num grad-text" style="font-size:52px">{{ me.critiqueCredits }}</p>
+                <p class="xs muted semi">{{ 'critique.credits_short'|trans }}</p>
+            </div>
+        </div>
+        <div class="cols cols-3 mt-6" style="gap:10px">
+            {% for s in ['give', 'earn', 'receive'] %}
+                <div style="background:var(--surface-2);border-radius:14px;padding:14px">
+                    <p class="semi small">{{ loop.index }}. {{ ('critique.step.' ~ s ~ '.t')|trans }}</p>
+                    <p class="xs muted mt-1">{{ ('critique.step.' ~ s ~ '.d')|trans({'%cost%': cost}) }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <section>
+        <div class="row between"><h2 class="h3">{{ 'critique.queue_title'|trans }}</h2><span class="badge badge-lime">+1 {{ 'critique.credit_each'|trans }}</span></div>
+        {% if queue|length %}
+            <div class="cols cols-3 mt-4" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+                {% for q in queue %}
+                    <a href="{{ u('app_critique_write', {id: q.request.id}) }}" class="card" style="overflow:hidden;display:block">{{ ui.img(q.request.photo, 'thumb', 'r-43') }}
+                        <div class="pad-sm">
+                            <p class="semi truncate">{{ q.request.photo.title }}</p>
+                            <p class="xs muted">{{ q.request.requester.name }} · {{ ('genre.' ~ q.request.photo.genre)|trans }} · {{ 'critique.given_of'|trans({'%n%': q.given, '%m%': q.request.wanted}) }}</p>
+                            {% if q.request.question %}<p class="xs soft mt-2 clamp-2">💬 {{ q.request.question }}</p>{% endif %}
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty mt-4">{{ 'critique.queue_empty'|trans }}</p>
+        {% endif %}
+    </section>
+
+    <section class="card pad">
+        <h2 class="h3">{{ 'critique.request_title'|trans }}</h2>
+        {% if my_photos|length %}
+            <form method="post" action="{{ u('app_critique_request') }}" class="stack mt-4" style="--gap:12px">{{ ui.hidden() }}
+                <div>
+                    <label class="label" for="photo">{{ 'critique.which_photo'|trans }}</label>
+                    <select class="input" id="photo" name="photo" required>{% for p in my_photos %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}</select>
+                </div>
+                <div>
+                    <label class="label" for="question">{{ 'critique.question'|trans }} <span class="muted">({{ 'action.optional'|trans }})</span></label>
+                    <input class="input" id="question" name="question" maxlength="300" placeholder="{{ 'critique.question_ph'|trans }}">
+                </div>
+                <div class="row"><button class="btn btn-lime"{% if short %} disabled{% endif %}>{{ 'critique.request_btn'|trans({'%cost%': cost}) }}</button>{% if short %}<span class="small muted">{{ 'critique.need_more'|trans({'%n%': cost - me.critiqueCredits}) }}</span>{% endif %}</div>
+            </form>
+        {% else %}
+            <p class="small muted mt-2">{{ 'challenge.upload_first'|trans }} <a href="{{ u('app_upload') }}" class="link">{{ 'nav.upload'|trans }}</a></p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2 class="h3">{{ 'critique.received'|trans }}</h2>
+        {% if received|length %}
+            <div class="stack mt-4" style="--gap:12px">
+                {% for k in received %}
+                    {% set head %}
+                        <div class="row nowrap"><a href="{{ u('app_photo', {id: k.request.photo.id}) }}" class="rounded-sm" style="width:52px;flex-shrink:0">{{ ui.img(k.request.photo, 'thumb', 'r-1') }}</a>
+                            <div class="grow"><p class="small"><b>{{ k.author.name }}</b> {{ 'critique.on'|trans }} „{{ k.request.photo.title }}“</p><p class="xs muted">{{ time_ago(k.createdAt) }}{% if k.aiAssisted %} · {{ 'critique.ai_assisted'|trans }}{% endif %}</p></div>
+                        </div>
+                    {% endset %}
+                    {% set foot %}
+                        <div class="row mt-4" style="--gap:8px">{% if k.helpful is null %}<span class="small muted">{{ 'critique.was_helpful'|trans }}</span><form method="post" action="{{ u('app_critique_rate', {id: k.id}) }}" class="row" style="--gap:6px">{{ ui.hidden() }}
+                            <button name="helpful" value="1" class="btn btn-ghost btn-sm">🙏 {{ 'action.yes'|trans }}</button><button name="helpful" value="0" class="btn btn-ghost btn-sm">{{ 'action.no'|trans }}</button></form>{% else %}<span class="small muted">{{ (k.helpful ? 'critique.marked_helpful' : 'critique.rated')|trans }}</span>{% endif %}
+                        </div>
+                    {% endset %}
+                    {{ ui.critique_card(k, head, foot) }}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty mt-4">{{ 'critique.received_empty'|trans }}</p>
+        {% endif %}
+    </section>
+
+    {% if mine|length %}
+        <section>
+            <h2 class="h3">{{ 'critique.my_requests'|trans }}</h2>
+            <ul class="list mt-3">
+                {% for r in mine %}
+                    <li><a href="{{ u('app_photo', {id: r.photo.id}) }}#critiques"><span class="rounded-sm" style="width:44px;flex-shrink:0">{{ ui.img(r.photo, 'thumb', 'r-1') }}</span><span class="grow small semi truncate">{{ r.photo.title }}</span><span class="badge {{ r.status == 'OPEN' ? 'badge-lime' : '' }}">{{ ('critique.status.' ~ r.status)|trans }}</span></a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

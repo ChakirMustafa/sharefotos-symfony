@@ -1,0 +1,99 @@
+{#
+ # Caricamento di una fotografia: anteprima del file, titolo, categorie,
+ # visibilita', diritti/licenza e luogo, con la quota settimanale in testa.
+ # Porting di upload() e uploadLimit() di src/views/app.ts.
+ # Variabili attese: form, error, quota, limit, next_plan, when, extra_cost,
+ # analyze_remaining.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.upload'|trans }}{% endblock %}
+
+{% block content %}
+    <h1 class="h2">{{ 'upload.h1'|trans }}</h1>
+
+    {% if limit %}
+        {# Limite settimanale raggiunto: quando si libera il prossimo posto #}
+        {% set photos = quota.limit == 1 ? 'upload.one_photo'|trans : 'upload.n_photos'|trans({'%n%': quota.limit}) %}
+        {% set limit_text = 'upload.limit_text'|trans({'%plan%': plan_label(ctx.user), '%photos%': photos, '%date%': when}) %}
+        {% if next_plan %}
+            {% set limit_text = limit_text ~ ' ' ~ 'upload.limit_more'|trans({'%plan%': plan_label(next_plan), '%n%': plan_feature(next_plan, 'uploads_week')}) %}
+        {% endif %}
+        <div class="mt-6" style="max-width:640px">
+            {% if next_plan %}
+                {{ ui.upgrade_box(plan_label(next_plan), 'upload.limit_title'|trans, limit_text) }}
+            {% else %}
+                <section class="card pad"><h2 class="h3">{{ 'upload.limit_title'|trans }}</h2><p class="soft mt-2">{{ limit_text }}</p></section>
+            {% endif %}
+            <p class="small muted mt-4">✦ {{ 'upload.earn_extra'|trans({'%n%': extra_cost}) }} <a class="link" href="{{ u('app_light') }}#extra">{{ 'light.title'|trans }} →</a></p>
+        </div>
+    {% else %}
+        <p class="soft mt-1">{{ 'upload.sub'|trans }}{% if quota.limit < 9223372036854775807 %} <span class="muted">· {{ 'upload.quota'|trans({'%used%': quota.used, '%limit%': quota.limit}) }}{% if quota.extras|length %} · {{ 'upload.extras'|trans({'%count%': quota.extras|length, '%date%': date_long(quota.extras[0].expiresAt)}) }}{% endif %}</span>{% endif %}</p>
+
+        <form method="post" enctype="multipart/form-data" action="{{ u('app_upload') }}" class="cols cols-2 mt-6" style="align-items:start" data-busy>
+            {{ ui.hidden() }}
+            <div>
+                <div class="upload-preview">
+                    <label for="file" class="dropzone">
+                        <img id="preview" alt="" hidden>
+                        <span id="placeholder" style="padding:24px"><span style="font-size:40px;display:block">📷</span><span class="h3" style="display:block;margin-top:8px">{{ 'upload.pick'|trans }}</span><span class="small muted" style="display:block;margin-top:4px">{{ 'upload.formats'|trans }}</span></span>
+                    </label>
+                    <button type="button" class="upload-remove" data-clear-file aria-controls="file" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                        {{ 'upload.remove_photo'|trans }}
+                    </button>
+                </div>
+                <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" data-preview="#preview" data-placeholder="#placeholder">
+                <p class="help">🔒 {{ 'upload.exif'|trans }}</p>
+            </div>
+            <div class="stack">
+                <div>
+                    <label class="label" for="title">{{ 'upload.title'|trans }}</label>
+                    <input id="title" name="title" class="input" required maxlength="100" value="{{ form.title }}" placeholder="{{ 'upload.title_ph'|trans }}">
+                </div>
+                <div>{{ ui.category_picker(form.categories, true) }}</div>
+                <div>
+                    <label class="label" for="description">{{ 'upload.caption'|trans }} <span class="muted">({{ 'action.optional'|trans }})</span></label>
+                    <textarea id="description" name="description" rows="3" class="input" placeholder="{{ 'upload.caption_ph'|trans }}">{{ form.description }}</textarea>
+                </div>
+                <fieldset>
+                    <legend class="label">{{ 'upload.visibility'|trans }}</legend>
+                    <div class="cols cols-2" style="gap:8px">
+                        {% for v in ['PUBLIC', 'PRIVATE'] %}
+                            <label><input type="radio" name="visibility" value="{{ v }}" class="sr-only"{% if form.visibility == v %} checked{% endif %}><span class="option"><b>{{ ('upload.vis.' ~ v)|trans }}</b><span class="xs muted" style="display:block">{{ ('upload.vis_d.' ~ v)|trans }}</span></span></label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+                <details class="card pad-sm"{% if form.license != 'ARR' or form.watermark %} open{% endif %}>
+                    <summary class="semi">© {{ 'rights.title'|trans }}</summary>
+                    <div class="stack mt-3" style="--gap:12px">
+                        <div>
+                            <label class="label" for="license">{{ 'rights.license'|trans }}</label>
+                            <select class="input" id="license" name="license">{% for l in licenses %}<option value="{{ l }}"{% if l == form.license %} selected{% endif %}>{{ ('license.' ~ l)|trans }}</option>{% endfor %}</select>
+                            <p class="help">{{ 'rights.license_help'|trans }}</p>
+                        </div>
+                        <label class="check"><input type="checkbox" name="watermark"{% if form.watermark %} checked{% endif %}> <span>{{ 'rights.watermark'|trans }}<span class="xs muted" style="display:block">{{ 'rights.watermark_help'|trans }}</span></span></label>
+                    </div>
+                </details>
+                <details class="card pad-sm"{% if form.geo != 'off' %} open{% endif %}>
+                    <summary class="semi">📍 {{ 'place.title'|trans }}</summary>
+                    <div class="stack mt-3" style="--gap:12px">
+                        <div>
+                            <label class="label" for="geo">{{ 'place.show'|trans }}</label>
+                            <select class="input" id="geo" name="geo">{% for m in ['off', 'approx', 'exact'] %}<option value="{{ m }}"{% if m == form.geo %} selected{% endif %}>{{ ('place.mode.' ~ m)|trans }}</option>{% endfor %}</select>
+                        </div>
+                        <div>
+                            <label class="label" for="place-name">{{ 'place.name'|trans }} <span class="muted">({{ 'action.optional'|trans }})</span></label>
+                            <input class="input" id="place-name" name="place" maxlength="80" value="{{ form.place }}" placeholder="{{ 'place.name_ph'|trans }}">
+                        </div>
+                        <p class="help">{{ 'place.upload_help'|trans }}</p>
+                    </div>
+                </details>
+                <label class="check"><input type="checkbox" name="analyze"{% if analyze_remaining > 0 %} checked{% else %} disabled{% endif %}> <span>{{ 'upload.analyze'|trans({'%n%': analyze_remaining}) }}</span></label>
+                {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}</p>{% endif %}
+                <button class="btn btn-lime btn-block btn-lg" data-busy-text="{{ 'upload.busy'|trans }}">{{ 'upload.submit'|trans }}</button>
+            </div>
+        </form>
+    {% endif %}
+{% endblock %}

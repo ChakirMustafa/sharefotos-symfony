@@ -1,0 +1,19 @@
+{#
+ # Fotografie salvate: griglia masonry con le foto raccolte dall'utente.
+ # Porting di saved() di src/views/app.ts.
+ # Variabili attese: items (FeedItem).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.saved'|trans }}{% endblock %}
+
+{% block content %}
+<div class="stack" style="--gap:20px">
+    <div>
+        <h1 class="h2">{{ 'nav.saved'|trans }}</h1>
+        <p class="soft mt-1">{{ 'saved.sub'|trans }}</p>
+    </div>
+    {{ ui.masonry(items, 'saved.empty') }}
+</div>
+{% endblock %}
