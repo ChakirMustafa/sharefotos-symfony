@@ -68,6 +68,7 @@ final class AppSettingsController extends AbstractController
     private function show(User $me, ViewContext $ctx): Response
     {
         return $this->render('page/app/settings.html.twig', [
+            'grid' => 'two',
             'usage' => $this->usage->thisMonth($me),
             'pro' => $ctx->param('pro'),
             'subscription' => $this->subscription($me),
