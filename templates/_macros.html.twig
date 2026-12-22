@@ -302,12 +302,16 @@
  # nell'attributo `tree` dell'elemento <si-category>.
  #}
 {% macro cat_json(genre, nodes, prefix) -%}
+{#- JSON non escapato: l'escape HTML lo fa una volta sola il chiamante,
+    altrimenti nell'attributo finirebbe &amp;quot; e JSON.parse fallirebbe. -#}
+{%- autoescape false -%}
 {%- set out = [] -%}
 {%- for node in nodes -%}
 {%- set path = prefix ~ node.key -%}
 {%- set out = out|merge(['[' ~ (node.key|json_encode) ~ ',' ~ ((('section.' ~ genre ~ '.' ~ path)|trans)|json_encode) ~ ',' ~ _self.cat_json(genre, node.children|default([]), path ~ '.') ~ ']']) -%}
 {%- endfor -%}
 {{- ('[' ~ out|join(',') ~ ']') -}}
+{%- endautoescape -%}
 {%- endmacro %}
 
 {#
@@ -327,7 +331,7 @@
   <button type="button" id="si-cat-trigger" class="si-cat-trigger" data-ref="trigger" aria-haspopup="listbox" aria-expanded="false"><span class="si-cat-trigger-text" data-ref="text"></span><span class="si-cat-chevron" aria-hidden="true">▾</span></button>
   <div class="si-cat-panel" data-ref="panel" hidden role="listbox"><div class="si-cat-head"><button type="button" class="si-cat-back" data-ref="back" aria-label="Back">‹</button><div class="si-cat-crumb" data-ref="crumb"></div></div><div class="si-cat-list" data-ref="list"></div></div>
   <div class="si-cat-chips" data-ref="chips"></div>
-  <span data-ref="inputs">{% for p in categories %}<input type="hidden" name="categories" value="{{ p }}">{% endfor %}</span>
+  <span data-ref="inputs">{% for p in categories %}<input type="hidden" name="categories[]" value="{{ p }}">{% endfor %}</span>
 </si-category>
 {% endmacro %}
 

@@ -1097,7 +1097,7 @@
 'unsub.question': 'Ne plus envoyer de notifications à %email% ?'
 'unsub.title': 'Se désabonner'
 'upload.analyze': 'Analyser tout de suite avec le coach IA (encore %n% ce mois-ci)'
-'upload.busy': 'Envoi et analyse…'
+'upload.busy': 'Envoi…'
 'upload.caption': Légende
 'upload.caption_ph': 'Où, quand, que voulais-tu montrer ?'
 'upload.error.file': 'Choisis une photo (max. 12 Mo).'

@@ -232,7 +232,7 @@ final class Light
         if ($otherId === $uid) {
             return 0;
         }
-        if ($this->countEntries($user, reason: $reason, ref: $ref) > 0) {
+        if ($this->countEntries($user, reasons: [$reason], ref: $ref) > 0) {
             return 0;
         }
 
@@ -317,7 +317,7 @@ final class Light
     public function proSpotlightAvailable(User $user): bool
     {
         return 'PRO' === $user->getPlan()
-            && 0 === $this->countEntries($user, reason: 'pro_spotlight', ref: substr(self::ymd(), 0, 7));
+            && 0 === $this->countEntries($user, reasons: ['pro_spotlight'], ref: substr(self::ymd(), 0, 7));
     }
 
     /** Vetrina attiva dell'utente, oppure null. */

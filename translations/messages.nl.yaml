@@ -1097,7 +1097,7 @@
 'unsub.question': 'Geen e-mailmeldingen meer sturen naar %email%?'
 'unsub.title': Afmelden
 'upload.analyze': 'Direct analyseren met de AI-coach (nog %n% deze maand)'
-'upload.busy': 'Uploaden en analyseren…'
+'upload.busy': 'Plaatsen…'
 'upload.caption': Bijschrift
 'upload.caption_ph': 'Waar, wanneer, wat wilde je laten zien?'
 'upload.error.file': 'Kies een foto (max. 12 MB).'

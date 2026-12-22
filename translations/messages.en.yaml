@@ -1097,7 +1097,7 @@
 'unsub.question': 'Stop sending e-mail notifications to %email%?'
 'unsub.title': Unsubscribe
 'upload.analyze': 'Analyse right away with the AI coach (%n% left this month)'
-'upload.busy': 'Uploading and analysing…'
+'upload.busy': 'Posting…'
 'upload.caption': Caption
 'upload.caption_ph': 'Where, when, what did you want to show?'
 'upload.error.file': 'Choose a photo (max 12 MB).'

@@ -1097,7 +1097,7 @@
 'unsub.question': 'Smettere di inviare notifiche a %email%?'
 'unsub.title': 'Annulla iscrizione'
 'upload.analyze': 'Analizza subito con il coach AI (ancora %n% questo mese)'
-'upload.busy': 'Caricamento e analisi in corso…'
+'upload.busy': 'Pubblico…'
 'upload.caption': Descrizione
 'upload.caption_ph': 'Dove, quando, cosa volevi comunicare?'
 'upload.error.file': 'Scegli una foto (max 12 MB).'

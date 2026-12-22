@@ -1097,7 +1097,7 @@
 'unsub.question': 'Keine E-Mail-Benachrichtigungen mehr an %email% senden?'
 'unsub.title': 'E-Mails abbestellen'
 'upload.analyze': 'Direkt mit dem KI-Coach analysieren (noch %n% diesen Monat)'
-'upload.busy': 'Wird hochgeladen und analysiert…'
+'upload.busy': 'Posten…'
 'upload.caption': Beschreibung
 'upload.caption_ph': 'Wo, wann, was wolltest du zeigen?'
 'upload.error.file': 'Wähle ein Foto aus (max. 12 MB).'

@@ -1097,7 +1097,7 @@
 'unsub.question': 'Przestać wysyłać powiadomienia e-mail na %email%?'
 'unsub.title': 'Wypisz się'
 'upload.analyze': 'Od razu przeanalizuj z coachem AI (w tym miesiącu pozostało: %n%)'
-'upload.busy': 'Przesyłanie i analiza…'
+'upload.busy': 'Publikuję…'
 'upload.caption': Opis
 'upload.caption_ph': 'Gdzie, kiedy, co chciałeś pokazać?'
 'upload.error.file': 'Wybierz zdjęcie (maks. 12 MB).'

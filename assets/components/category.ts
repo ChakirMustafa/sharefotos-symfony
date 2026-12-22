@@ -40,7 +40,7 @@ class SiCategory extends HTMLElement {
     const labelAt = (path: string[]): string => path.map((_, i) => find(path.slice(0, i + 1))?.[1] ?? '').join(' › ');
 
     // Chosen categories as dotted paths, e.g. ["landscape.sky.sunrise-sunset", "nature"]
-    let selection: string[] = [...inputs.querySelectorAll<HTMLInputElement>('input[name="categories"]')].map((i) => i.value).filter(Boolean);
+    let selection: string[] = [...inputs.querySelectorAll<HTMLInputElement>('input[name="categories[]"]')].map((i) => i.value).filter(Boolean);
     const pathAt = (keys: string[]) => keys.join('.');
 
     const writeSelection = () => {
@@ -49,7 +49,7 @@ class SiCategory extends HTMLElement {
         ...selection.map((p) => {
           const input = document.createElement('input');
           input.type = 'hidden';
-          input.name = 'categories';
+          input.name = 'categories[]';
           input.value = p;
           return input;
         }),

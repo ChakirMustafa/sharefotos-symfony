@@ -1097,7 +1097,7 @@
 'unsub.question': 'إيقاف إرسال إشعارات البريد إلى %email%؟'
 'unsub.title': 'إلغاء الاشتراك'
 'upload.analyze': 'حلّل فورًا مع مدرب الذكاء الاصطناعي (تبقّى %n% هذا الشهر)'
-'upload.busy': 'جارٍ الرفع والتحليل…'
+'upload.busy': 'النشر…'
 'upload.caption': الوصف
 'upload.caption_ph': 'أين ومتى وماذا أردت أن تُظهر؟'
 'upload.error.file': 'اختر صورة (بحد أقصى 12 ميغابايت).'
