@@ -1,6 +1,6 @@
 {#
- # Accesso: modulo di login con eventuale errore e ritorno alla pagina
- # richiesta (`next`). Porting di login() di src/views/site.ts.
+ # Accesso: pagina a due colonne con illustrazione a sinistra e modulo a
+ # destra, con eventuale errore e ritorno alla pagina richiesta (`next`).
  # Variabili attese: email, error (chiave di traduzione), next.
  #}
 {% extends 'layout/site.html.twig' %}
@@ -10,23 +10,57 @@
 {% block head_seo %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ app_url }}{{ ctx.path }}">{% endblock %}
 
 {% block content %}
-<div class="wrap page" style="display:flex;justify-content:center;padding-block:64px"><div style="width:100%;max-width:26rem">
-    <h1 class="h1">{{ 'login.h1'|trans }}</h1>
-    <p class="soft mt-2">{{ 'login.sub'|trans }}</p>
-    <form method="post" action="{{ u('app_login') }}" class="card pad stack mt-6">
-        {{ ui.hidden() }}
-        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-        <div>
-            <label class="label" for="email">{{ 'login.id'|trans }}</label>
-            <input class="input" id="email" name="email" value="{{ email }}" autocomplete="username" required autofocus>
+<div class="wrap auth-page">
+    <div class="auth">
+        <div class="auth-art">
+            <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="fill:none">
+                <defs>
+                    <linearGradient id="authAurora" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#c8ff3d" stop-opacity=".32"/>
+                        <stop offset=".5" stop-color="#3dffc8" stop-opacity=".14"/>
+                        <stop offset="1" stop-color="#8f7bff" stop-opacity=".34"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="220" cy="220" r="200" style="fill:url(#authAurora);stroke:var(--line)" stroke-width="2"/>
+                <circle cx="220" cy="220" r="176" style="fill:none;stroke:var(--accent);stroke-opacity:.4" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round"/>
+                <g transform="translate(168 250) rotate(-20)" style="fill:var(--surface-2);stroke:var(--line-2)" stroke-width="3">
+                    <rect x="-58" y="-72" width="116" height="144" rx="14"/>
+                    <rect x="-44" y="-58" width="88" height="88" rx="8" style="fill:var(--surface-3);stroke:none"/>
+                </g>
+                <g transform="translate(264 212) rotate(12)">
+                    <rect x="-64" y="-80" width="128" height="160" rx="16" style="fill:var(--surface);stroke:var(--line-2)" stroke-width="3"/>
+                    <rect x="-50" y="-66" width="100" height="100" rx="10" style="fill:var(--accent-soft)"/>
+                    <circle cx="16" cy="-42" r="14" style="fill:var(--accent)"/>
+                    <path d="M-50 34 -16 -4 6 18 26 0 50 24 50 34 Z" style="fill:var(--surface-3);stroke:var(--line-2);stroke-width:2.5;stroke-linejoin:round"/>
+                    <rect x="-50" y="46" width="56" height="9" rx="4.5" style="fill:var(--line-2)"/>
+                </g>
+                <g style="stroke:var(--accent)" stroke-width="6" stroke-linecap="round">
+                    <path d="M104 128v-26M91 115h26"/>
+                    <path d="M348 322v-20M338 312h20"/>
+                </g>
+                <circle cx="332" cy="116" r="7" style="fill:var(--accent)"/>
+                <circle cx="108" cy="332" r="5" style="fill:var(--violet)"/>
+            </svg>
         </div>
-        <div>
-            <label class="label" for="password">{{ 'login.password'|trans }}</label>
-            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
-        </div>
-        {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}{% if error == 'login.blocked' %} <a href="{{ u('app_support') }}">{{ 'support.menu'|trans }}</a>{% endif %}</p>{% endif %}
-        <button class="btn btn-lime btn-block btn-lg">{{ 'nav.login'|trans }}</button>
-        <p class="center small muted">{{ 'login.no_account'|trans }} <a class="link" href="{{ u('app_register') }}">{{ 'nav.join'|trans }}</a></p>
-    </form>
-</div></div>
+        <section class="auth-panel">
+            <h1 class="auth-title">{{ 'login.h1'|trans }}</h1>
+            <p class="auth-lead">{{ 'login.sub'|trans }}</p>
+            <form method="post" action="{{ u('app_login') }}" class="auth-form">
+                {{ ui.hidden() }}
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}{% if error == 'login.blocked' %} <a href="{{ u('app_support') }}">{{ 'support.menu'|trans }}</a>{% endif %}</p>{% endif %}
+                <div>
+                    <label class="label" for="email">{{ 'login.id'|trans }}</label>
+                    <input class="input" id="email" name="email" value="{{ email }}" autocomplete="username" required autofocus>
+                </div>
+                <div>
+                    <label class="label" for="password">{{ 'login.password'|trans }}</label>
+                    <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-lime btn-block btn-lg">{{ 'nav.login'|trans }}</button>
+            </form>
+            <p class="auth-foot">{{ 'login.no_account'|trans }} <a class="link" href="{{ u('app_register') }}">{{ 'nav.join'|trans }}</a></p>
+        </section>
+    </div>
+</div>
 {% endblock %}

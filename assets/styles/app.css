@@ -1213,3 +1213,15 @@ si-chat-dock { --dock-h: min(560px, calc(100dvh - 90px)); --dock-right: 24px; --
 .report-reason:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .report-reason input { accent-color: var(--accent); }
 .crumbs a { color: inherit; } .crumbs a:hover { color: var(--text); text-decoration: underline; }
+/* Login: pagina a due colonne con illustrazione a sinistra e modulo a destra */
+.auth-page { padding-block: 32px 72px; }
+.auth { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 960px) { .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; padding-block: 16px; } }
+.auth-art { display: none; place-items: center; }
+@media (min-width: 960px) { .auth-art { display: grid; } }
+.auth-art svg { width: 100%; max-width: 470px; height: auto; }
+.auth-panel { width: 100%; max-width: 430px; margin-inline: auto; }
+.auth-title { font-family: var(--display); font-size: clamp(28px, 4vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -.02em; text-align: center; }
+.auth-lead { margin-top: 10px; text-align: center; color: var(--text-2); }
+.auth-form { display: grid; gap: 16px; margin-top: 28px; }
+.auth-foot { margin-top: 20px; padding: 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 16px; text-align: center; font-size: 14px; color: var(--text-2); }
