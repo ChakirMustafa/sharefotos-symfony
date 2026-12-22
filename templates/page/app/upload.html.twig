@@ -31,7 +31,7 @@
     {% else %}
         <p class="soft mt-1">{{ 'upload.sub'|trans }}{% if quota.limit < 9223372036854775807 %} <span class="muted">· {{ 'upload.quota'|trans({'%used%': quota.used, '%limit%': quota.limit}) }}{% if quota.extras|length %} · {{ 'upload.extras'|trans({'%count%': quota.extras|length, '%date%': date_long(quota.extras[0].expiresAt)}) }}{% endif %}</span>{% endif %}</p>
 
-        <form method="post" enctype="multipart/form-data" action="{{ u('app_upload') }}" class="cols cols-2 mt-6" style="align-items:start" data-busy>
+        <form method="post" enctype="multipart/form-data" action="{{ u('app_upload') }}" class="cols cols-2 mt-6 upload-form" style="align-items:start" data-busy>
             {{ ui.hidden() }}
             <div>
                 <div class="upload-preview">
@@ -55,7 +55,7 @@
                 <div>{{ ui.category_picker(form.categories, true) }}</div>
                 <div>
                     <label class="label" for="description">{{ 'upload.caption'|trans }} <span class="muted">({{ 'action.optional'|trans }})</span></label>
-                    <textarea id="description" name="description" rows="3" class="input" placeholder="{{ 'upload.caption_ph'|trans }}">{{ form.description }}</textarea>
+                    <textarea id="description" name="description" rows="2" class="input" placeholder="{{ 'upload.caption_ph'|trans }}">{{ form.description }}</textarea>
                 </div>
                 <fieldset>
                     <legend class="label">{{ 'upload.visibility'|trans }}</legend>

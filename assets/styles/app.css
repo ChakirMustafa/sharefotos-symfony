@@ -201,6 +201,16 @@ input:checked + .option { border-color: var(--accent); box-shadow: 0 0 0 1px var
 .upload-remove[hidden] { display: none; }
 .upload-remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
+/* Upload: compact form so the submit button stays visible without scrolling.
+   The dropzone drops its 4/5 ratio for a shorter fixed height and the fields
+   are tightened; scoped to .upload-form to leave the rest of the app alone. */
+.upload-form { gap: 14px; }
+.upload-form .stack { --gap: 12px; }
+.upload-form .dropzone { aspect-ratio: auto; height: clamp(180px, 30vh, 280px); }
+.upload-form .input, .upload-form .si-cat-trigger { padding: 10px 12px; }
+.upload-form .option { padding: 10px 12px; }
+.upload-form .card.pad-sm { padding: 12px; }
+
 /* Hierarchical category picker (single drill-down tree) */
 /* display:block e' necessario: un custom element inline rende il pannello
    assoluto (inset-inline:0) largo quanto il contenuto, cioe' ~2px. */
