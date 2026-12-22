@@ -87,4 +87,15 @@ final class Notifier
             'createdAt' => new \DateTimeImmutable('-1 hour'),
         ]) > 0;
     }
+
+    /** Vero se c'e' gia' un avviso non letto di questo tipo da questo interlocutore. */
+    private function unreadFrom(User $recipient, string $type, ?User $actor): bool
+    {
+        return $this->em->getRepository(Notification::class)->count([
+            'recipient' => $recipient,
+            'type' => $type,
+            'actor' => $actor,
+            'readAt' => null,
+        ]) > 0;
+    }
 }
