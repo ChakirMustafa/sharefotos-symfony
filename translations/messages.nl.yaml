@@ -1,0 +1,1635 @@
+'academy.exercise': Oefening
+'academy.h1': 'Korte lessen. Echte oefeningen.'
+'academy.meta': 'Korte, praktische lessen over compositie, licht, techniek en impact – elk met een oefening.'
+'academy.minutes': '%n% min lezen'
+'academy.sub': 'Elke les duurt een paar minuten en eindigt met een oefening. Upload het resultaat – de coach vertelt je hoe het ging.'
+'academy.title': 'Academy – fotografielessen'
+'academy.upload': 'Upload het resultaat & krijg feedback'
+'action.back': Terug
+'action.delete': Verwijderen
+'action.no': Nee
+'action.optional': optioneel
+'action.save': Opslaan
+'action.yes': Ja
+'admin.block': Blokkeren
+'admin.blocked': '%name% is nu geblokkeerd: uitgelogd, kan niet inloggen, inhoud verborgen.'
+'admin.blocked_badge': Geblokkeerd
+'admin.blocked_since': 'geblokkeerd sinds %d%'
+'admin.comment': Reactie
+'admin.confirm': 'Typ „%u%” om te bevestigen'
+'admin.confirm_wrong': 'De gebruikersnaam komt niet overeen.'
+'admin.delete': 'Gebruiker verwijderen'
+'admin.delete_confirm': 'Definitief verwijderen'
+'admin.delete_d': "%name% wordt definitief verwijderd met alle foto's, reacties, analyses en gegevens. Dit kan niet ongedaan worden gemaakt."
+'admin.deleted': '%name% is verwijderd.'
+'admin.dismiss': Negeren
+'admin.edit': Bewerken
+'admin.filter.admins': Admins
+'admin.filter.all': Alle
+'admin.filter.blocked': Geblokkeerd
+'admin.filter.pro': Prime
+'admin.hide': Verbergen
+'admin.moderation': Moderatie
+'admin.no_reports': 'Alles rustig.'
+'admin.no_users': 'Geen gebruikers gevonden.'
+'admin.not_self': 'Dat kan niet met je eigen account.'
+'admin.open_reports': '{0} Geen open meldingen|{1} 1 open melding|]1,Inf[ %count% open meldingen'
+'admin.own_role': 'Je kunt je eigen adminrol niet verwijderen.'
+'admin.page': 'Pagina %a% van %b%'
+'admin.photo': Foto
+'admin.plan': Abonnement
+'admin.role': Rol
+'admin.role.USER': Gebruiker
+'admin.search_ph': 'Naam, @gebruikersnaam of e-mail'
+'admin.unblock': Deblokkeren
+'admin.unblocked': '%name% is gedeblokkeerd.'
+'admin.user_saved': 'Gebruiker opgeslagen.'
+'admin.username': Gebruikersnaam
+'admin.users': Gebruikers
+'admin.users_count': '{1} 1 gebruiker|]1,Inf[ %count% gebruikers|{0} Geen gebruikers'
+'admin.you': Jij
+'avatar.add': 'Profielfoto toevoegen'
+'avatar.cancel': Annuleren
+'avatar.change': 'Profielfoto wijzigen'
+'avatar.choose': 'Afbeelding kiezen'
+'avatar.crop_hint': 'Slepen om te verplaatsen · regelaar of muiswiel om te zoomen'
+'avatar.error': 'Kies een JPG-, PNG- of WebP-afbeelding tot 12 MB.'
+'avatar.help': 'JPG, PNG of WebP, max. 12 MB. Wordt overal naast je naam getoond.'
+'avatar.other': 'Andere afbeelding'
+'avatar.remove': 'Profielfoto verwijderen'
+'avatar.removed': 'Profielfoto verwijderd.'
+'avatar.save': Opslaan
+'avatar.saved': 'Profielfoto opgeslagen.'
+'avatar.title': Profielfoto
+'avatar.zoom': Zoom
+'challenge.all': 'Alle challenges'
+'challenge.archive': Challenge-archief
+'challenge.change': 'Wijzig je inzending'
+'challenge.closed_closed': 'Inzenden is gesloten.'
+'challenge.closed_upcoming': 'Inzenden kan zodra de challenge start.'
+'challenge.empty': 'Nog geen inzendingen – wees de eerste!'
+'challenge.entered': 'Je doet mee. Succes!'
+'challenge.entries': '{0} Nog geen inzendingen|{1} 1 inzending|]1,Inf[ %count% inzendingen'
+'challenge.error.closed': 'De challenge is niet actief.'
+'challenge.error.photo': "Kies een van je foto's."
+'challenge.error.public': 'De foto moet openbaar zijn om mee te doen.'
+'challenge.from': 'Vanaf %d%'
+'challenge.goal': Fotodoel
+'challenge.h1': 'Eén challenge per week.'
+'challenge.join': 'Doe mee aan de challenge'
+'challenge.meta': 'Elke week een thema en een fotodoel. Doe mee en zie hoe anderen het hebben opgevat.'
+'challenge.mine': 'Jouw inzendingen'
+'challenge.next': 'Volgende challenge'
+'challenge.none_yet': 'Je hebt nog niet meegedaan aan een challenge.'
+'challenge.pick': "Kies een van je foto's"
+'challenge.public_consent': 'Ik maak deze foto openbaar zodat hij in de challenge verschijnt.'
+'challenge.status.closed': Gesloten
+'challenge.status.open': Live
+'challenge.status.upcoming': Binnenkort
+'challenge.sub': 'Een duidelijk doel voor je volgende fotowandeling. Vrijwillig, geen ingewikkelde ranglijsten: oefenen is wat telt.'
+'challenge.title': 'Wekelijkse fotochallenges'
+'challenge.title_one': 'Challenge: %t%'
+'challenge.until': 'Tot %d%'
+'challenge.update': 'Inzending bijwerken'
+'challenge.upload_first': 'Upload eerst een foto:'
+'challenge.want': 'Zin om mee te doen?'
+'challenge.want_sub': 'Maak een gratis account, upload je foto en krijg feedback.'
+'challenge.weekly': 'Challenge van de week'
+'chat.busy': 'De coach denkt na…'
+'chat.error_length': 'Je vraag moet 3 tot 500 tekens lang zijn.'
+'chat.label': 'Je vraag over deze foto'
+'chat.left': 'Nog %n% vragen'
+'chat.limit': 'Je hebt alle %n% vragen voor deze foto gesteld.'
+'chat.placeholder': 'bijv. Welke sluitertijd had ik moeten gebruiken?'
+'chat.send': Vragen
+'chat.sim_answer': 'Demo-antwoord: met een API-sleutel beantwoordt de coach je vraag op basis van de foto en de camera-instellingen. Focus tot die tijd op je volgende stap hierboven.'
+'chat.teaser': 'Stel vervolgvragen over je foto: "Hoe pak ik dit aan in tegenlicht?" De coach kent de foto, de instellingen en de analyse.'
+'chat.title': 'Vraag het de coach'
+'chat.you': Jij
+'coach.all_ex': 'Alle oefeningen'
+'coach.analyses': Analyses
+'coach.analyzing': 'De coach bekijkt je foto…'
+'coach.app_cta': 'Uploaden & analyseren'
+'coach.app_h1': 'Analyseer een nieuwe foto'
+'coach.app_sub': 'Heldere criteria, je echte camera-instellingen, een uitsnede-voorstel direct op je foto – en een oefening voor jouw niveau.'
+'coach.ask_humans': 'De mening van echte mensen?'
+'coach.ask_humans_sub': 'Vraag de community om kritiek.'
+'coach.b.exif.d': 'Sluitertijd, diafragma, ISO en brandpuntsafstand: de coach vertelt je precies waarom een foto onscherp of ruizig is – en welke instelling je de volgende keer nodig hebt.'
+'coach.b.exif.t': 'Leest je camera-instellingen'
+'coach.b.explain.d': 'Elke score komt met sterke punten en concrete tips over wat er in de foto te zien is.'
+'coach.b.explain.t': Uitlegbaar
+'coach.b.genre.d': 'Een portret wordt anders beoordeeld dan een landschap of straatfoto – met criteria per genre.'
+'coach.b.genre.t': Genrebewust
+'coach.b.memory.d': "Na een paar foto's ziet de coach je terugkerende gewoontes en maakt hij een weekplan voor je."
+'coach.b.memory.t': 'Onthoudt je'
+'coach.b.practice.d': 'Elke analyse komt met een oefening. Je ziet je vooruitgang in de tijd.'
+'coach.b.practice.t': 'Oefenen, geen theorie'
+'coach.b.series.d': "Upload een hele reis: onscherpe foto's en dubbelen vallen af, de beste 5 komen in volgorde terug."
+'coach.b.series.t': "Kiest je beste foto's"
+'coach.b.verify.d': 'Upload de foto van je oefening – de coach vertelt of het je echt gelukt is.'
+'coach.b.verify.t': 'Controleert je oefeningen'
+'coach.b.visual.d': 'Derdenraster, voorgestelde uitsnede en voor/na direct op je foto.'
+'coach.b.visual.t': 'Laat zien in plaats van te vertellen'
+'coach.demo_mode': 'demomodus (geen API-sleutel)'
+'coach.ex_done_undo': 'Klaar – ongedaan maken'
+'coach.ex_mark_done': 'Markeer als klaar'
+'coach.example': voorbeeld
+'coach.example_ex_d': 'Ga terug naar dezelfde plek en maak een staande versie met een element op de voorgrond.'
+'coach.example_ex_t': 'Oefening: een andere uitsnede'
+'coach.example_exif': '1/30 s op 85 mm uit de hand: dat is de lichte onscherpte. Gebruik minstens 1/125 s.'
+'coach.example_next': 'Stap een pas naar links zodat de boom niet uit de horizon groeit.'
+'coach.failed': 'De analyse is mislukt. Probeer het zo opnieuw (hij is niet meegeteld).'
+'coach.feedback': 'Feedback van de coach'
+'coach.feedback_demo': Demo-feedback
+'coach.h1': 'Je fotoleraar. 24/7.'
+'coach.history': Geschiedenis
+'coach.improve': 'Te verbeteren'
+'coach.limit_cta': 'Limiet bereikt · Word Prime'
+'coach.limit_reached': 'Je hebt alle %limit% analyses van deze maand gebruikt. Word Prime om door te gaan.'
+'coach.meta': 'Upload een foto en krijg een analyse van compositie, licht, impact en techniek – met oefeningen voor jouw genre.'
+'coach.next_step': 'Je volgende stap'
+'coach.no_ex': 'Geen open oefeningen. Elke analyse stelt een nieuwe voor.'
+'coach.no_history': 'Nog geen analyse. Je eerste is één klik verwijderd.'
+'coach.not_configured': 'De AI-coach is nog niet ingesteld'
+'coach.open_ex': 'Open oefeningen'
+'coach.page_title': AI-fotocoach
+'coach.remaining': '{0} Geen analyses meer deze maand|{1} Nog 1 analyse deze maand|]1,Inf[ Nog %count% analyses deze maand'
+'coach.sim.balanced': 'De belichting is mooi in balans'
+'coach.sim.bright': 'De scène is erg licht'
+'coach.sim.contrasty': 'het contrast geeft het beeld karakter'
+'coach.sim.crop': 'Demo: verplaatst het meest gedetailleerde deel naar een derde.'
+'coach.sim.dark': 'De scène oogt donker'
+'coach.sim.edit': 'Demo: brengt de gemeten helderheid en het contrast in balans.'
+'coach.sim.ex_compo_d': 'Hetzelfde onderwerp: regel van derden, gecentreerd, van onderaf, heel dichtbij, met een natuurlijk kader. Kies de beste en leg uit waarom.'
+'coach.sim.ex_compo_t': 'Vijf uitsnedes'
+'coach.sim.ex_light_d': "Fotografeer één onderwerp drie keer op een dag: 's ochtends, 's middags en tijdens het gouden uur. Zelfde kader, dan vergelijken."
+'coach.sim.ex_light_t': 'Eén scène, drie lichten'
+'coach.sim.ex_tech_d': 'Fotografeer uit de hand op 1/15, 1/60 en 1/250 s. Zoom in tot 100% en vind je veilige minimale sluitertijd.'
+'coach.sim.ex_tech_t': 'Scherpte onder controle'
+'coach.sim.flat': 'het contrast is vrij laag'
+'coach.sim.i_balanced': 'De belichting is goed: werk aan lokaal contrast om het oog te sturen.'
+'coach.sim.i_bright': 'Veel lichte delen: onderbelicht 1/3–2/3 stop om detail te behouden.'
+'coach.sim.i_contrast': 'Goed contrast: check of het lichtste punt op je onderwerp ligt.'
+'coach.sim.i_dark': 'Het beeld is overal donker: probeer +0,7 EV of licht de schaduwen op bij het bewerken.'
+'coach.sim.i_flat': 'Weinig contrast maakt het vlak: zoek gericht licht of gebruik een subtiele S-curve.'
+'coach.sim.i_frame': 'Vereenvoudig het kader: haal een element aan de rand weg dat niets toevoegt.'
+'coach.sim.s_exposure': 'Over het geheel juiste belichting.'
+'coach.sim.s_sharp': 'Goed detail en goede scherpte.'
+'coach.sim.s_soft': 'Zachte weergave die past bij een rustige sfeer.'
+'coach.sim.s_tonal': 'Een uitgesproken, herkenbare tonale keuze.'
+'coach.sim.summary': 'Demo-analyse voor een %genre%-foto. %exposure% en %contrast%. Voeg een API-sleutel toe voor feedback op de inhoud van het beeld.'
+'coach.sim_note': 'Demo-analyse op basis van metingen (belichting, contrast, scherpte), niet van de beeldinhoud. Stel ANTHROPIC_API_KEY in voor echte AI-feedback.'
+'coach.strengths': 'Sterke punten'
+'coach.sub': 'Feedback die je echt begrijpt – afgestemd op jouw genre en niveau. Geen cijfer: je volgende stap.'
+'coach.subjective': 'Indicatief en subjectief'
+'coach.thanks_rating': 'Bedankt voor je beoordeling!'
+'coach.transparency': Transparantie
+'coach.transparency_d': "Esthetiek is subjectief. Daarom toetst de coach elke foto aan dezelfde vaste criteria (ja/nee) en laat hij zien welke gehaald zijn. Camera-instellingen worden alleen voor jou en de coach bewaard, GPS nooit. Je foto's worden niet gebruikt om AI-modellen te trainen."
+'coach.try': 'Probeer het met je foto'
+'coach.unanalyzed': 'Nog niet geanalyseerd'
+'coach.useful': 'Was deze feedback nuttig?'
+'coach.vs_avg': 't.o.v. je gemiddelde'
+'coach.your_ex': 'Jouw oefening'
+'comments.add': 'Schrijf een reactie'
+'comments.empty': 'Nog geen reacties. Wees de eerste!'
+'comments.enter_hint': 'Enter om te versturen · Shift+Enter voor een nieuwe regel'
+'comments.login_to': 'om te reageren.'
+'comments.placeholder': 'Opbouwende feedback: wat werkt er, wat zou jij proberen?'
+'comments.placeholder_short': 'Reactie toevoegen…'
+'comments.post': Plaatsen
+'comments.reply': Beantwoorden
+'comments.reply_to': 'Antwoord aan %name%…'
+'comments.sort': 'Opmerkingen sorteren'
+'comments.sort_new': 'Nieuwste eerst'
+'comments.sort_old': 'Oudste eerst'
+'comments.title': Reacties
+'comments.view_all': '{1} Bekijk 1 reactie|]1,Inf[ Bekijk alle %count% reacties'
+'critique.ai_assisted': 'met AI-hints'
+'critique.already_given': 'Je hebt deze foto al besproken.'
+'critique.already_open': 'Er staat al een open aanvraag voor deze foto.'
+'critique.assist': '✨ Laat AI het formuleren'
+'critique.assist_busy': 'Bezig met schrijven…'
+'critique.assist_help': 'De AI behoudt jouw mening; je kunt alles aanpassen.'
+'critique.assist_help_demo': 'Demomodus: sorteert alleen je notities in de velden.'
+'critique.assist_need_notes': 'Schrijf eerst een paar notities.'
+'critique.badge': 'Wil kritiek'
+'critique.credit_each': 'credit per bespreking'
+'critique.credits': '{0} Geen credits|{1} 1 credit|]1,Inf[ %count% credits'
+'critique.credits_short': Credits
+'critique.give': 'Kritiek geven'
+'critique.given_of': '%n%/%m% besprekingen'
+'critique.hint.edges': 'Staat er iets aan de rand dat afleidt of onhandig is afgesneden?'
+'critique.hint.feeling': 'Welk gevoel roept de foto op – en wat veroorzaakt dat precies?'
+'critique.hint.light': 'Waar komt het licht vandaan en wat benadrukt het?'
+'critique.hint.subject': 'Waar valt je oog als eerste op – en is dat het onderwerp?'
+'critique.hints_busy': 'De coach kijkt…'
+'critique.hints_cta': 'Toon hints'
+'critique.hints_help': 'De coach wijst plekken aan die het bespreken waard zijn. Jij schrijft de kritiek – in je eigen woorden.'
+'critique.hints_title': 'Waar let je op?'
+'critique.hub_h1': 'Geef kritiek, krijg kritiek'
+'critique.hub_sub': 'Elke bespreking die je geeft levert 1 credit op. Voor %cost% credits krijg je twee besprekingen van je foto. Nuttige besprekingen leveren een bonus op.'
+'critique.marked_helpful': 'als nuttig gemarkeerd'
+'critique.min': 'Minstens %n% tekens in totaal.'
+'critique.my_requests': 'Mijn aanvragen'
+'critique.need_more': 'Je hebt nog %n% credits nodig – geef eerst een bespreking.'
+'critique.no_credits': 'Niet genoeg credits. Geef eerst een bespreking.'
+'critique.not_available': 'Deze aanvraag is niet meer open.'
+'critique.notes': 'Je notities (opsommingstekens zijn prima)'
+'critique.notes_ph': 'bijv. sterke kleuren, scheve horizon, persoon links leidt af…'
+'critique.on': over
+'critique.on_photo': Besprekingen
+'critique.question': 'Je vraag aan de community'
+'critique.question_from': '%name% vraagt:'
+'critique.question_ph': 'bijv. Is de lucht te licht? Zou je strakker uitsnijden?'
+'critique.queue_empty': 'Er wacht nu niemand. Kom later terug!'
+'critique.queue_sub': 'Geef een bespreking, verdien een credit.'
+'critique.queue_title': "Deze foto's wachten op je"
+'critique.rated': Beoordeeld
+'critique.received': 'Besprekingen voor jou'
+'critique.received_empty': 'Nog geen besprekingen. Vraag er een aan – of geef er eerst een!'
+'critique.request_btn': 'Aanvragen · %cost% credits'
+'critique.request_short': 'Kritiek vragen'
+'critique.request_title': 'Vraag kritiek op een foto'
+'critique.requested': 'Aanvraag verstuurd! Je foto staat nu in de wachtrij.'
+'critique.send': 'Bespreking versturen · +1 credit'
+'critique.sim.try': 'Probeer een strakkere uitsnede.'
+'critique.sim.works': 'Het onderwerp is duidelijk leesbaar.'
+'critique.status.DONE': Klaar
+'critique.status.OPEN': Open
+'critique.step.earn.d': '+1 per bespreking, +1 bonus als die als nuttig wordt gemarkeerd.'
+'critique.step.earn.t': 'Verdien credits'
+'critique.step.give.d': 'Kies een foto uit de wachtrij; de AI helpt je met formuleren.'
+'critique.step.give.t': 'Geef kritiek'
+'critique.step.receive.d': 'Voor %cost% credits bekijken twee mensen je foto van dichtbij.'
+'critique.step.receive.t': 'Krijg kritiek'
+'critique.thanks': 'Bedankt! +1 credit voor jou.'
+'critique.too_short': 'Voeg wat meer details toe: vul beide velden in.'
+'critique.try': 'Wat ik zou proberen'
+'critique.waiting': 'Wacht op de eerste bespreking.'
+'critique.was_helpful': 'Was dit nuttig?'
+'critique.which_photo': 'Welke foto?'
+'critique.works': 'Wat werkt'
+'critique.write_sub': 'Wees specifiek en vriendelijk. Praat over de foto, niet over de persoon.'
+'critique.write_title': 'Schrijf een bespreking'
+'email.cta.challenge': 'Naar de challenge'
+'email.cta.comment': 'Reactie bekijken'
+'email.cta.critique': 'Bespreking bekijken'
+'email.cta.friend_request': 'Accepteren of afwijzen'
+'email.cta.photo': 'Foto bekijken'
+'email.cta.profile': 'Profiel bekijken'
+'email.cta.request': 'Aanvraag bekijken'
+'email.hi': 'Hoi %name%,'
+'email.settings': Instellingen
+'email.unsubscribe': Afmelden
+'email.why': 'Je ontvangt deze e-mail omdat je e-mailmeldingen op fotoshare hebt ingeschakeld.'
+'empty.photos': "Nog geen foto's."
+'error.404': 'Deze pagina is onscherp.'
+'error.home': 'Terug naar home'
+'error.photo_not_found': 'Foto niet gevonden.'
+'exif.bias': 'Je hebt %ev% belichtingscorrectie gebruikt – bewust? De coach houdt er rekening mee.'
+'exif.diffraction': '%f%: diffractie maakt het beeld zachter. f/8–f/11 is meestal scherper.'
+'exif.dof_open': '%f% is ruim voor landschap/architectuur: voor- en achtergrond worden niet allebei scherp. Probeer f/8–f/11.'
+'exif.iso_high': 'ISO %iso% is erg hoog: veel ruis en minder detail. Zoek meer licht, of zet de camera vast en verlaag de ISO.'
+'exif.iso_mid': 'ISO %iso%: ruis wordt zichtbaar. Open het diafragma of gebruik een langere sluitertijd als het onderwerp stilstaat.'
+'exif.missing': 'Geen camera-instellingen in het bestand (bijv. een screenshot of bewerkte export). Upload de originele JPEG, dan controleert de coach ook sluitertijd, diafragma en ISO.'
+'exif.motion': '%shutter% bevriest lopende mensen niet betrouwbaar. Gebruik voor straatfotografie 1/250 s of sneller.'
+'exif.ok': '%line%: de instellingen passen bij de scène.'
+'exif.portrait_dof': '%f%: de achtergrond blijft scherp en concurreert met het gezicht. Open verder (f/2,8 of ruimer).'
+'exif.portrait_wide': '%focal% mm vervormt gezichten van dichtbij. 50–85 mm is flatteuzer voor portretten.'
+'exif.shake': '%shutter% op %focal% mm uit de hand is te traag: kans op bewegingsonscherpte. Gebruik minstens %safe% of zet de camera vast.'
+'exif.title': Camera-instellingen
+'exif.tripod': "%shutter% 's nachts: zonder statief wordt het bijna altijd onscherp. Met statief is het de juiste keuze."
+'explore.all': Alles
+'explore.categories': Categorieën
+'explore.empty': 'Niets gevonden. Probeer een ander filter.'
+'explore.meta': "Foto's van de Fotoshare-community: landschap, straat, portret, architectuur en meer."
+'explore.new': Nieuw
+'explore.title': Ontdekken
+'explore.top': Top
+'faq.cancel.a': 'Ja, zonder minimale looptijd. De opzegtermijn is 15 dagen voor het einde van de factuurperiode (maand, kwartaal of jaar). Zeg je later op, dan loopt Prime nog één periode door. Tot het einde blijft Prime actief.'
+'faq.cancel.q': 'Kan ik Prime opzeggen?'
+'faq.credits.a': 'Elke bespreking die je geeft levert 1 credit op; een aanvraag kost %cost% credits en levert twee besprekingen op. Nieuwe leden starten met 2 credits.'
+'faq.credits.q': 'Hoe werken kritiekcredits?'
+'faq.delete.a': "Ja, altijd via de instellingen – definitief, met alle foto's en gegevens. Je kunt eerst alles als JSON exporteren."
+'faq.delete.q': 'Kan ik mijn account verwijderen?'
+'faq.private.a': "Jij beslist per foto: in de feed of privé. Alleen jij ziet privéfoto's."
+'faq.private.q': "Wie ziet mijn foto's?"
+'faq.scores.a': 'De coach beantwoordt voor elke foto dezelfde vaste criteria met ja of nee (bijv. "is de horizon recht?"). Daaruit berekenen we het niveau – transparant en stabiel, ook al blijft esthetiek subjectief.'
+'faq.scores.q': 'Hoe betrouwbaar is de score?'
+'faq.training.a': "Nee. Foto's worden alleen naar het model gestuurd om je analyse te maken. We verwijderen EXIF-gegevens, inclusief GPS, bij het uploaden."
+'faq.training.q': "Worden mijn foto's gebruikt om AI te trainen?"
+'features.academy.d': 'Korte lessen over compositie, licht en techniek, elk met een opdracht om uit te proberen.'
+'features.academy.t': Academy
+'features.challenges.d': 'Elke week een nieuw thema. Doe mee met een foto en bekijk hoe anderen het thema hebben opgepakt.'
+'features.challenges.t': Challenges
+'features.chat.d': 'Stel de coach vragen over een analyse, bijvoorbeeld hoe je een bepaald licht beter benut.'
+'features.chat.t': 'Vragen aan de coach'
+'features.coach.d': 'Een analyse van je foto op compositie, licht, impact en techniek, met sterke punten, een volgende stap en voorstellen voor uitsnede en bewerking. Free: %free% analyses per maand, Prime: %pro%.'
+'features.coach.t': AI-coach
+'features.critique.d': 'Vraag de community om uitgebreide feedback op een foto. Schrijf je zelf kritieken, dan verdien je credits voor je eigen aanvragen.'
+'features.critique.t': Kritiek
+'features.data.d': 'Download al je gegevens op elk moment als bestand of verwijder je account volledig – beide in de instellingen.'
+'features.data.t': 'Jouw gegevens'
+'features.exercises.d': 'Elke analyse levert concrete oefeningen op. Je vindt ze bij „Mijn foto’s” en vinkt ze af als je ze gedaan hebt.'
+'features.exercises.t': Oefeningen
+'features.explore.d': 'Alle openbare foto’s van de community, gefilterd op genre en gesorteerd op „Nieuw” of „Top”.'
+'features.explore.t': Ontdekken
+'features.feed.d': 'Je startpagina met drie weergaven: „Voor jou” met foto’s uit jouw genres, „Volgend” met foto’s van mensen die je volgt, en „Welkom” met nieuwe foto’s die nog geen feedback hebben.'
+'features.feed.t': Feed
+'features.follow.d': 'Volg fotografen van wie je het werk mooi vindt. Hun nieuwe foto’s verschijnen bij „Volgend” en ze krijgen een melding.'
+'features.follow.t': Volgen
+'features.friends.d': 'Vriendschap vraagt instemming van beide kanten. Openstaande, geaccepteerde en afgewezen verzoeken beheer je bij „Vrienden”.'
+'features.friends.t': Vrienden
+'features.help': 'Hulp & functies'
+'features.licenses.d': 'Leg per foto de licentie vast. Wie een foto wil gebruiken, stuurt je een aanvraag die je in het fotobeheer beantwoordt.'
+'features.licenses.t': 'Licenties & aanvragen'
+'features.light.d': 'Je verdient Licht ✦ met echte deelname: dagelijkse missies, reeksen en behulpzame reacties. Elke 50 ✦ wordt automatisch een extra foto bovenop je weeklimiet, 30 dagen geldig.'
+'features.light.t': Light
+'features.look.d': 'Fotoshare is er in het Duits, Engels, Frans, Spaans, Italiaans, Nederlands, Pools, Portugees en Arabisch, met een licht of donker thema.'
+'features.look.t': 'Taal & thema'
+'features.mail.d': 'Desgewenst krijg je meldingen per e-mail in je eigen taal. Afmelden kan met één klik in elke e-mail of in de instellingen.'
+'features.mail.t': E-mails
+'features.map.d': 'Foto’s op de kaart, zodat je mooie plekken vindt. Makers bepalen of de plek precies of alleen ongeveer (op ~1 km) wordt getoond.'
+'features.map.t': Fotospotkaart
+'features.memory.d': 'De coach ziet wat steeds terugkomt in je foto’s en stelt daarmee een plan voor je week samen.'
+'features.memory.t': 'Coachgeheugen & weekplan'
+'features.messages.d': 'Schrijf vrienden, mensen die je volgt en je volgers. Het papieren vliegtuigje bovenaan opent de messenger; eigen berichten kun je bewerken en verwijderen.'
+'features.messages.t': Berichten
+'features.meta': 'Wat je met Fotoshare kunt doen: delen, leren, community, pro-tools en je account – eenvoudig uitgelegd.'
+'features.notifications.d': 'De bel toont reacties, opmerkingen, nieuwe volgers, vriendschapsverzoeken en nieuwe foto’s uit je netwerk – live.'
+'features.notifications.t': Meldingen
+'features.open': Openen
+'features.places.d': 'Kies per foto: plek precies tonen, alleen ongeveer of helemaal niet. Ongeveer-plekken worden al bij het opslaan afgerond.'
+'features.places.t': 'Plekken beschermen'
+'features.plan.d': "Plus en Prime geven meer foto's per week, meer analyses, vragen aan de coach, grotere series en portfolio's, en voordragen en stemmen; Prime voegt het coachgeheugen en de oefencontrole toe. Prime-leden herken je aan de gekleurde ring om hun profielfoto."
+'features.plan.t': Prime-lidmaatschap
+'features.portfolio.d': 'Een eigen pagina voor klanten met geselecteerde foto’s, lay-out, kop, website en contact. Plus: %plus% foto’s, Prime: %pro%.'
+'features.portfolio.t': Portfolio
+'features.post.d': 'Upload JPEG, PNG of WebP en kies genre en zichtbaarheid (openbaar of privé). EXIF-gegevens worden gelezen, gps alleen als je de plek wilt tonen.'
+'features.post.t': 'Foto’s posten'
+'features.pro_tag': Prime
+'features.profile.d': 'Naam, bio, niveau en favoriete genres in de instellingen. De uitsnede van je profielfoto kies je zelf.'
+'features.profile.t': 'Profiel & foto'
+'features.react.d': 'Dubbeltik voor ❤️, lang drukken voor meer reacties. Opmerkingen hebben antwoorden, en eerlijke, concrete feedback levert Light op.'
+'features.react.t': 'Reacties & opmerkingen'
+'features.report.d': 'Foto’s en opmerkingen die de regels overtreden, kun je melden. Het team bekijkt elke melding.'
+'features.report.t': Melden
+'features.save.d': 'Met de bladwijzer bewaar je foto’s voor later. Je vindt ze onder „Bewaard” in het menu van je profielfoto.'
+'features.save.t': Bewaren
+'features.search.d': 'Het zoekveld bovenaan vindt mensen en foto’s vanaf elke pagina, al tijdens het typen. Met Enter zie je alle resultaten.'
+'features.search.t': Zoeken
+'features.series.d': 'Upload een hele serie en de coach kiest de sterkste beelden en legt uit waarom. De beste zet je direct op je profiel. Vanaf Plus.'
+'features.series.t': Serieselectie
+'features.sub': 'Alles wat Fotoshare kan – kort uitgelegd en met één klik bereikbaar.'
+'features.tab.account': 'Account & gegevens'
+'features.tab.community': Community
+'features.tab.learn': Leren
+'features.tab.pro': 'Voor pro’s'
+'features.tab.share': 'Delen & ontdekken'
+'features.title': 'Alle functies'
+'features.translate.d': 'Titels, beschrijvingen en opmerkingen in andere talen vertaal je met één klik naar jouw taal. Vanaf Plus.'
+'features.translate.t': Vertalen
+'features.verify.d': 'Upload de foto bij een oefening en de coach controleert of je die echt hebt toegepast.'
+'features.verify.t': 'Oefening laten controleren'
+'features.voting.d': 'Draag je beste foto’s voor als kandidaat. Prime-leden stemmen en de ranglijst toont de populairste beelden.'
+'features.voting.t': Stemmen
+'features.watermark.d': 'Desgewenst zien anderen je foto’s met een watermerk met je naam. Zelf zie je altijd het origineel.'
+'features.watermark.t': Watermerk
+'features.welcome.d': 'Nieuwe foto’s die nog geen reactie hebben. Een eerste eerlijke opmerking helpt anderen en levert je Light op.'
+'features.welcome.t': Welkom
+'features.wrapped.d': 'Je maand in cijfers: foto’s, vooruitgang en hoogtepunten, met een link om te delen.'
+'features.wrapped.t': Maandoverzicht
+'feed.algo_note': '"Voor jou" mixt nieuwe foto''s, reacties, je favoriete genres en mensen die je volgt. Geen advertenties.'
+'feed.end': 'Je bent helemaal bij'
+'feed.exercise': 'Jouw oefening'
+'feed.exercise_go': Bekijken
+'feed.following': Volgend
+'feed.following_empty': 'Je volgt nog niemand'
+'feed.following_empty_sub': "Volg een paar mensen – hun nieuwe foto's verschijnen hier."
+'feed.foryou': 'Voor jou'
+'feed.loading': Laden…
+'feed.suggestions': 'Voorgesteld voor jou'
+'feed.welcome': 'Welkom, %name%! 👋'
+'feed.welcome_cta': 'Plaats je eerste foto'
+'feed.welcome_sub': 'Plaats je eerste foto: je krijgt direct feedback van de AI-coach en 2 credits om de community om kritiek te vragen.'
+'flash.account_deleted': 'Je account en alle gegevens zijn verwijderd.'
+'flash.comment_length': 'Reacties moeten 2 tot 1000 tekens lang zijn.'
+'flash.email_invalid': 'Ongeldig e-mailadres.'
+'flash.photo_deleted': 'Foto verwijderd.'
+'flash.profile_saved': 'Profiel opgeslagen.'
+'flash.report_ok': 'Bedankt, je melding is naar de moderatie gestuurd.'
+'flash.report_reason': 'Kies een reden.'
+'flash.waitlist_ok': 'Bedankt! We houden je op de hoogte.'
+'flash.wrong_password': 'Verkeerd wachtwoord.'
+'follow.follow': Volgen
+'follow.following': Volgend
+'footer.ai_note': 'AI-scores zijn subjectief en slechts een richtlijn.'
+'footer.claim': 'De fotogemeenschap voor mensen die beter willen worden. Echte mensen, plus een AI-coach.'
+'footer.learn': Leren
+'footer.legal': Juridisch
+'footer.product': Product
+'friends.accept': Accepteren
+'friends.accepted': 'Jullie zijn nu vrienden.'
+'friends.add': 'Vriend toevoegen'
+'friends.are_friends': Vrienden
+'friends.cancel': Intrekken
+'friends.cancelled': 'Verzoek ingetrokken.'
+'friends.decline': Afwijzen
+'friends.declined': 'Verzoek afgewezen.'
+'friends.empty_friends': 'Nog geen vrienden. Stuur iemand een vriendschapsverzoek vanaf zijn profiel.'
+'friends.empty_received': 'Je hebt nog geen vriendschapsverzoeken ontvangen.'
+'friends.empty_sent': 'Je hebt nog geen vriendschapsverzoeken verstuurd.'
+'friends.error.exists': 'Er is al een verzoek of jullie zijn al vrienden.'
+'friends.error.invalid': 'Dit verzoek is niet meer geldig.'
+'friends.pending_sent': 'Aanvraag verstuurd'
+'friends.remove': 'Vriendschap beëindigen'
+'friends.removed': 'Je bent geen vrienden meer met %name%.'
+'friends.sent_ok': 'Vriendschapsverzoek verstuurd naar %name%.'
+'friends.since': 'Vrienden sinds %d%'
+'friends.status.ACCEPTED': Geaccepteerd
+'friends.status.DECLINED': Afgewezen
+'friends.status.PENDING': 'In afwachting'
+'friends.sub': 'Jullie zijn pas vrienden als jullie allebei akkoord gaan. Volgen kan zonder toestemming.'
+'friends.tab.friends': Vrienden
+'friends.tab.received': Ontvangen
+'friends.tab.sent': Verzonden
+'friends.title': Vrienden
+'friends.vs_follow': "Volgen: je ziet iemands foto's in je feed zonder goedkeuring. Vrienden: een wederzijdse band, pas nadat het verzoek is geaccepteerd."
+'genre.landscape': Landschap
+'genre.nature': 'Natuur & macro'
+'genre.animals': Dieren
+'genre.people': Mensen
+'genre.nude': 'Naakt & erotiek'
+'genre.street': Straat
+'genre.reportage': Reportage
+'genre.architecture': Architectuur
+'genre.technique': 'Techniek & transport'
+'genre.still-life': 'Stilleven & eten'
+'genre.sport': Sport
+'genre.events': Evenementen
+'genre.travel': Reizen
+'genre.night': Nacht
+'genre.black-and-white': Zwart-wit
+'genre.creative': 'Creatief & abstract'
+'genre.ki': AI
+'grade.advanced': Sterk
+'grade.base': Basis
+'grade.good': Goed
+'home.cta': 'Gratis beginnen'
+'home.cta2': 'Bekijk de feed'
+'home.eyebrow': 'Fotogemeenschap · AI-tijdperk · Bèta'
+'home.f.coach.d': 'Heldere criteria in plaats van onderbuikgevoel, je echte camera-instellingen, een uitsnede direct op je foto – en een coach die je gewoontes onthoudt.'
+'home.f.coach.t': 'AI-coach in seconden'
+'home.f.critique.d': 'Geef twee besprekingen, krijg er één. De AI helpt je duidelijk en vriendelijk te schrijven – zodat elke feedback nuttig is.'
+'home.f.critique.t': 'Kritiek voor kritiek'
+'home.f.feed.d': "Volg fotografen, reageer met meer dan een like en ontdek foto's in jouw stijl. Geen geheim algoritme: we laten zien waarom je ziet wat je ziet."
+'home.f.feed.t': 'Een feed die je beter maakt'
+'home.final': 'Klaar voor je volgende foto?'
+'home.final_sub': 'Gratis, zonder advertenties, in jouw taal.'
+'home.float_coach': 'AI-coach · impact'
+'home.float_tip': 'Kom dichterbij – de voorgrond draagt de foto.'
+'home.h1a': "Echte foto's."
+'home.h1b': 'Echte feedback.'
+'home.live': 'Nu populair'
+'home.note': '%n% gratis AI-analyses per maand · geen creditcard'
+'home.people': 'Mensen om te volgen'
+'home.see_all': 'Alles ontdekken'
+'home.sub': "Plaats je foto's, krijg reacties en eerlijke kritiek van mensen die fotograferen zoals jij – plus een AI-coach die zegt wat je hierna kunt proberen."
+'home.waitlist': 'Updates ontvangen'
+'home.waitlist_ph': jij@email.com
+'issue.centered': 'Onderwerp altijd in het midden'
+'issue.centered.drill_d': 'Fotografeer hetzelfde onderwerp op elk van de vier snijpunten van de derden. Upload de versie waarin de lege ruimte het meest vertelt.'
+'issue.centered.drill_t': 'Uit het midden'
+'issue.centered.fix': 'Zet het onderwerp op een derde en laat ruimte in de richting waarin het kijkt.'
+'issue.clutter': 'Drukke achtergrond'
+'issue.clutter.drill_d': 'Fotografeer één onderwerp tegen drie achtergronden: een muur, de lucht, een open ruimte. Verplaats jezelf, niet het onderwerp.'
+'issue.clutter.drill_t': 'Rustige achtergrond'
+'issue.clutter.fix': 'Verander van positie tot er een rustig vlak achter het onderwerp is.'
+'issue.color_cast': Kleurzweem
+'issue.color_cast.drill_d': 'Fotografeer dezelfde scène met auto, daglicht, schaduw en kunstlicht. Upload de versie met de meest natuurlijke kleuren.'
+'issue.color_cast.drill_t': 'Handmatige witbalans'
+'issue.color_cast.fix': 'Stel de witbalans af op het licht in plaats van auto.'
+'issue.edges': 'Afleidende randen'
+'issue.edges.drill_d': "Scan voor elke foto één keer de rand. Maak 10 foto's zonder iets onhandig afgesnedens of afleidends aan de rand."
+'issue.edges.drill_t': Randcontrole
+'issue.edges.fix': 'Laat voor je afdrukt je oog langs de rand van het kader gaan en haal weg wat niets toevoegt.'
+'issue.flat_light': 'Vlak licht'
+'issue.flat_light.drill_d': 'Hetzelfde onderwerp om 9, 13 en 18 uur. Upload de foto waarin zijlicht het vorm geeft.'
+'issue.flat_light.drill_t': 'Licht van opzij'
+'issue.flat_light.fix': 'Fotografeer als het licht van opzij komt – vroeg in de ochtend of laat in de middag.'
+'issue.focus': 'Gemiste focus'
+'issue.focus.drill_d': "Stel AF op één punt in. 10 foto's met volledig open diafragma, precies gefocust op het belangrijkste detail. Controleer op 100%."
+'issue.focus.drill_t': 'Eén punt, één oog'
+'issue.focus.fix': 'Gebruik één focuspunt en zet het precies op het onderwerp (portretten: het dichtstbijzijnde oog).'
+'issue.highlights': 'Uitgebeten hooglichten'
+'issue.highlights.drill_d': 'Zet de overbelichtingswaarschuwing aan. Fotografeer een lichte scène op 0, −2/3 en −1 1/3 EV en upload de versie zonder knipperende delen.'
+'issue.highlights.drill_t': 'Bescherm de hooglichten'
+'issue.highlights.fix': 'Belicht op het lichtste deel: −2/3 EV en licht de schaduwen later op.'
+'issue.horizon': 'Scheve horizon'
+'issue.horizon.drill_d': "Zet het raster en de waterpas aan. 10 foto's met een horizon of gevels – allemaal recht, zonder nabewerking."
+'issue.horizon.drill_t': 'Rechte lijnen'
+'issue.horizon.fix': 'Zet het raster in de zoeker aan en zet de horizon recht voor je afdrukt.'
+'issue.no_subject': 'Geen duidelijk onderwerp'
+'issue.no_subject.drill_d': 'Kies één onderwerp en maak 10 beelden waarin het elke keer minstens een derde van het kader vult. Upload de sterkste.'
+'issue.no_subject.drill_t': 'Eén onderwerp, tien beelden'
+'issue.no_subject.fix': 'Bepaal het onderwerp voordat je afdrukt en kom dichterbij tot het het kader vult.'
+'issue.noise': 'Veel ruis'
+'issue.noise.drill_d': 'Bij weinig licht: open het diafragma volledig, zet de camera vast en houd de ISO zo laag mogelijk. Vergelijk met een foto op auto-ISO.'
+'issue.noise.drill_t': 'Lagere ISO'
+'issue.noise.fix': 'Verlaag de ISO: zoek meer licht, open het diafragma of gebruik een statief.'
+'issue.shadows': 'Dichtgelopen schaduwen'
+'issue.shadows.drill_d': 'Zoek een scène met veel contrast. Bracket van +1/3 tot +1 EV en controleer dat het histogram links niet is afgekapt.'
+'issue.shadows.drill_t': 'Detail in het donker'
+'issue.shadows.fix': 'Voeg +2/3 EV toe of zoek een positie waar het licht het onderwerp bereikt.'
+'issue.shake': Bewegingsonscherpte
+'issue.shake.drill_d': 'Uit de hand: hetzelfde onderwerp op 1/15, 1/60 en 1/250 s. Vind je veilige minimum op 100% en upload de scherpste.'
+'issue.shake.drill_t': 'Jouw veilige sluitertijd'
+'issue.shake.fix': 'Houd de sluitertijd korter dan 1/brandpuntsafstand, of zet de camera vast.'
+'kpi.activation': Activatie
+'kpi.activation_sub': '%n% met minstens 1 analyse'
+'kpi.chat': 'Vragen aan de coach'
+'kpi.chat_sub': 'mensen die vervolgvragen stelden'
+'kpi.conversion': 'Free → Prime'
+'kpi.conversion_sub': '%n% Prime-gebruikers'
+'kpi.cost': 'AI-kosten per analyse'
+'kpi.cost_sub': 'alleen echte analyses'
+'kpi.critiques': Community-besprekingen
+'kpi.critiques_sub': '%n% follows'
+'kpi.d30': 'Terugkeer na 30 dagen'
+'kpi.d7': 'Terugkeer na 7 dagen'
+'kpi.exercises': 'Afgeronde oefeningen'
+'kpi.exercises_sub': '%n% analyses in totaal'
+'kpi.exif': "Foto's met cameragegevens"
+'kpi.exif_sub': "%n% foto's"
+'kpi.helpful': 'Nuttige feedback'
+'kpi.helpful_sub': '%n% beoordelingen'
+'kpi.light_active': 'Vandaag actief'
+'kpi.light_active_sub': 'gem. reeks %s% dagen · %m% missies voltooid'
+'kpi.note': 'Brutomarge en churn vragen om echte Stripe-factuurgegevens.'
+'kpi.plans': Weekplannen
+'kpi.plans_sub': 'mensen met een plan · %n% Prime'
+'kpi.ratio_sub': '%a%/%b% gebruikers'
+'kpi.series': Seriegebruikers
+'kpi.series_sub': 'lieten een serie sorteren'
+'kpi.title': "Belangrijkste KPI's"
+'kpi.users': 'Geregistreerde gebruikers'
+'kpi.users_sub': '%n% op de wachtlijst'
+'kpi.verified': 'Geslaagde oefeningen'
+'kpi.verified_sub': 'van %n% gecontroleerd'
+'kpi.vote_blocked': 'Wilden stemmen (Free)'
+'kpi.vote_blocked_sub': 'Free-gebruikers die op "Stemmen met Prime" klikten'
+'kpi.votes': Stemmen
+'kpi.votes_sub': '%c% kandidaten · %v% stemmers'
+'kpi.wau': 'Actief (7 dagen)'
+'kpi.wau_sub': WAU
+'kpi.welcomed': "Foto's binnen 24 u beantwoord"
+'kpi.welcomed_sub': 'laatste 7 dagen · %n% spotlights'
+'kpi.wrapped': 'Weergaven maandoverzicht'
+'kpi.wrapped_sub': 'incl. gedeelde links'
+'legal.draft': 'Concept voor de bèta – laat het juridisch controleren vóór de publieke lancering.'
+'legal.imprint.h_contact': Contact
+'legal.imprint.h_provider': 'Gegevens volgens § 5 DDG (Duitsland)'
+'legal.imprint.h_responsible': 'Verantwoordelijk voor de inhoud'
+'legal.imprint.title': Colofon
+'legal.privacy.ai.h': 'Hoe we AI gebruiken'
+'legal.privacy.ai.p': 'Voor analyses, hulp bij besprekingen en vertalingen sturen we een verkleinde afbeelding of de tekst via een API naar een AI-aanbieder (Anthropic). Inhoud wordt niet gebruikt om modellen te trainen.'
+'legal.privacy.data.h': 'Welke gegevens we verwerken'
+'legal.privacy.data.p': "Accountgegevens (naam, gebruikersnaam, e-mail, versleuteld wachtwoord, voorkeuren), je foto's met titel en bijschrift (we verwijderen EXIF-gegevens, inclusief GPS, bij het uploaden), analyses, reacties, emoji-reacties, besprekingen, follows en gepseudonimiseerde gebruiksgebeurtenissen om het product te verbeteren. Lettertypen en scripts hosten we zelf; er zijn geen advertentietrackers."
+'legal.privacy.rights.h': 'Je rechten'
+'legal.privacy.rights.p': 'Je kunt al je gegevens als JSON exporteren en je account definitief verwijderen via de instellingen (AVG art. 15–20). Neem voor andere verzoeken contact op met de verantwoordelijke uit het colofon.'
+'legal.privacy.title': Privacy
+'legal.privacy.visibility.h': Zichtbaarheid
+'legal.privacy.visibility.p': 'Je bepaalt per foto of die in de feed verschijnt of privé blijft. Kritiek aanvragen maakt de foto openbaar.'
+'legal.terms.ai.h': AI-scores
+'legal.terms.ai.p': 'Analyses en vertalingen worden automatisch gegenereerd, zijn indicatief en kunnen fouten bevatten. Ze zijn geen oordeel over de artistieke waarde van een werk.'
+'legal.terms.authentic.h': 'Echte fotografie'
+'legal.terms.authentic.p': "Fotoshare is voor foto's die met een camera zijn gemaakt. Volledig door AI gegenereerde beelden zijn niet toegestaan; vermeld zware bewerkingen in het bijschrift."
+'legal.terms.feedback.h': 'Opbouwende feedback'
+'legal.terms.feedback.p': "Reageer op de foto, niet op de persoon. Geen spam, beledigingen, intimidatie of expliciete inhoud. Respecteer de mensen op de foto's."
+'legal.terms.moderation.h': Moderatie
+'legal.terms.moderation.p': 'Alle inhoud kan worden gemeld. Moderators kunnen inhoud verbergen en accounts schorsen die deze regels overtreden.'
+'legal.terms.own.h': "Je foto's blijven van jou"
+'legal.terms.own.p': "Upload alleen foto's die je zelf hebt gemaakt en waarvan je de rechten hebt. Je geeft ons een beperkte licentie om ze te tonen volgens je zichtbaarheidsinstelling en om de analyses te maken die je aanvraagt."
+'legal.terms.title': Voorwaarden
+'lens.both': Beide
+'lens.crop': Uitsnede
+'lens.edit': Bewerking
+'lens.edit_values': 'Belichting %ev% EV, contrast %c%, verzadiging %s%'
+'lens.grid': Derden
+'lens.hint': 'Probeer de voorgestelde uitsnede en bewerking direct op je foto.'
+'lens.label': 'Voorbeeld van suggesties'
+'lens.original': Origineel
+'level.amatoriale': Hobbyist
+'level.avanzato': Gevorderd
+'level.principiante': Beginner
+'license.ARR': 'Alle rechten voorbehouden'
+'license.CC0': 'CC0 (publiek domein)'
+'license.CC_BY': 'CC BY 4.0 (Naamsvermelding)'
+'license.CC_BY_NC': 'CC BY-NC 4.0 (NietCommercieel)'
+'license.CC_BY_NC_ND': 'CC BY-NC-ND 4.0 (NietCommercieel, GeenAfgeleideWerken)'
+'license.CC_BY_SA': 'CC BY-SA 4.0 (GelijkDelen)'
+'license.ask': 'Licentie aanvragen'
+'license.consent': 'De fotograaf ziet je naam en e-mailadres om je te antwoorden.'
+'license.d.ARR': 'Elk gebruik vereist toestemming van de fotograaf.'
+'license.d.CC0': 'Vrij te gebruiken zonder voorwaarden.'
+'license.d.CC_BY': 'Vrij gebruik met naamsvermelding, ook commercieel.'
+'license.d.CC_BY_NC': 'Niet-commercieel gebruik met naamsvermelding. Commercieel alleen met toestemming.'
+'license.d.CC_BY_NC_ND': 'Ongewijzigd delen, niet-commercieel, met naamsvermelding.'
+'license.d.CC_BY_SA': 'Vrij gebruik met naamsvermelding; bewerkingen onder dezelfde licentie.'
+'license.done': 'Markeren als afgehandeld'
+'license.error.closed': 'Voor deze foto is geen aanvraag mogelijk.'
+'license.error.limit': 'Te veel aanvragen vandaag. Probeer het morgen opnieuw.'
+'license.error.message': 'Beschrijf het gebruik in 10 tot 1500 tekens.'
+'license.error.usage': 'Kies een gebruik.'
+'license.mail_subject': Licentieaanvraag
+'license.message': Bericht
+'license.message_ph': 'Waarvoor, hoe lang, welk formaat en welke oplage?'
+'license.none': 'Nog geen aanvragen.'
+'license.reopen': Heropenen
+'license.reply': 'Antwoorden per e-mail'
+'license.requests': Licentieaanvragen
+'license.send': 'Aanvraag versturen'
+'license.sent': 'Aanvraag verstuurd. De fotograaf antwoordt per e-mail.'
+'license.usage': 'Beoogd gebruik'
+'license.use.commercial': 'Commercieel (reclame, product)'
+'license.use.editorial': 'Redactioneel (pers, blog)'
+'license.use.other': Overig
+'license.use.personal': 'Privé (afdruk, cadeau)'
+'light.earn': 'Zo verdien je Licht'
+'light.error.active': 'Je hebt al een foto in de spotlight.'
+'light.error.not_public': "Alleen openbare foto's kunnen in de spotlight."
+'light.fair': 'Fair play: elke actie telt één keer per foto, je eigen foto''s tellen niet, "mooie foto!" telt niet en like-om-like-kringetjes worden afgeremd.'
+'light.flash': 'Licht verdiend'
+'light.free_pro': 'Gratis met Prime'
+'light.freeze_pro': 'Prime: één keer per week redt reeksbescherming je als je een dag mist.'
+'light.h.comment': Reactie
+'light.h.credit': Kritiekcredit
+'light.h.like': Reactie
+'light.h.missions': 'Missies voltooid'
+'light.h.post': 'Foto geplaatst'
+'light.h.pro_spotlight': 'Spotlight (Prime, gratis)'
+'light.h.spotlight': Spotlight
+'light.h.streak': Reeksbonus
+'light.h.welcome': 'Nieuwe foto verwelkomd'
+'light.hint_quality': 'Tip: reacties met een echte zin (wat je mooi vindt, wat je zou proberen) leveren meer Licht op.'
+'light.history': Geschiedenis
+'light.m.comment': '{1} Schrijf 1 echte reactie|]1,Inf[ Schrijf %count% echte reacties'
+'light.m.follow': 'Volg iemand nieuws'
+'light.m.new_people': '{1} Like 1 persoon die je niet volgt|]1,Inf[ Like %count% mensen die je niet volgt'
+'light.m.post': 'Plaats een foto'
+'light.m.react': "{1} Reageer op 1 foto|]1,Inf[ Reageer op %count% foto's"
+'light.m.reply': 'Beantwoord een reactie'
+'light.m.welcome': 'Verwelkom een nieuwe foto (eerste reactie)'
+'light.missions': 'Missies van vandaag'
+'light.missions_done': 'Klaar! Morgen nieuwe.'
+'light.missions_reward': 'Alle drie = +15 ✦'
+'light.missions_sub': 'Drie kleine taken, elke dag nieuw. Alles klaar = bonus, en je reeks groeit.'
+'light.no_public': 'Plaats eerst een openbare foto.'
+'light.pill_label': '%n% Licht, reeks van %s% dagen'
+'light.r.comment': 'Echte reactie op andermans foto (max. %cap% per dag)'
+'light.r.like': 'Like of reactie (max. %cap% per dag)'
+'light.r.missions': 'Alle missies van de dag'
+'light.r.post': 'Een openbare foto plaatsen (één keer per dag)'
+'light.r.streak': 'Elke 7 dagen reeks'
+'light.r.welcome': 'Eerste reactie op een nieuwe foto zonder reacties'
+'light.see': bekijken
+'light.spotlight': Spotlight
+'light.spotlight_free_cta': 'Gratis spotlight (Prime, één keer per maand)'
+'light.spotlight_label': 'In de spotlight'
+'light.spotlight_on': 'Je foto staat nu in de spotlight!'
+'light.spotlight_sub': 'Je foto staat 24 uur bovenaan de feed "Voor jou" – met het label "In de spotlight".'
+'light.spotlight_until': 'in de spotlight tot %time%'
+'light.streak': Reeks
+'light.streak_best': '{1} Record: 1 dag|]1,Inf[ Record: %count% dagen'
+'light.streak_next': '{1} +%bonus% ✦ morgen|]1,Inf[ +%bonus% ✦ over %count% dagen'
+'light.sub': 'Geef anderen aandacht – en krijg er zelf meer van.'
+'light.tab_welcome': Verwelkomen
+'light.title': Licht
+'light.welcome_empty': 'Elke nieuwe foto heeft al een reactie. Geweldige community!'
+'light.welcome_intro': "Deze foto's zijn nieuw en hebben nog geen reacties. Reageer als eerste: +%n% ✦."
+'light.welcome_label': 'Nog geen reacties · eerste reactie +%n%'
+'login.blocked': 'Dit account is geblokkeerd. Neem bij vragen contact op met support.'
+'login.error': 'Onjuiste inloggegevens.'
+'login.h1': 'Welkom terug'
+'login.id': 'E-mail of gebruikersnaam'
+'login.no_account': 'Nog geen account?'
+'login.password': Wachtwoord
+'login.sub': 'Log in om verder te gaan waar je gebleven was.'
+'login.title': Inloggen
+'map.by': door
+'map.empty': "Nog geen foto's met locatie."
+'map.meta': "Ontdek op de kaart waar de foto's van de community zijn gemaakt."
+'map.open': 'Op de kaart'
+'map.privacy': "Alleen openbare foto's waarvan de maker de locatie deelt. Locaties bij benadering zijn afgerond op ~1 km."
+'map.sub': 'Waar de beelden van de community zijn gemaakt, met het tijdstip van de opname om je volgende tocht te plannen.'
+'map.taken': 'Gemaakt:'
+'map.title': Fotospots
+'me.chart_empty': 'Doe minstens twee analyses om je vooruitgang te zien.'
+'me.done_count': '%n% klaar'
+'me.empty': 'Je portfolio is leeg. Plaats je eerste foto!'
+'me.exercises': Oefeningen
+'me.portfolio': Portfolio
+'me.progress': 'Je vooruitgang'
+'me.stats.title': Statistieken
+'me.stats.uploads': 'Totaal aantal uploads'
+'me.stats.likes_received': 'Ontvangen likes en reacties'
+'me.stats.likes_given': 'Gegeven likes en reacties'
+'me.stats.comments_received': "Reacties op mijn foto's"
+'me.stats.comments_given': 'Geplaatste reacties'
+'me.stats.following': Volgend
+'me.stats.exercises_done': 'Voltooide oefeningen'
+'memory.eyebrow': 'Je coach kent je'
+'memory.improving': 'Gaat vooruit: nog maar in %n% van de laatste %total%'
+'memory.in_photos': "in %n% van %total% foto's"
+'memory.more_locked': '{1} + nog 1 patroon en je vooruitgang per vaardigheid met Prime|]1,Inf[ + nog %count% patronen en je vooruitgang per vaardigheid met Prime'
+'memory.need_more': "Analyseer minstens %n% foto's: dan ziet de coach welke fouten bij jou steeds terugkomen – dat kan geen chatbot."
+'memory.no_patterns': "Geen terugkerende problemen in je %n% foto's. Top – ga zo door met de challenges."
+'memory.note_default': "%issue% komt voor in %count% van %total% foto's. Los het deze week op en bijna elke foto die je maakt wordt sterker."
+'memory.sub': "Op basis van je laatste %n% geanalyseerde foto's."
+'memory.title': 'Jouw patronen'
+'messages.cancel': Annuleren
+'messages.close': Sluiten
+'messages.delete': Verwijderen
+'messages.delete_confirm': 'Echt verwijderen?'
+'messages.deleted': 'Bericht verwijderd'
+'messages.edit': Bewerken
+'messages.edited': bewerkt
+'messages.empty_thread': 'Schrijf het eerste bericht.'
+'messages.error': 'Versturen mislukt. Probeer het opnieuw.'
+'messages.error.length': 'Het bericht is leeg of te lang (max. 2000 tekens).'
+'messages.error.not_allowed': 'Jullie moeten vrienden zijn of een moet de ander volgen.'
+'messages.inbox_empty': 'Nog geen berichten.'
+'messages.new': 'Nieuw bericht'
+'messages.none': 'Geen contacten gevonden. Je kunt vrienden, mensen die je volgt en je volgers schrijven.'
+'messages.not_allowed': 'Je kunt %name% geen bericht sturen: jullie moeten vrienden zijn of een van jullie moet de ander volgen.'
+'messages.older': 'Oudere berichten laden'
+'messages.open_all': 'Alle berichten openen'
+'messages.options': Opties
+'messages.pick': 'Kies een gesprek'
+'messages.placeholder': 'Schrijf een bericht…'
+'messages.rel.follower': '%name% volgt jou'
+'messages.rel.following': 'Je volgt %name%'
+'messages.rel.friends': 'Jullie zijn vrienden op fotoshare'
+'messages.rel.mutual': 'Jullie volgen elkaar'
+'messages.rule': 'Je kunt vrienden, mensen die je volgt en je volgers schrijven.'
+'messages.save': Opslaan
+'messages.search': 'Typ een naam…'
+'messages.send': Versturen
+'messages.title': Berichten
+'messages.to': 'Aan:'
+'messages.today': Vandaag
+'messages.write': Bericht
+'messages.yesterday': Gisteren
+'messages.you': 'Jij:'
+'meta.description': "Deel je foto's, krijg eerlijke feedback van de community en de AI-coach, doe mee aan challenges en word elke week beter."
+'meta.title': 'Fotoshare — De fotogemeenschap met een AI-coach'
+'nav.academy': Academy
+'nav.account': Account
+'nav.challenges': Challenges
+'nav.coach': AI-coach
+'nav.critique': Kritiek
+'nav.explore': Ontdekken
+'nav.feed': Feed
+'nav.go_premium': 'Premium worden'
+'nav.join': 'Gratis aanmelden'
+'nav.join_short': Meedoen
+'nav.language': Taal
+'nav.login': Inloggen
+'nav.logout': Uitloggen
+'nav.main': Hoofdnavigatie
+'nav.map': Kaart
+'nav.me': Profiel
+'nav.mine': 'Mijn ruimte'
+'nav.notifications': Meldingen
+'nav.open_app': 'App openen'
+'nav.pricing': Prijzen
+'nav.saved': Opgeslagen
+'nav.series': Series
+'nav.settings': Instellingen
+'nav.upload': Plaatsen
+'nav.voting': Stemmen
+'notif.challenge': 'Er is een nieuwe challenge gestart'
+'notif.comment': 'reageerde op je foto'
+'notif.critique': 'schreef een bespreking voor je'
+'notif.critique_rated': 'vond je bespreking nuttig (+1 credit)'
+'notif.empty': 'Nog niets. Plaats een foto of geef een bespreking!'
+'notif.follow': 'volgt je nu'
+'notif.friend_accept': 'heeft je vriendschapsverzoek geaccepteerd'
+'notif.friend_request': 'heeft je een vriendschapsverzoek gestuurd'
+'notif.license': 'wil je foto in licentie nemen'
+'notif.message': 'heeft je een bericht gestuurd'
+'notif.post': 'heeft een nieuwe foto geplaatst'
+'notif.reaction': 'reageerde op je foto'
+'notif.reply': 'antwoordde je'
+'photo.analyses': Analyses
+'photo.analyze': AI-analyse
+'photo.coach_btn': 'Gratis proberen'
+'photo.coach_cta': "Wil je zulke feedback op jouw foto's?"
+'photo.delete': 'Foto verwijderen'
+'photo.delete_confirm': 'Definitief verwijderen'
+'photo.delete_d': 'Foto, analyses, reacties, emoji-reacties en besprekingen worden definitief verwijderd.'
+'photo.hidden': 'Deze foto is door de moderatie verborgen.'
+'photo.info': Informatie
+'photo.make_private': 'Privé maken'
+'photo.make_public': 'In de feed plaatsen'
+'photo.manage': 'Foto beheren'
+'photo.meta': '%genre%-foto van %name% op Fotoshare.'
+'photo.more': 'Meer %genre%'
+'photo.more_by': 'Meer foto’s van %name%'
+'photo.no_analyses': 'Nog geen analyse.'
+'photo.camera': Camera
+'photo.lens': Objectief
+'photo.settings': Instellingen
+'photo.flash': Flitser
+'photo.taken': Gemaakt
+'photo.published': Gepubliceerd
+'photo.reacted_by': 'Reacties van'
+'photo.view_post': 'Bericht bekijken'
+'photo.previous': 'Vorige foto'
+'photo.next': 'Volgende foto'
+'place.approx_note': 'Locatie bij benadering (~1 km)'
+'place.approx_short': ca.
+'place.exact_note': 'Exacte fotospot'
+'place.mode.approx': 'Ongeveer (~1 km)'
+'place.mode.exact': 'Exact (fotospot)'
+'place.mode.off': 'Niet tonen'
+'place.name': 'Naam van de plek'
+'place.name_ph': 'bijv. Seceda, Dolomieten'
+'place.no_gps': 'De foto heeft geen gps-gegevens. Kies de locatie op de kaart hieronder.'
+'place.pick': 'Kies eerst een punt op de kaart.'
+'place.pick_help': 'Klik op de kaart of sleep de markering naar de plek van de opname.'
+'place.private_note': "Privéfoto's verschijnen niet op de kaart."
+'place.saved': 'Locatie opgeslagen.'
+'place.show': 'Op de kaart tonen'
+'place.title': Locatie
+'place.upload_help': 'De gps-gegevens worden alleen gelezen als je de locatie toont. Zonder gps kies je die daarna op de kaart.'
+'plan.pitch': "Eén focus per week, gekozen op basis van je eigen foto's: een oefening die de coach controleert, een korte les en de bijpassende challenge."
+'plan.start': 'Maak mijn weekplan'
+'plan.step_challenge': 'Challenge:'
+'plan.step_ex': 'Oefening:'
+'plan.step_lesson': 'Les:'
+'plan.this_week': 'Je plan voor deze week'
+'portfolio.city': Plaats
+'portfolio.community': 'Profiel in de community'
+'portfolio.contact': Contact-e-mail
+'portfolio.contact_btn': 'Contact opnemen'
+'portfolio.contact_help': 'Zichtbaar op het portfolio. Laat leeg om de contactknop te verbergen.'
+'portfolio.edit': Bewerken
+'portfolio.empty': 'Hier staat nog geen werk.'
+'portfolio.empty_own': "Kies in de editor de foto's die hier moeten verschijnen."
+'portfolio.headline': Vakgebied
+'portfolio.headline_ph': 'bijv. Architectuur- en interieurfotograaf'
+'portfolio.layout': Lay-out
+'portfolio.layout.columns': Kolommen
+'portfolio.layout.grid': Raster
+'portfolio.layout.single': 'Groot, één per rij'
+'portfolio.mail_subject': 'Aanvraag via je portfolio'
+'portfolio.meta': 'Fotografieportfolio van %name%'
+'portfolio.no_public': "Je hebt nog geen openbare foto's."
+'portfolio.open': 'Portfolio openen'
+'portfolio.owner_draft': 'Voorbeeld: alleen jij ziet deze pagina.'
+'portfolio.owner_live': 'Je portfolio staat online.'
+'portfolio.photos': Selectie
+'portfolio.photos_help': "Kies je openbare foto's en zet ze door te slepen of met de pijlen in de volgorde waarin klanten ze zien."
+'portfolio.preview': Voorbeeld
+'portfolio.publish': 'Portfolio publiceren'
+'portfolio.publish_help': 'Openbaar bereikbaar op'
+'portfolio.saved': 'Portfolio opgeslagen.'
+'portfolio.sub': 'Je visitekaartje voor klanten: een rustige pagina met alleen je beste werk.'
+'portfolio.title': Portfolio
+'portfolio.website': Website
+'post.save': Bewaren
+'pricing.b2b': 'Fotoscholen, clubs en workshops: groepslicenties komen binnenkort.'
+'pricing.current': 'Je huidige abonnement'
+'pricing.f.analyses': '%n% AI-analyses per maand'
+'pricing.f.analyses_full': '%n% volledige analyses per maand: criteria, camera-instellingen, uitsnede & voor/na'
+'pricing.f.badge': 'Prime-badge & vroege toegang tot functies'
+'pricing.f.chat': '%n% vervolgvragen per foto'
+'pricing.f.critique_free': 'Kritiek voor kritiek (2 credits per aanvraag)'
+'pricing.f.critique_pro': 'Kritiekaanvragen voor maar 1 credit'
+'pricing.f.feed': 'Feed, volgen, reacties, opmerkingen, challenges'
+'pricing.f.light_pro': 'Wekelijkse reeksbescherming + 1 gratis spotlight per maand'
+'pricing.f.memory': 'Een coach met geheugen: al je terugkerende gewoontes en vooruitgang per vaardigheid'
+'pricing.f.memory_teaser': 'Je meest voorkomende gewoonte'
+'pricing.f.paths': 'Persoonlijke leertrajecten'
+'pricing.f.plan': "Persoonlijk weekplan op basis van je eigen foto's"
+'pricing.f.portfolio': "Portfoliopagina met maximaal %n% foto's"
+'pricing.f.progress': 'Gedetailleerde vooruitgang'
+'pricing.f.series_pro': "%m% series per maand met tot %n% foto's"
+'pricing.f.translate': 'Automatische vertaling in 9 talen'
+'pricing.f.verify': "De coach controleert je oefenfoto's"
+'pricing.f.wrapped': 'Deelbaar maandoverzicht'
+'pricing.go_pro': 'Kies Prime'
+'pricing.h1': 'Begin gratis. Groei met Prime.'
+'pricing.meta': 'Begin gratis, groei sneller met Prime.'
+'pricing.month': maand
+'pricing.popular': Populair
+'pricing.start': 'Gratis beginnen'
+'pricing.sub': 'Bètaprijzen: ze kunnen nog veranderen vóór de definitieve lancering.'
+'pricing.title': Prijzen
+'pricing.try_pro': 'Probeer Prime'
+'pro.required': 'Dit is een Prime-functie.'
+'pro.unlock': 'Ontgrendel met Prime'
+'profile.edit': 'Profiel bewerken'
+'profile.empty': "Nog geen openbare foto's."
+'profile.empty_own': "Je hebt nog geen openbare foto's. Laat de community je eerste beeld zien."
+'profile.followers': Volgers
+'profile.following': Volgend
+'profile.karma': '{1} 1 nuttige bespreking|]1,Inf[ %count% nuttige besprekingen'
+'profile.meta': "Foto's van %name% op Fotoshare."
+'profile.photos': "Foto's"
+'profile.photos_count': "{1} 1 foto|]1,Inf[ %count% foto's"
+'profile.public': 'Openbaar profiel'
+'profile.reactions': Reacties
+'profile.share': 'Profiel delen'
+'profile.since': 'Lid sinds %d%'
+'profile.tab.activity': Activiteit
+'profile.tab.public_photos': "Openbare foto's"
+'profile.tab.private_photos': "Privéfoto's"
+'profile.tab.reactions': 'Likes en reacties'
+'profile.empty_private': "Je hebt nog geen privéfoto's."
+'profile.empty_reactions': "Je hebt nog geen openbare foto's geliket of erop gereageerd."
+'profile.activity.comment': 'Reageerde op de foto'
+'reaction.choose': 'Kies een reactie'
+'reaction.compo': 'Sterke compositie'
+'reaction.count': '{1} 1 reactie|]1,Inf[ %count% reacties'
+'reaction.fire': Vuur
+'reaction.light': 'Prachtig licht'
+'reaction.love': Geweldig
+'reaction.react': Reageren
+'reaction.wow': Verbluffend
+'register.creating': 'Account aanmaken…'
+'register.error.email_taken': 'Dit e-mailadres is al geregistreerd.'
+'register.error.name': 'Vul je naam in (2–60 tekens).'
+'register.error.password': 'Het wachtwoord moet minstens 8 tekens hebben.'
+'register.error.terms': 'Accepteer de voorwaarden en het privacybeleid.'
+'register.error.username': 'Gebruikersnaam: 3–24 tekens, alleen letters, cijfers, punt en underscore.'
+'register.error.username_taken': 'Deze gebruikersnaam is al bezet.'
+'register.genres': 'Wat fotografeer je graag?'
+'register.h1': 'Word lid van Fotoshare'
+'register.have_account': 'Al lid?'
+'register.level': 'Je niveau'
+'register.meta': 'Maak een gratis Fotoshare-account.'
+'register.name': Naam
+'register.password_help': 'Minstens 8 tekens.'
+'register.sub': 'Gratis. Geen creditcard. Duurt 30 seconden.'
+'register.submit': 'Account aanmaken'
+'register.terms': 'Ik accepteer de <a class="link" href="%terms%">voorwaarden</a> en heb het <a class="link" href="%privacy%">privacybeleid</a> gelezen.'
+'register.title': Aanmelden
+'register.username': Gebruikersnaam
+'report.r.ai_generated': 'AI-gegenereerd, niet vermeld'
+'report.r.harassment': 'Intimidatie of beledigingen'
+'report.r.inappropriate': 'Ongepaste inhoud'
+'report.r.rights': 'Niet van de maker / schending van rechten'
+'report.r.spam': Spam
+'report.reason': Reden
+'report.send': Versturen
+'report.title': Melden
+'rights.license': Licentie
+'rights.license_help': 'Bepaalt wat anderen met je foto mogen doen. Zichtbaar op de fotopagina en voor zoekmachines.'
+'rights.manage': 'Rechten beheren'
+'rights.saved': 'Rechten opgeslagen.'
+'rights.title': 'Rechten & licentie'
+'rights.watermark': Watermerk
+'rights.watermark_help': 'Anderen zien de grote versie met een subtiel © en je naam. Jij ziet altijd het origineel.'
+'rubric.clean': 'Ruis en kleur onder controle'
+'rubric.edges': 'Schone kaderranden'
+'rubric.exposure': 'Juiste belichting, geen uitgebeten hooglichten'
+'rubric.focus': 'Focus op het juiste punt'
+'rubric.lines': 'Rechte horizon, lijnen leiden het beeld in'
+'rubric.moment': 'Bijzonder moment of standpunt'
+'rubric.on_subject': 'Het lichtste deel ligt op het onderwerp'
+'rubric.placement': 'Bewuste plaatsing van het onderwerp'
+'rubric.quality': 'Lichtkwaliteit past bij het onderwerp'
+'rubric.simplicity': 'Niets leidt af'
+'rubric.steady': 'Geen bewegingsonscherpte'
+'rubric.story': 'Brengt een sfeer of idee over'
+'rubric.sub': 'dezelfde criteria voor elke foto'
+'rubric.subject': 'Eén duidelijk hoofdonderwerp'
+'rubric.title': Criteria
+'saved.empty': "Nog niets bewaard. Tik in de feed op de bladwijzer om hier foto's te verzamelen."
+'saved.sub': "Foto's die je met de bladwijzer hebt bewaard. Alleen jij ziet deze lijst."
+'search.all': 'Alle resultaten voor ‘%q%’'
+'search.label': Zoeken
+'search.none': 'Geen resultaten'
+'search.people': Personen
+'search.photos': Foto’s
+'search.placeholder': 'Zoek personen of foto’s'
+'series.closed': 'Deze serie is al gesorteerd.'
+'series.count': "{0} Nog geen foto's|{1} 1 foto geüpload|]1,Inf[ %count% foto's geüpload"
+'series.create': 'Serie maken'
+'series.cull': 'Kies de beste'
+'series.cull_help': "Minstens 3 foto's. Onscherpe foto's en dubbelen worden eerst lokaal gefilterd."
+'series.culling': 'De coach sorteert…'
+'series.delete': 'Serie verwijderen'
+'series.deleted': 'Serie verwijderd.'
+'series.discarded': Opzijgelegd
+'series.drop': "Foto's kiezen"
+'series.drop_sub': 'Meerdere tegelijk, tot %n% · verkleind vóór het uploaden'
+'series.in_portfolio': 'In portfolio'
+'series.keep': 'Toevoegen aan portfolio'
+'series.kept': 'Opgeslagen in je portfolio (privé). Je kunt hem nu plaatsen of analyseren.'
+'series.left_short': 'nog %n%'
+'series.limit': 'Je hebt alle %n% series van deze maand gebruikt.'
+'series.name': 'Naam van de serie'
+'series.name_ph': 'bijv. Lissabon, oktober'
+'series.need_more': "Upload minstens 3 foto's."
+'series.picks': 'Jouw keuze, op volgorde'
+'series.quota': "Nog %left% series deze maand · tot %max% foto's per serie"
+'series.quota_pro': 'Meer met Prime'
+'series.reject.blur': onscherp
+'series.reject.duplicate': dubbel
+'series.reject.exposure': belichting
+'series.sim_note': 'Demoselectie op basis van alleen scherpte, belichting en contrast. Met een API-sleutel beoordeelt de coach ook inhoud, impact en volgorde.'
+'series.sim_reason': 'Scherp en goed belicht (scherpte %sharp%).'
+'series.sim_sequence': 'Gesorteerd op technische kwaliteit.'
+'series.status_done': '%n% van %total% gekozen'
+'series.status_open': 'Bezig met uploaden'
+'series.sub': 'Na een reis of evenement: upload elke foto. Onscherpe en slecht belichte vallen af, de scherpste van elke dubbele blijft, en de beste 5 komen terug in een volgorde die een verhaal vertelt – perfect voor een carrousel.'
+'series.summary': "%total% foto's: %rejects% afgekeurd om technische redenen, %dupes% dubbel, %picks% gekozen."
+'series.teaser': 'Upload een hele set, de coach kiest de beste 5.'
+'series.title': "Kies de beste foto's"
+'series.too_many': "Tot %n% foto's per serie."
+'series.untitled': 'Nieuwe serie'
+'series.yours': 'Jouw series'
+'settings.about': 'Over jou'
+'settings.bio_ph': 'Een of twee zinnen over jou en je fotografie.'
+'settings.data': 'Je gegevens'
+'settings.data_d': "Download profiel, foto's (metadata), analyses, oefeningen en reacties als JSON."
+'settings.delete': 'Account verwijderen'
+'settings.delete_confirm': 'Account en gegevens verwijderen'
+'settings.delete_d': "We verwijderen je account, foto's, analyses, reacties, emoji-reacties en besprekingen definitief."
+'settings.delete_pw': 'Bevestig met je wachtwoord'
+'settings.display': 'Taal & weergave'
+'settings.email_notify': 'E-mail bij nieuwe activiteit'
+'settings.email_notify_d': "Reacties, antwoorden, reacties met emoji, nieuwe volgers, licentieaanvragen en nieuwe foto's van je netwerk. In jouw taal, reacties zoals geschreven."
+'settings.export': 'Mijn gegevens exporteren'
+'settings.level_help': 'De coach past toon en diepgang aan op je niveau.'
+'settings.notifications': Meldingen
+'settings.photography': 'Jouw fotografie'
+'settings.plan': 'Abonnement & gebruik'
+'settings.plan_line': 'Abonnement: %plan% · %used%/%limit% analyses deze maand'
+'settings.pro_demo': '%plan% geactiveerd in demomodus (Stripe niet ingesteld).'
+'settings.pro_ok': 'Welkom bij %plan%! Bedankt voor je steun.'
+'settings.profile': Profiel
+'skill.composition': Compositie
+'skill.impact': Impact
+'skill.light': Licht
+'skill.technique': Techniek
+'skill_it.composizione': Compositie
+'skill_it.impatto': Impact
+'skill_it.luce': Licht
+'skill_it.tecnica': Techniek
+'theme.dark': Donker
+'theme.label': Weergave
+'theme.light': Licht
+'theme.system': 'Systeem volgen'
+'time.days': '%n% d geleden'
+'time.hours': '%n% u geleden'
+'time.min': '%n% min geleden'
+'time.now': zojuist
+'translate.loading': Vertalen…
+'translate.original': 'Origineel tonen'
+'translate.show': Vertalen
+'translate.unavailable': 'Vertalen vereist een AI-sleutel (ANTHROPIC_API_KEY).'
+'unsub.confirm': Afmelden
+'unsub.done': 'Klaar: je ontvangt geen meldingsmails meer. In de app zie je alles nog steeds en je kunt ze altijd weer aanzetten in de instellingen.'
+'unsub.question': 'Geen e-mailmeldingen meer sturen naar %email%?'
+'unsub.title': Afmelden
+'upload.analyze': 'Direct analyseren met de AI-coach (nog %n% deze maand)'
+'upload.busy': 'Uploaden en analyseren…'
+'upload.caption': Bijschrift
+'upload.caption_ph': 'Waar, wanneer, wat wilde je laten zien?'
+'upload.error.file': 'Kies een foto (max. 12 MB).'
+'upload.error.genre': 'Kies een categorie.'
+'upload.error.read': 'De afbeelding kon niet worden gelezen. Probeer een JPEG of PNG.'
+'upload.error.size': 'Bestand te groot (max. 12 MB).'
+'upload.error.title': 'Geef je foto een titel.'
+'upload.error.type': 'Niet-ondersteund formaat (JPEG, PNG of WebP).'
+'upload.exif': 'GPS en metadata worden uit het bestand verwijderd. Alleen camera-instellingen (sluitertijd, diafragma, ISO, brandpuntsafstand) worden privé bewaard voor je coach.'
+'upload.formats': 'JPEG, PNG of WebP · max. 12 MB'
+'upload.genre': Categorie
+'upload.h1': 'Plaats een foto'
+'upload.pick': 'Kies een foto'
+'upload.remove_photo': 'Foto verwijderen'
+'upload.sub': 'Eerst AI-feedback, dan de feed – of allebei tegelijk.'
+'upload.submit': Plaatsen
+'upload.title': Titel
+'upload.title_ph': 'De laatste lichtstraal'
+'upload.vis.PRIVATE': Privé
+'upload.vis.PUBLIC': 'In de feed'
+'upload.vis_d.PRIVATE': 'Alleen jij ziet hem – ideaal om te oefenen.'
+'upload.vis_d.PUBLIC': 'Iedereen ziet hem in de feed en op je profiel.'
+'upload.visibility': Zichtbaarheid
+'verify.again': 'Opnieuw proberen'
+'verify.applied': Gelukt
+'verify.cta': 'Controleer met een foto'
+'verify.cta_short': Controleren
+'verify.not_yet': 'Nog niet helemaal'
+'verify.pro_pitch': 'Met Prime upload je de foto van je oefening en vertelt de coach of het gelukt is – en wat je de volgende keer anders doet. Zo wordt een takenlijst echte training.'
+'verify.sim_ko': 'De metingen laten het probleem nog zien. Lees de oefening opnieuw en probeer het nog eens.'
+'verify.sim_note': 'Democontrole: alleen belichting, contrast en scherpte zijn meetbaar.'
+'verify.sim_ok': 'De metingen laten zien dat je het hebt toegepast. Probeer het nu in een moeilijkere scène.'
+'verify.sim_unknown': 'In demomodus kan de coach de beeldinhoud niet beoordelen. Vergelijk het zelf met de oefening – met een API-sleutel controleert hij het voor je.'
+'verify.submit': Controleren
+'verify.title': 'Oefening controleren'
+'verify.upload_sub': 'De coach controleert of je de oefening echt hebt toegepast. Zo ja, dan wordt hij automatisch afgevinkt. De foto blijft privé.'
+'verify.upload_title': 'Upload je oefenfoto'
+'vote.candidates': "Kandidaatfoto's"
+'vote.candidates_lead': "Plus- en Prime-leden dragen eigen foto's voor en geven één stem per foto – de populairste komen bij „Meest gestemd”."
+'vote.candidates_meta': "Foto's voorgedragen door de community – Prime-leden stemmen."
+'vote.consent': 'De foto wordt openbaar (feed, kandidaten, ranglijst).'
+'vote.count': '{0} Geen stemmen|{1} 1 stem|]1,Inf[ %count% stemmen'
+'vote.empty': 'Nog geen kandidaten. Draag als eerste een foto voor!'
+'vote.error.already': 'Deze foto is al kandidaat.'
+'vote.error.closed': 'Op deze foto kan niet meer gestemd worden.'
+'vote.error.consent': 'Bevestig dat de foto openbaar wordt.'
+'vote.error.duplicate': 'Je hebt al op deze foto gestemd.'
+'vote.error.hidden': 'Deze foto is door de moderatie verborgen.'
+'vote.error.not_voted': 'Je hebt niet op deze foto gestemd.'
+'vote.error.not_yours': "Je kunt alleen je eigen foto's voordragen."
+'vote.error.own': "Je kunt niet op je eigen foto's stemmen."
+'vote.error.pick': 'Kies een foto.'
+'vote.error.pro_only': 'Stemmen kan vanaf Plus.'
+'vote.error.series': "Zet foto's uit een serie eerst in je portfolio."
+'vote.is_candidate': 'Op deze foto kan gestemd worden'
+'vote.login_to_vote': Inloggen
+'vote.mine': 'Jouw kandidaten'
+'vote.newer': Nieuwer
+'vote.no_eligible': 'Je hebt nog geen foto die je kunt voordragen.'
+'vote.older': Ouder
+'vote.own_hint': "Je kunt niet op je eigen foto's stemmen."
+'vote.pick': 'Welke foto?'
+'vote.pricing_note': 'Vanaf Plus kun je stemmen op de fotokandidaten – één stem per foto.'
+'vote.pro_only_hint': 'Stemmen kan vanaf Plus.'
+'vote.pro_to_vote': 'Stemmen met Plus'
+'vote.propose_cta': 'Foto voordragen'
+'vote.propose_hint': 'Draag deze foto voor: Plus- en Prime-leden kunnen erop stemmen.'
+'vote.propose_sub': "Kies een van je foto's. Hij verschijnt bij de kandidaatfoto's en Prime-leden kunnen erop stemmen. Je kunt hem altijd terugtrekken."
+'vote.propose_submit': Voordragen
+'vote.propose_title': 'Draag een foto voor'
+'vote.proposed': 'Je foto is nu kandidaat!'
+'vote.rank': 'Plaats %n%'
+'vote.rules_free': 'Bekijken kan iedereen – voordragen en stemmen vanaf Plus.'
+'vote.see_top': 'Bekijk de ranglijst'
+'vote.top': 'Meeste stemmen'
+'vote.top_empty': 'Nog geen stemmen. Zodra leden stemmen, verschijnt hier de ranglijst.'
+'vote.top_lead': 'Gerangschikt op totaal aantal stemmen. Bij gelijkspel gaat de eerst voorgedragen foto voor.'
+'vote.top_meta': "De foto's met de meeste stemmen van de Fotoshare-community."
+'vote.vote': Stemmen
+'vote.voted': Gestemd
+'vote.withdraw': Terugtrekken
+'vote.withdrawn': 'Kandidatuur ingetrokken, de stemmen zijn verwijderd.'
+'vote.yours': 'Jouw foto'
+'voter.close': 'Stoppen met stemmen'
+'voter.comment': 'Reactie (optioneel)'
+'voter.done_sub': 'Je hebt alle huidige kandidaten gezien. Bekijk de ranglijst of draag zelf een foto voor.'
+'voter.done_title': 'Je hebt ze allemaal gezien!'
+'voter.error': 'Dat lukte niet. Probeer het opnieuw.'
+'voter.hint': 'Tip: ↑ of V = stemmen, → = overslaan. Op mobiel: veeg naar rechts = stemmen, naar links = overslaan.'
+'voter.hint_free': 'Je kunt alle kandidaten bekijken. Stemmen kan vanaf Plus.'
+'voter.loading': "Foto's laden…"
+'voter.next': Volgende
+'voter.no': Nee
+'voter.remaining': 'te gaan'
+'voter.session': gestemd
+'voter.skip': Overslaan
+'voter.start': 'Begin met stemmen'
+'voter.start_free': 'Kandidaten bekijken'
+'voter.title': Stemmen
+'voter.toast_undone': 'Stem verwijderd'
+'voter.toast_voted': 'Stem geteld ✓'
+'voter.undo': 'Ongedaan maken'
+'voter.yes': Ja
+'wrapped.analyses': "Geanalyseerde foto's"
+'wrapped.best': 'Beste foto van de maand'
+'wrapped.copied': 'Link gekopieerd'
+'wrapped.critiques': 'Gegeven besprekingen'
+'wrapped.empty': 'Nog niets deze maand: upload een foto en krijg je eerste feedback.'
+'wrapped.exercises': Oefeningen
+'wrapped.eyebrow': Maandoverzicht
+'wrapped.fixed': 'Gewoonte bijna opgelost'
+'wrapped.fixed_from_to': "van %before%% naar %now%% van je foto's"
+'wrapped.headline': '%name% gaat een level omhoog.'
+'wrapped.improved': 'Grootste vooruitgang'
+'wrapped.join': 'Word ook beter – gratis'
+'wrapped.og': '%name% op Fotoshare · %month%'
+'wrapped.photos': Geplaatst
+'wrapped.prev': 'Vorige maand'
+'wrapped.privacy': "De link toont alleen cijfers en een openbare foto – geen privéfoto's of analyses."
+'wrapped.reactions': Reacties
+'wrapped.share': Delen
+'wrapped.teaser': 'Je vooruitgang als story om te delen.'
+'wrapped.title': 'Jouw maand'
+'support.menu': 'Hulp & support'
+'support.eyebrow': Support
+'support.title': 'Waarmee kunnen we helpen?'
+'support.lead': 'Kijk eerst bij de antwoorden hieronder. Vind je niet wat je zoekt, schrijf ons dan – een echt mens uit het team antwoordt, meestal binnen een dag.'
+'support.mine': 'Mijn aanvragen'
+'support.help.features': 'Alle functies uitgelegd'
+'support.help.features_d': 'Wat er is en waar je het vindt.'
+'support.help.faq': 'Vragen over Prime & betalen'
+'support.help.faq_d': 'Prijzen, opzeggen, facturen.'
+'support.help.privacy': 'Privacy & je gegevens'
+'support.help.privacy_d': 'Export, verwijderen, zichtbaarheid.'
+'support.form_title': 'Schrijf het team'
+'support.category': 'Waar gaat het over?'
+'support.subject': Onderwerp
+'support.message': 'Je bericht'
+'support.message_ph': 'Wat is er gebeurd? Wat verwachtte je? Welke stappen leiden tot het probleem?'
+'support.screenshot': 'Screenshot (optioneel)'
+'support.screenshot_help': 'JPG, PNG of WebP tot 12 MB. Een beeld zegt vaak meer dan een lange beschrijving.'
+'support.context_note': 'Om sneller te helpen sturen we technische gegevens mee: browser, schermgrootte, tijdzone en de pagina waar je vandaan komt. Meer niet.'
+'support.send': Versturen
+'support.sent': 'Bedankt! Je aanvraag #%n% is binnen.'
+'support.sent_title': 'Je aanvraag is binnen'
+'support.sent_guest': 'We hebben je een e-mail gestuurd naar %email%. Via de link daarin zie je ons antwoord en kun je verder schrijven.'
+'support.view': 'Aanvraag bekijken'
+'support.new': 'Nieuwe aanvraag'
+'support.none': 'Je hebt nog geen aanvragen verstuurd.'
+'support.team': Fotoshare-team
+'support.note': 'Interne notitie'
+'support.reply': Antwoorden
+'support.reopen': 'Nog een vraag? Schrijf gewoon – de aanvraag gaat weer open.'
+'support.solved': 'Probleem opgelost – aanvraag sluiten'
+'support.waiting_you': 'We hebben geantwoord en wachten op je reactie.'
+'support.answered': 'Bericht verstuurd.'
+'support.closed': 'Aanvraag gesloten. Bedankt!'
+'support.error.subject': 'Geef een kort onderwerp op.'
+'support.error.body': 'Beschrijf je vraag wat uitgebreider.'
+'support.status': Status
+'support.status.OPEN': Open
+'support.status.WAITING': 'Wacht op antwoord'
+'support.status.CLOSED': Gesloten
+'support.status.ALL': Alle
+'support.priority': Prioriteit
+'support.priority.LOW': Laag
+'support.priority.NORMAL': Normaal
+'support.priority.HIGH': Hoog
+'support.priority.URGENT': Dringend
+'support.cat.account': 'Account & profiel'
+'support.cat.login': 'Inloggen & wachtwoord'
+'support.cat.billing': 'Prime, betaling & factuur'
+'support.cat.upload': "Foto's uploaden"
+'support.cat.bug': 'Fout melden'
+'support.cat.content': 'Inhoud & meldingen'
+'support.cat.privacy': 'Privacy & gegevens'
+'support.cat.feature': 'Idee & wens'
+'support.cat.other': 'Iets anders'
+'support.admin': Support
+'support.admin_sub': '%n% open aanvragen'
+'support.search_ph': '#nummer, onderwerp, e-mail, naam'
+'support.who.all': Alle
+'support.who.mine': 'Aan mij toegewezen'
+'support.who.none': 'Niet toegewezen'
+'support.guest': Gast
+'support.unassigned': 'Niemand toegewezen'
+'support.queue_empty': 'Geen aanvragen in deze weergave.'
+'support.answer_to': 'Antwoord aan %name%'
+'support.as_note': 'Alleen interne notitie'
+'support.and_close': 'Sluiten met dit antwoord'
+'support.reply_help_user': 'De persoon krijgt een melding in de app en per e-mail.'
+'support.reply_help_guest': 'Gast zonder account: het antwoord gaat per e-mail naar %email%.'
+'support.ticket': Aanvraag
+'support.assignee': Verantwoordelijk
+'support.requester': 'Wie vraagt'
+'support.member_since': 'Lid sinds'
+'support.last_active': 'Laatst actief'
+'support.reports_by': 'Ingediende meldingen'
+'support.reported_photos': "Foto's gemeld door anderen"
+'support.notify_mail': E-mailmeldingen
+'support.yes': aan
+'support.no': uit
+'support.email_matches': 'Dit e-mailadres hoort bij account %u%, maar de persoon was niet ingelogd. Controleer de identiteit voordat je het account wijzigt.'
+'support.context': 'Technische context'
+'support.ctx.page': Pagina
+'support.ctx.browser': Browser
+'support.ctx.screen': Scherm
+'support.ctx.timezone': Tijdzone
+'support.ctx.language': Taal
+'support.ctx.plan': 'Abonnement bij versturen'
+'support.earlier': 'Eerdere aanvragen'
+'support.noted': 'Notitie opgeslagen.'
+'support.replied': 'Antwoord verstuurd.'
+'support.saved': 'Aanvraag opgeslagen.'
+'support.mail.opened': 'We hebben je aanvraag ontvangen'
+'support.mail.opened_lead': 'Bedankt voor je bericht. We reageren zo snel mogelijk. Via de knop zie je je aanvraag altijd en kun je iets aanvullen.'
+'support.mail.replied': 'Nieuw antwoord op je aanvraag'
+'support.mail.replied_lead': 'Het Fotoshare-team heeft geantwoord. Open de aanvraag om het antwoord te lezen en te reageren.'
+'support.mail.keep': 'Bewaar deze e-mail: de link is je persoonlijke toegang tot deze aanvraag. Deel hem niet.'
+'email.cta.support': 'Aanvraag openen'
+'email.cta.ticket': 'Aanvraag behandelen'
+'notif.support': 'heeft op je supportaanvraag geantwoord'
+'notif.support_new': 'heeft een supportaanvraag gestuurd'
+'notif.support_reply': 'heeft geantwoord in een supportaanvraag'
+'settings.renews': '%plan% · %interval% · wordt verlengd op %date%'
+'settings.interval.month': maandelijks
+'settings.interval.year': jaarlijks
+'settings.period.month': 'nog een maand'
+'settings.period.year': 'nog een jaar'
+'settings.notice_rule': 'Opzegtermijn: %n% dagen voor het einde van de factuurperiode.'
+'settings.cancel': 'Abonnement opzeggen'
+'settings.cancel_in_time': 'Als je nu opzegt, eindigt je abonnement op %end%. Tot dan kun je alles blijven gebruiken en wordt er niets meer afgeschreven. Dat kan tot en met %deadline%.'
+'settings.cancel_late': 'De termijn om op te zeggen per %renews% is op %missed% verlopen. Als je nu opzegt, wordt op %renews% nog %period% afgerekend en eindigt je abonnement op %end%.'
+'settings.cancel_confirm': 'Nu opzeggen (per %date%)'
+'settings.cancelled': 'Opgezegd op %date%. Je abonnement blijft actief tot %end%, daarna ga je automatisch naar Free.'
+'settings.last_charge': 'Laatste afschrijving op %date%.'
+'settings.resume': 'Opzegging intrekken'
+'settings.pro_manual': 'Je abonnement is door het team vrijgegeven. Er loopt geen abonnement dat opgezegd moet worden.'
+'flash.pro_cancelled': 'Opzegging ontvangen. Je abonnement eindigt op %date%.'
+'flash.pro_resumed': 'Fijn dat je blijft! De opzegging is ingetrokken.'
+'pricing.billing': Facturering
+'pricing.interval.month': Maandelijks
+'pricing.interval.quarter': 'Per kwartaal'
+'pricing.interval.year': Jaarlijks
+'pricing.billed.month': 'Maandelijks gefactureerd'
+'pricing.billed.quarter': '%total% per 3 maanden gefactureerd'
+'pricing.billed.year': '%total% per jaar gefactureerd'
+'settings.interval.quarter': 'per kwartaal'
+'settings.period.quarter': 'nog een kwartaal'
+'pricing.save_upto': 'tot −%n% %'
+'pricing.go_plus': 'Kies Plus'
+'pricing.in_pro': 'Inbegrepen in Prime'
+'pricing.upgrade': 'Upgraden naar Prime'
+'pricing.f.all_free': 'Alles van Free, plus:'
+'settings.choose_plan': 'Abonnement kiezen'
+'nav.plan_active': '%plan% actief · abonnement beheren'
+'upgrade.cta': 'Upgraden naar %plan%'
+'upgrade.compare': 'Abonnementen vergelijken'
+'upgrade.propose': "Foto's voordragen voor de stemming en op die van anderen stemmen kan vanaf Plus."
+'upload.quota': "Deze week: %used% van %limit% foto's"
+'upload.limit_title': 'Je weeklimiet is bereikt'
+'upload.limit_text': 'Met %plan% kun je %photos% per week plaatsen. Je volgende foto kun je plaatsen op %date%.'
+'upload.limit_more': 'Met %plan% zijn het er %n% per week.'
+'pricing.f.uploads': "%n% foto's per week plaatsen"
+'pricing.f.uploads_one': '1 foto per week plaatsen'
+'pricing.f.categories': 'Plaats in %n% categorieën per foto'
+'pricing.f.vote_propose': "Foto's voordragen voor de stemming en stemmen (1 stem per foto)"
+'vote.error.plan_propose': "Foto's voordragen kan vanaf Plus."
+'upload.one_photo': '1 foto'
+'upload.n_photos': "%n% foto's"
+'translate.upgrade': 'Vertalen met %plan%'
+'upgrade.series': 'Laat de coach de sterkste beelden uit je series kiezen: met Plus %m% series per maand met tot %n% foto’s.'
+'upgrade.portfolio': 'Met Plus krijg je een eigen portfoliopagina voor klanten met tot %n% foto’s.'
+'light.extra.title': "Extra foto's"
+'light.extra.rule': 'Elke %n% ✦ wordt automatisch een extra foto – bovenop je weeklimiet, welk abonnement je ook hebt. Daarna begint de teller weer bij nul. Elke extra foto is %days% dagen geldig en vervalt daarna.'
+'light.extra.next': 'Nog %n% ✦ tot de volgende extra foto'
+'light.extra.until': 'geldig tot %date%'
+'light.extra.one': '1 extra foto'
+'light.extra.none': "Nog geen extra foto. Verzamel Licht met reacties op foto's, echte opmerkingen en missies."
+'light.h.extra_post': 'Extra foto vrijgespeeld'
+'light.error.pro_only': 'De spotlight hoort bij Prime: één keer per maand gratis.'
+'light.error.month_used': 'Je hebt je gratis spotlight deze maand al gebruikt.'
+'notif.extra_post': 'geeft je een extra foto: 50 ✦ verzameld, 30 dagen geldig'
+'upload.extras': "{1} +1 extra foto tot %date%|]1,Inf[ +%count% extra foto's, de eerste tot %date%"
+'upload.earn_extra': 'Voor elke %n% ✦ Licht krijg je een extra foto, 30 dagen geldig.'
+'light.r.remark': 'Reactie op andermans foto (max. %cap% per dag)'
+'light.h.remark': Reactie
+'notif.payment_failed': 'kon de betaling voor je abonnement niet innen. Controleer je betaalmethode.'
+'email.cta.payment': 'Betaalmethode controleren'
+'settings.billing_portal': 'Betaling & facturen'
+'settings.delete_paid': 'Je abonnement stopt meteen en er wordt niets meer afgeschreven.'
+'pay.title': Betalingen
+'pay.sub': 'Abonnementen, omzet en betalingen in één oogopslag.'
+'pay.mrr': 'Maandelijks terugkerende omzet (MRR)'
+'pay.mrr_sub': '%n% betalende abonnees · %a% per abonnee'
+'pay.revenue_30': 'Ontvangen in de laatste 30 dagen'
+'pay.revenue_30_sub': 'waarvan btw %t% · terugbetalingen %r%'
+'pay.revenue_all': 'In totaal ontvangen'
+'pay.revenue_all_sub': '%n% geslaagde betalingen'
+'pay.active': 'Actieve abonnementen'
+'pay.active_sub': '%a% Plus · %b% Prime · waarvan %d% demo'
+'pay.new': 'Nieuwe abonnees (30 dagen)'
+'pay.new_sub': '%n% betalingen gestart'
+'pay.conversion': 'Van Free naar betalend'
+'pay.conversion_sub': '%n% van %t% gebruikers'
+'pay.cancelled': 'Opzeggingen (30 dagen)'
+'pay.cancelled_sub': '%n% abonnementen lopen af'
+'pay.churn': 'Churn (30 dagen)'
+'pay.churn_sub': '%n% abonnementen beëindigd'
+'pay.failed': 'Mislukte betalingen (30 dagen)'
+'pay.failed_sub': '%a% niet geïnd'
+'pay.monthly': 'Omzet per maand'
+'pay.no_payments': 'Nog geen betalingen via Stripe.'
+'pay.by_plan': 'Per abonnement en factuurperiode'
+'pay.col.plan': Abonnement
+'pay.col.subs': Betalend
+'pay.demo': Demo
+'pay.col.share': Aandeel
+'pay.none': 'Geen abonnees in deze weergave.'
+'pay.subscribers': Abonnees
+'pay.search_ph': 'Naam, @username, e-mail of cus_…'
+'pay.filter.all': Alle
+'pay.filter.plus': Plus
+'pay.filter.prime': Prime
+'pay.filter.ending': 'Loopt af'
+'pay.filter.failed': 'Betaling mislukt'
+'pay.filter.demo': Demo
+'pay.filter.former': Voormalig
+'pay.ends': 'eindigt op %d%'
+'pay.renews': 'verlengt op %d%'
+'pay.paid_total': '%a% betaald'
+'pay.note': 'De MRR rekent met de huidige prijzen en telt alleen abonnementen die via Stripe worden betaald; demo-abonnementen leveren niets op. De omzet komt uit de facturen die Stripe meldt (incl. btw, minus terugbetalingen).'
+'pay.subscription': Abonnement
+'pay.mrr_short': 'Maandelijkse waarde'
+'pay.renews_on': 'Volgende verlenging'
+'pay.ends_on': 'Eindigt op'
+'pay.cancelled_on': 'Opgezegd op'
+'pay.paid_all': 'In totaal betaald'
+'pay.stripe_customer': 'Klant in Stripe'
+'pay.stripe_subscription': 'Abonnement in Stripe'
+'pay.no_stripe': 'Heeft nooit via Stripe betaald.'
+'pay.demo_note': 'Demo: abonnement zonder Stripe geactiveerd, geen omzet.'
+'pay.history': Geschiedenis
+'pay.ev.checkout_started': 'Betaling gestart'
+'pay.ev.upgrade_plus': 'Plus genomen'
+'pay.ev.upgrade_pro': 'Prime genomen'
+'pay.ev.pro_cancelled': Opgezegd
+'pay.ev.pro_resumed': 'Opzegging ingetrokken'
+'pay.ev.pro_ended': 'Abonnement beëindigd'
+'pay.no_history': 'Nog geen wijzigingen.'
+'pay.payments': Betalingen
+'pay.col.date': Datum
+'pay.col.invoice': Factuur
+'pay.col.amount': Bedrag
+'pay.col.tax': Btw
+'pay.col.status': Status
+'pay.status.paid': Betaald
+'pay.status.failed': Mislukt
+'pay.status.refunded': Terugbetaald
+'pay.status.partly_refunded': 'Deels terugbetaald'
+'pay.no_payments_user': 'Nog geen betalingen.'
+'pay.tab.overview': Overzicht
+'pay.tab.invoices': Facturen
+'pay.invoice_search_ph': 'Factuurnr., naam, e-mail of cus_…'
+'pay.period': Periode
+'pay.all_months': 'Alle maanden'
+'pay.export_csv': 'CSV exporteren'
+'pay.ifilter.all': Alle
+'pay.ifilter.paid': Betaald
+'pay.ifilter.failed': Mislukt
+'pay.ifilter.refunded': Terugbetaald
+'pay.sum.gross': Bruto
+'pay.sum.tax': Btw
+'pay.sum.net': Netto
+'pay.sum.refunded': Terugbetaald
+'pay.sum.collected': Ontvangen
+'pay.col.customer': Klant
+'pay.deleted_user': 'Verwijderd account'
+'pay.no_invoices': 'Geen facturen in deze weergave.'
+'pay.invoice_note': 'Facturen worden door Stripe gemaakt en genummerd; de link opent de officiële factuur. De totalen tellen alleen betaalde facturen. De CSV-export bevat het huidige filter en opent in Excel of Numbers.'
+'pay.tab.revenue': Omzet
+'report.photo': 'Foto melden'
+'report.comment': 'Reactie melden'
+'report.note': 'Wat is er aan de hand? (optioneel)'
+'report.note_ph': 'Een paar woorden helpen het team sneller te beslissen.'
+'error.generic': 'Dat lukte niet. Probeer het opnieuw.'
+'section.landscape.mountains': Bergen
+'section.landscape.coast': 'Kust & zee'
+'section.landscape.lakes-rivers': 'Meren & rivieren'
+'section.landscape.forests': Bossen
+'section.landscape.countryside': 'Platteland & velden'
+'section.landscape.desert': 'Woestijnen & duinen'
+'section.landscape.islands': Eilanden
+'section.landscape.sky': 'Lucht & weer'
+'section.landscape.sky.sunrise-sunset': 'Zonsopkomsten & zonsondergangen'
+'section.landscape.sky.clouds': 'Wolken & stormen'
+'section.landscape.sky.aurora': 'Aurora & noorderlicht'
+'section.landscape.seasons': Seizoenen
+'section.landscape.seasons.spring': Lente
+'section.landscape.seasons.summer': Zomer
+'section.landscape.seasons.autumn': Herfst
+'section.landscape.seasons.winter': Winter
+'section.nature.plants': Planten
+'section.nature.plants.flowers': Bloemen
+'section.nature.plants.trees': Bomen
+'section.nature.plants.fungi': 'Paddenstoelen & mossen'
+'section.nature.macro': Macro
+'section.nature.macro.insects': Insecten
+'section.nature.macro.drops': 'Druppels & texturen'
+'section.nature.water': Water
+'section.nature.water.waterfalls': Watervallen
+'section.nature.water.underwater': Onderwater
+'section.nature.water.ice': 'IJs & vorst'
+'section.nature.rocks': 'Rotsen & mineralen'
+'section.animals.birds': Vogels
+'section.animals.wildlife': 'Wilde dieren'
+'section.animals.pets': Huisdieren
+'section.animals.pets.dogs': Honden
+'section.animals.pets.cats': Katten
+'section.animals.reptiles': 'Reptielen & amfibieën'
+'section.animals.marine': Zeeleven
+'section.animals.farm': 'Boerderij & dierentuin'
+'section.people.portrait': Portret
+'section.people.portrait.studio': Studio
+'section.people.portrait.environmental': Omgevingsportret
+'section.people.portrait.children': Kinderen
+'section.people.fashion': 'Mode & beauty'
+'section.people.family': 'Familie & stellen'
+'section.people.self-portrait': Zelfportret
+'section.people.groups': 'Groepen & menigten'
+'section.nude.art': Kunstnaakt
+'section.nude.studio': Studionaakt
+'section.nude.outdoor': 'Naakt buiten'
+'section.nude.erotic': Erotisch
+'section.nude.body-art': Lichaamskunst
+'section.nude.body-art.bodypainting': Bodypainting
+'section.nude.body-art.tattoos': Tatoeages
+'section.nude.fetish': Fetisj
+'section.nude.underwater': 'Naakt onderwater'
+'section.nude.light-shadow': 'Licht & schaduw'
+'section.nude.backstage': 'Backstage & modellen'
+'section.street.life': Stadsleven
+'section.street.people': Mensen
+'section.street.light-shadow': 'Licht & schaduw'
+'section.street.geometry': 'Geometrie & minimalisme'
+'section.street.markets': Markten
+'section.street.transport': Vervoer
+'section.street.night': 'Straat bij nacht'
+'section.reportage.news': 'Nieuws & politiek'
+'section.reportage.society': 'Maatschappij & dagelijks leven'
+'section.reportage.work': 'Werk & industrie'
+'section.reportage.culture': 'Cultuur & religie'
+'section.reportage.environment': 'Milieu & klimaat'
+'section.reportage.conflict': 'Conflict & crisis'
+'section.architecture.modern': Modern
+'section.architecture.historic': Historisch
+'section.architecture.historic.churches': 'Kerken & tempels'
+'section.architecture.historic.castles': 'Kastelen & paleizen'
+'section.architecture.interiors': Interieurs
+'section.architecture.bridges': Bruggen
+'section.architecture.skyline': Skylines
+'section.architecture.industrial': 'Industrieel & verlaten'
+'section.architecture.details': 'Details & gevels'
+'section.technique.vehicles': Voertuigen
+'section.technique.aviation': Luchtvaart
+'section.technique.rail': Spoorwegen
+'section.technique.ships': 'Schepen & boten'
+'section.technique.machines': 'Machines & techniek'
+'section.technique.macro': 'Technische macro'
+'section.still-life.food': 'Eten & drinken'
+'section.still-life.products': Producten
+'section.still-life.objects': 'Objecten & arrangementen'
+'section.still-life.tabletop': Tafelopstelling
+'section.still-life.minimal': 'Minimaal stilleven'
+'section.sport.ball': Balsporten
+'section.sport.athletics': 'Atletiek & hardlopen'
+'section.sport.motorsport': Motorsport
+'section.sport.water': Watersport
+'section.sport.winter': Wintersport
+'section.sport.outdoor': 'Buiten & klimmen'
+'section.sport.cycling': Wielrennen
+'section.events.concerts': 'Concerten & muziek'
+'section.events.weddings': Bruiloften
+'section.events.festivals': 'Festivals & tradities'
+'section.events.stage': 'Theater & dans'
+'section.events.parties': 'Feesten & uitgaansleven'
+'section.travel.europe': Europa
+'section.travel.asia': Azië
+'section.travel.africa': Afrika
+'section.travel.americas': Amerika
+'section.travel.oceania': Oceanië
+'section.travel.cities': Steden
+'section.travel.people-culture': 'Mensen & cultuur'
+'section.travel.reportage': Reisreportage
+'section.night.city': 'Stad bij nacht'
+'section.night.stars': 'Sterren & lucht'
+'section.night.stars.milky-way': Melkweg
+'section.night.stars.trails': Sterrensporen
+'section.night.stars.moon': Maan
+'section.night.light-painting': Lightpainting
+'section.night.fireworks': Vuurwerk
+'section.night.blue-hour': 'Blauwe uur'
+'section.night.long-exposure': 'Lange sluitertijd'
+'section.black-and-white.portrait': Portret
+'section.black-and-white.street': Straat
+'section.black-and-white.landscape': Landschap
+'section.black-and-white.architecture': Architectuur
+'section.black-and-white.fine-art': 'Fine art'
+'section.black-and-white.still-life': Stilleven
+'section.creative.abstract': Abstract
+'section.creative.motion': 'Beweging & lange sluitertijd'
+'section.creative.multiple': 'Meervoudige belichting'
+'section.creative.composites': 'Digitale composities'
+'section.creative.infrared': Infrarood
+'section.creative.film': 'Film & analoog'
+'section.creative.minimal': Minimalisme
+'section.creative.textures': 'Texturen & patronen'
+'section.ki.generated': AI-gegenereerd
+'section.ki.generated.landscape': Landschappen
+'section.ki.generated.portrait': Portretten
+'section.ki.generated.animals': 'Dieren & wezens'
+'section.ki.generated.fantasy': 'Fantasie & sci-fi'
+'section.ki.surreal': 'Surrealistisch & dromerig'
+'section.ki.montage': 'Montage & compositie'
+'section.ki.illustration': 'Illustratie & schilderkunst'
+'section.ki.rendering': '3D & rendering'
+'section.ki.upscale': 'Verbeteren & upscalen'
+'section.ki.experiments': 'Experimenten & promptkunst'
+'upload.section': Sectie
+'upload.subsection': Subsectie
+'upload.all_categories': 'Alle categorieën'
+'upload.choose': 'Kies …'
+'upload.no_subsection': 'Geen subsectie (optioneel)'
+'upload.error.section': 'Kies een sectie.'
+'photo.category_saved': 'Categorie opgeslagen.'

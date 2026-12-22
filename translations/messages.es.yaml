@@ -1,0 +1,1635 @@
+'academy.exercise': Ejercicio
+'academy.h1': 'Lecciones cortas. Ejercicios reales.'
+'academy.meta': 'Lecciones cortas y prácticas sobre composición, luz, técnica e impacto, cada una con un ejercicio.'
+'academy.minutes': '%n% min de lectura'
+'academy.sub': 'Cada lección dura unos minutos y termina con un ejercicio. Sube el resultado y el coach te dirá cómo ha ido.'
+'academy.title': 'Academy – lecciones de fotografía'
+'academy.upload': 'Sube el resultado y recibe feedback'
+'action.back': Volver
+'action.delete': Eliminar
+'action.no': 'No'
+'action.optional': opcional
+'action.save': Guardar
+'action.yes': Sí
+'admin.block': Bloquear
+'admin.blocked': '%name% está bloqueado: sesión cerrada, no puede entrar y su contenido está oculto.'
+'admin.blocked_badge': Bloqueado
+'admin.blocked_since': 'bloqueado desde %d%'
+'admin.comment': Comentario
+'admin.confirm': 'Escribe «%u%» para confirmar'
+'admin.confirm_wrong': 'El nombre de usuario no coincide.'
+'admin.delete': 'Eliminar usuario'
+'admin.delete_confirm': 'Eliminar definitivamente'
+'admin.delete_d': '%name% se eliminará definitivamente con todas sus fotos, comentarios, análisis y datos. No se puede deshacer.'
+'admin.deleted': '%name% ha sido eliminado.'
+'admin.dismiss': Descartar
+'admin.edit': Editar
+'admin.filter.admins': Admins
+'admin.filter.all': Todos
+'admin.filter.blocked': Bloqueados
+'admin.filter.pro': Prime
+'admin.hide': Ocultar
+'admin.moderation': Moderación
+'admin.no_reports': 'Todo tranquilo.'
+'admin.no_users': 'No se encontraron usuarios.'
+'admin.not_self': 'No puedes hacerlo con tu propia cuenta.'
+'admin.open_reports': '{0} Ningún reporte abierto|{1} 1 reporte abierto|]1,Inf[ %count% reportes abiertos'
+'admin.own_role': 'No puedes quitar tu propio rol de admin.'
+'admin.page': 'Página %a% de %b%'
+'admin.photo': Foto
+'admin.plan': Plan
+'admin.role': Rol
+'admin.role.USER': Usuario
+'admin.search_ph': 'Nombre, @usuario o correo'
+'admin.unblock': Desbloquear
+'admin.unblocked': '%name% ha sido desbloqueado.'
+'admin.user_saved': 'Usuario guardado.'
+'admin.username': 'Nombre de usuario'
+'admin.users': Usuarios
+'admin.users_count': '{1} 1 usuario|]1,Inf[ %count% usuarios|{0} Ningún usuario'
+'admin.you': Tú
+'avatar.add': 'Añadir foto de perfil'
+'avatar.cancel': Cancelar
+'avatar.change': 'Cambiar foto de perfil'
+'avatar.choose': 'Elegir imagen'
+'avatar.crop_hint': 'Arrastra para mover · control o rueda para hacer zoom'
+'avatar.error': 'Elige una imagen JPG, PNG o WebP de hasta 12 MB.'
+'avatar.help': 'JPG, PNG o WebP, máx. 12 MB. Se muestra junto a tu nombre en todas partes.'
+'avatar.other': 'Otra imagen'
+'avatar.remove': 'Quitar foto de perfil'
+'avatar.removed': 'Foto de perfil eliminada.'
+'avatar.save': Guardar
+'avatar.saved': 'Foto de perfil guardada.'
+'avatar.title': 'Foto de perfil'
+'avatar.zoom': Zoom
+'challenge.all': 'Todos los retos'
+'challenge.archive': 'Archivo de retos'
+'challenge.change': 'Cambia tu participación'
+'challenge.closed_closed': 'La participación está cerrada.'
+'challenge.closed_upcoming': 'La participación se abre cuando empiece el reto.'
+'challenge.empty': 'Aún no hay participaciones: ¡sé el primero!'
+'challenge.entered': 'Ya participas. ¡Suerte!'
+'challenge.entries': '{0} Aún no hay participaciones|{1} 1 participación|]1,Inf[ %count% participaciones'
+'challenge.error.closed': 'El reto no está activo.'
+'challenge.error.photo': 'Elige una de tus fotos.'
+'challenge.error.public': 'La foto debe ser pública para participar.'
+'challenge.from': 'Desde el %d%'
+'challenge.goal': 'Objetivo fotográfico'
+'challenge.h1': 'Un reto cada semana.'
+'challenge.join': 'Participar en el reto'
+'challenge.meta': 'Un tema y un objetivo fotográfico cada semana. Participa y descubre cómo lo han interpretado los demás.'
+'challenge.mine': 'Tus participaciones'
+'challenge.next': 'Próximo reto'
+'challenge.none_yet': 'Aún no has participado en ningún reto.'
+'challenge.pick': 'Elige una de tus fotos'
+'challenge.public_consent': 'Hago pública esta foto para que aparezca en el reto.'
+'challenge.status.closed': Cerrado
+'challenge.status.open': 'En curso'
+'challenge.status.upcoming': Próximamente
+'challenge.sub': 'Un objetivo claro para tu próxima salida fotográfica. Voluntario, sin rankings complicados: lo que cuenta es practicar.'
+'challenge.title': 'Retos fotográficos semanales'
+'challenge.title_one': 'Reto: %t%'
+'challenge.until': 'Hasta el %d%'
+'challenge.update': 'Actualizar participación'
+'challenge.upload_first': 'Primero sube una foto:'
+'challenge.want': '¿Quieres participar?'
+'challenge.want_sub': 'Crea una cuenta gratis, sube tu foto y recibe feedback.'
+'challenge.weekly': 'Reto de la semana'
+'chat.busy': 'El coach está pensando…'
+'chat.error_length': 'Tu pregunta debe tener entre 3 y 500 caracteres.'
+'chat.label': 'Tu pregunta sobre esta foto'
+'chat.left': 'Te quedan %n% preguntas'
+'chat.limit': 'Ya has hecho las %n% preguntas para esta foto.'
+'chat.placeholder': 'p. ej. ¿Qué velocidad de obturación debería haber usado?'
+'chat.send': Preguntar
+'chat.sim_answer': 'Respuesta de demo: con una clave API el coach responde a tu pregunta mirando la imagen y los ajustes de la cámara. Mientras tanto, céntrate en tu siguiente paso de arriba.'
+'chat.teaser': 'Haz preguntas sobre tu foto: «¿Cómo lo resolvería a contraluz?». El coach conoce la imagen, los ajustes y el análisis.'
+'chat.title': 'Pregunta al coach'
+'chat.you': Tú
+'coach.all_ex': 'Todos los ejercicios'
+'coach.analyses': Análisis
+'coach.analyzing': 'El coach está mirando tu foto…'
+'coach.app_cta': 'Subir y analizar'
+'coach.app_h1': 'Analiza una foto nueva'
+'coach.app_sub': 'Criterios claros, tus ajustes reales, una sugerencia de encuadre sobre tu foto y un ejercicio para tu nivel.'
+'coach.ask_humans': '¿Quieres la opinión de personas reales?'
+'coach.ask_humans_sub': 'Pide una crítica a la comunidad.'
+'coach.b.exif.d': 'Velocidad, diafragma, ISO y focal: el coach te explica exactamente por qué una foto sale movida o con ruido, y qué ajuste necesitas la próxima vez.'
+'coach.b.exif.t': 'Lee los ajustes de tu cámara'
+'coach.b.explain.d': 'Cada puntuación incluye puntos fuertes y consejos concretos sobre lo que se ve en la foto.'
+'coach.b.explain.t': Explicable
+'coach.b.genre.d': 'Un retrato se evalúa distinto que un paisaje o una foto callejera, con criterios para cada género.'
+'coach.b.genre.t': 'Según el género'
+'coach.b.memory.d': 'Tras unas cuantas fotos, el coach detecta tus hábitos recurrentes y te prepara un plan semanal.'
+'coach.b.memory.t': 'Te recuerda'
+'coach.b.practice.d': 'Cada análisis viene con un ejercicio. Ves tu progreso con el tiempo.'
+'coach.b.practice.t': 'Práctica, no teoría'
+'coach.b.series.d': 'Sube un viaje entero: las fotos movidas y duplicadas se descartan y vuelven las 5 mejores en secuencia.'
+'coach.b.series.t': 'Elige tus mejores fotos'
+'coach.b.verify.d': 'Sube la foto de tu ejercicio y el coach te dirá si lo has conseguido de verdad.'
+'coach.b.verify.t': 'Comprueba tus ejercicios'
+'coach.b.visual.d': 'Cuadrícula de tercios, encuadre sugerido y antes/después directamente sobre tu foto.'
+'coach.b.visual.t': 'Muestra, no solo explica'
+'coach.demo_mode': 'modo demo (sin clave API)'
+'coach.ex_done_undo': 'Hecho: deshacer'
+'coach.ex_mark_done': 'Marcar como hecho'
+'coach.example': ejemplo
+'coach.example_ex_d': 'Vuelve al mismo sitio y haz una versión vertical con un elemento en primer plano.'
+'coach.example_ex_t': 'Ejercicio: otro encuadre'
+'coach.example_exif': '1/30 s a 85 mm a pulso: de ahí el ligero desenfoque. Usa al menos 1/125 s.'
+'coach.example_next': 'Da un paso a la izquierda para que el árbol no salga del horizonte.'
+'coach.failed': 'El análisis ha fallado. Inténtalo de nuevo en un momento (no se ha contado).'
+'coach.feedback': 'Feedback del coach'
+'coach.feedback_demo': 'Feedback de demo'
+'coach.h1': 'Tu profesor de fotografía. 24/7.'
+'coach.history': Historial
+'coach.improve': 'Para mejorar'
+'coach.limit_cta': 'Límite alcanzado · Hazte Prime'
+'coach.limit_reached': 'Has usado los %limit% análisis de este mes. Hazte Prime para seguir.'
+'coach.meta': 'Sube una foto y recibe un análisis de composición, luz, impacto y técnica, con ejercicios para tu género.'
+'coach.next_step': 'Tu siguiente paso'
+'coach.no_ex': 'No hay ejercicios abiertos. Cada análisis sugiere uno nuevo.'
+'coach.no_history': 'Aún no hay análisis. El primero está a un clic.'
+'coach.not_configured': 'El coach IA aún no está configurado'
+'coach.open_ex': 'Ejercicios abiertos'
+'coach.page_title': 'Coach fotográfico IA'
+'coach.remaining': '{0} No te quedan análisis este mes|{1} Te queda 1 análisis este mes|]1,Inf[ Te quedan %count% análisis este mes'
+'coach.sim.balanced': 'La exposición está bien equilibrada'
+'coach.sim.bright': 'La escena es muy luminosa'
+'coach.sim.contrasty': 'el contraste da carácter a la imagen'
+'coach.sim.crop': 'Demo: lleva la zona con más detalle a un tercio.'
+'coach.sim.dark': 'La escena parece oscura'
+'coach.sim.edit': 'Demo: equilibra el brillo y el contraste medidos.'
+'coach.sim.ex_compo_d': 'Mismo motivo: regla de los tercios, centrado, desde abajo, muy cerca y con un marco natural. Elige la mejor y explica por qué.'
+'coach.sim.ex_compo_t': 'Cinco encuadres'
+'coach.sim.ex_light_d': 'Fotografía un motivo tres veces en un día: por la mañana, a mediodía y en la hora dorada. Mismo encuadre y luego compara.'
+'coach.sim.ex_light_t': 'Una escena, tres luces'
+'coach.sim.ex_tech_d': 'Dispara a pulso a 1/15, 1/60 y 1/250 s. Amplía al 100 % y encuentra tu velocidad mínima segura.'
+'coach.sim.ex_tech_t': 'La nitidez bajo control'
+'coach.sim.flat': 'el contraste es más bien bajo'
+'coach.sim.i_balanced': 'La exposición es correcta: trabaja el contraste local para guiar la mirada.'
+'coach.sim.i_bright': 'Muchas zonas claras: subexpón 1/3–2/3 de paso para conservar el detalle.'
+'coach.sim.i_contrast': 'Buen contraste: comprueba que el punto más claro está en tu motivo.'
+'coach.sim.i_dark': 'La imagen es oscura en general: prueba +0,7 EV o levanta las sombras en la edición.'
+'coach.sim.i_flat': 'El poco contraste la hace plana: busca luz direccional o usa una curva en S suave.'
+'coach.sim.i_frame': 'Simplifica el encuadre: elimina un elemento del borde que no aporta nada.'
+'coach.sim.s_exposure': 'Exposición correcta en general.'
+'coach.sim.s_sharp': 'Buen detalle y nitidez.'
+'coach.sim.s_soft': 'Un resultado suave que encaja con un ambiente delicado.'
+'coach.sim.s_tonal': 'Una elección tonal marcada y reconocible.'
+'coach.sim.summary': 'Análisis de demo para una foto de %genre%. %exposure% y %contrast%. Añade una clave API para recibir feedback sobre el contenido de la imagen.'
+'coach.sim_note': 'Análisis de demo basado en mediciones (exposición, contraste, nitidez), no en el contenido de la imagen. Configura ANTHROPIC_API_KEY para un feedback real de IA.'
+'coach.strengths': 'Puntos fuertes'
+'coach.sub': 'Feedback que de verdad entiendes, adaptado a tu género y nivel. No una nota: tu siguiente paso.'
+'coach.subjective': 'Orientativo y subjetivo'
+'coach.thanks_rating': '¡Gracias por valorar!'
+'coach.transparency': Transparencia
+'coach.transparency_d': 'La estética es subjetiva. Por eso el coach evalúa cada foto con los mismos criterios fijos (sí/no) y te muestra cuáles se cumplen. Los ajustes de cámara solo se guardan para ti y el coach, nunca el GPS. Tus imágenes no se usan para entrenar modelos de IA.'
+'coach.try': 'Pruébalo con tu foto'
+'coach.unanalyzed': 'Aún sin analizar'
+'coach.useful': '¿Te ha sido útil este feedback?'
+'coach.vs_avg': 'respecto a tu media'
+'coach.your_ex': 'Tu ejercicio'
+'comments.add': 'Escribe un comentario'
+'comments.empty': 'Aún no hay comentarios. ¡Sé el primero!'
+'comments.enter_hint': 'Intro para enviar · Mayús+Intro para nueva línea'
+'comments.login_to': 'para comentar.'
+'comments.placeholder': 'Feedback constructivo: ¿qué funciona, qué probarías?'
+'comments.placeholder_short': 'Añade un comentario…'
+'comments.post': Publicar
+'comments.reply': Responder
+'comments.reply_to': 'Responder a %name%…'
+'comments.sort': 'Ordenar comentarios'
+'comments.sort_new': 'Más recientes primero'
+'comments.sort_old': 'Más antiguos primero'
+'comments.title': Comentarios
+'comments.view_all': '{1} Ver 1 comentario|]1,Inf[ Ver los %count% comentarios'
+'critique.ai_assisted': 'con sugerencias de IA'
+'critique.already_given': 'Ya has criticado esta foto.'
+'critique.already_open': 'Ya hay una solicitud abierta para esta foto.'
+'critique.assist': '✨ Deja que la IA lo redacte'
+'critique.assist_busy': Redactando…
+'critique.assist_help': 'La IA mantiene tu opinión; puedes editarlo todo.'
+'critique.assist_help_demo': 'Modo demo: solo ordena tus notas en los campos.'
+'critique.assist_need_notes': 'Escribe primero unas notas.'
+'critique.badge': 'Quiere crítica'
+'critique.credit_each': 'crédito por crítica'
+'critique.credits': '{0} Sin créditos|{1} 1 crédito|]1,Inf[ %count% créditos'
+'critique.credits_short': Créditos
+'critique.give': 'Dar una crítica'
+'critique.given_of': '%n%/%m% críticas'
+'critique.hint.edges': '¿Hay algo en el borde que distraiga o esté mal cortado?'
+'critique.hint.feeling': '¿Qué sensación transmite la foto y qué la provoca exactamente?'
+'critique.hint.light': '¿De dónde viene la luz y qué resalta?'
+'critique.hint.subject': '¿Dónde se posa primero tu mirada y es ese el motivo?'
+'critique.hints_busy': 'El coach está mirando…'
+'critique.hints_cta': 'Ver sugerencias'
+'critique.hints_help': 'El coach señala zonas que vale la pena comentar. Tú escribes la crítica, con tus palabras.'
+'critique.hints_title': '¿En qué fijarse?'
+'critique.hub_h1': 'Da críticas, recibe críticas'
+'critique.hub_sub': 'Cada crítica que das suma 1 crédito. Con %cost% créditos recibes dos críticas sobre tu foto. Las críticas útiles dan un bonus.'
+'critique.marked_helpful': 'marcada como útil'
+'critique.min': 'Al menos %n% caracteres en total.'
+'critique.my_requests': 'Mis solicitudes'
+'critique.need_more': 'Te faltan %n% créditos: da primero una crítica.'
+'critique.no_credits': 'No tienes suficientes créditos. Da primero una crítica.'
+'critique.not_available': 'Esta solicitud ya no está abierta.'
+'critique.notes': 'Tus notas (vale con puntos)'
+'critique.notes_ph': 'p. ej. colores intensos, horizonte torcido, la persona de la izquierda distrae…'
+'critique.on': sobre
+'critique.on_photo': Críticas
+'critique.question': 'Tu pregunta para la comunidad'
+'critique.question_from': '%name% pregunta:'
+'critique.question_ph': 'p. ej. ¿El cielo está demasiado claro? ¿Recortarías más?'
+'critique.queue_empty': 'Ahora mismo no espera nadie. ¡Vuelve más tarde!'
+'critique.queue_sub': 'Da una crítica, gana un crédito.'
+'critique.queue_title': 'Estas fotos te esperan'
+'critique.rated': Valorada
+'critique.received': 'Críticas para ti'
+'critique.received_empty': 'Aún no hay críticas. ¡Pide una o da una primero!'
+'critique.request_btn': 'Solicitar · %cost% créditos'
+'critique.request_short': 'Pedir crítica'
+'critique.request_title': 'Solicita una crítica para una foto'
+'critique.requested': '¡Solicitud enviada! Tu foto ya está en la cola.'
+'critique.send': 'Enviar crítica · +1 crédito'
+'critique.sim.try': 'Prueba un encuadre más cerrado.'
+'critique.sim.works': 'El motivo se lee con claridad.'
+'critique.status.DONE': Completada
+'critique.status.OPEN': Abierta
+'critique.step.earn.d': '+1 por crítica, +1 extra cuando se marca como útil.'
+'critique.step.earn.t': 'Gana créditos'
+'critique.step.give.d': 'Elige una foto de la cola; la IA te ayuda a redactarla.'
+'critique.step.give.t': 'Da una crítica'
+'critique.step.receive.d': 'Por %cost% créditos dos personas miran tu foto con atención.'
+'critique.step.receive.t': 'Recibe críticas'
+'critique.thanks': '¡Gracias! +1 crédito para ti.'
+'critique.too_short': 'Añade algo más de detalle: rellena los dos campos.'
+'critique.try': 'Lo que probaría'
+'critique.waiting': 'Esperando la primera crítica.'
+'critique.was_helpful': '¿Te ha sido útil?'
+'critique.which_photo': '¿Qué foto?'
+'critique.works': 'Lo que funciona'
+'critique.write_sub': 'Sé concreto y amable. Habla de la foto, no de la persona.'
+'critique.write_title': 'Escribe una crítica'
+'email.cta.challenge': 'Ir al reto'
+'email.cta.comment': 'Ver comentario'
+'email.cta.critique': 'Ver crítica'
+'email.cta.friend_request': 'Aceptar o rechazar'
+'email.cta.photo': 'Ver foto'
+'email.cta.profile': 'Ver perfil'
+'email.cta.request': 'Ver solicitud'
+'email.hi': 'Hola, %name%:'
+'email.settings': Ajustes
+'email.unsubscribe': 'Darse de baja'
+'email.why': 'Recibes este correo porque activaste las notificaciones por correo en fotoshare.'
+'empty.photos': 'Aún no hay fotos.'
+'error.404': 'Esta página está desenfocada.'
+'error.home': 'Volver al inicio'
+'error.photo_not_found': 'Foto no encontrada.'
+'exif.bias': 'Has usado una compensación de exposición de %ev%: ¿a propósito? El coach lo tiene en cuenta.'
+'exif.diffraction': '%f%: la difracción suaviza la imagen. f/8–f/11 suele ser más nítido.'
+'exif.dof_open': '%f% es muy abierto para paisaje/arquitectura: primer plano y fondo no saldrán nítidos a la vez. Prueba f/8–f/11.'
+'exif.iso_high': 'ISO %iso% es muy alto: mucho ruido y menos detalle. Busca más luz, o apoya la cámara y baja el ISO.'
+'exif.iso_mid': 'ISO %iso%: el ruido empieza a notarse. Abre el diafragma o usa una velocidad más lenta si el motivo está quieto.'
+'exif.missing': 'El archivo no tiene ajustes de cámara (p. ej. una captura o una exportación editada). Sube el JPEG original y el coach revisará también velocidad, diafragma e ISO.'
+'exif.motion': '%shutter% no congela con seguridad a la gente caminando. Para street usa 1/250 s o más rápido.'
+'exif.ok': '%line%: los ajustes encajan con la escena.'
+'exif.portrait_dof': '%f%: el fondo sigue nítido y compite con la cara. Abre más (f/2,8 o más).'
+'exif.portrait_wide': '%focal% mm deforma las caras de cerca. 50–85 mm favorece más en retrato.'
+'exif.shake': '%shutter% a %focal% mm a pulso es demasiado lento: riesgo de trepidación. Usa al menos %safe% o apoya la cámara.'
+'exif.title': 'Ajustes de la cámara'
+'exif.tripod': '%shutter% de noche: sin trípode casi siempre sale movida. Con trípode es la elección correcta.'
+'explore.all': Todo
+'explore.categories': Categorías
+'explore.empty': 'No hemos encontrado nada. Prueba otro filtro.'
+'explore.meta': 'Fotos de la comunidad Fotoshare: paisaje, street, retrato, arquitectura y más.'
+'explore.new': Nuevas
+'explore.title': Explorar
+'explore.top': Top
+'faq.cancel.a': 'Sí, sin permanencia mínima. El preaviso es de 15 días antes del final del periodo de facturación (mes, trimestre o año). Si cancelas más tarde, Prime sigue un periodo más. Hasta el final Prime sigue activo.'
+'faq.cancel.q': '¿Puedo cancelar Prime?'
+'faq.credits.a': 'Cada crítica que das suma 1 crédito; una solicitud cuesta %cost% créditos y te da dos críticas. Los nuevos miembros empiezan con 2 créditos.'
+'faq.credits.q': '¿Cómo funcionan los créditos de crítica?'
+'faq.delete.a': 'Sí, en cualquier momento desde los ajustes, de forma definitiva y con todas las fotos y datos. Antes puedes exportarlo todo en JSON.'
+'faq.delete.q': '¿Puedo eliminar mi cuenta?'
+'faq.private.a': 'Tú decides para cada foto: en el feed o privada. Solo tú ves las fotos privadas.'
+'faq.private.q': '¿Quién ve mis fotos?'
+'faq.scores.a': 'El coach responde sí o no a los mismos criterios fijos en cada foto (p. ej. «¿el horizonte está recto?»). Con eso calculamos el nivel, así que es transparente y estable, aunque la estética siga siendo subjetiva.'
+'faq.scores.q': '¿Es fiable la puntuación?'
+'faq.training.a': 'No. Las imágenes solo se envían al modelo para generar tu análisis. Eliminamos los datos EXIF, incluido el GPS, al subirlas.'
+'faq.training.q': '¿Se usan mis fotos para entrenar la IA?'
+'features.academy.d': 'Lecciones breves sobre composición, luz y técnica, cada una con una tarea para practicar.'
+'features.academy.t': Academy
+'features.challenges.d': 'Un tema nuevo cada semana. Participa con una foto y mira cómo lo interpretaron los demás.'
+'features.challenges.t': Retos
+'features.chat.d': 'Haz preguntas al coach sobre un análisis, por ejemplo cómo aprovechar mejor una luz.'
+'features.chat.t': 'Preguntas al coach'
+'features.coach.d': 'Un análisis de tu foto por composición, luz, impacto y técnica, con puntos fuertes, un siguiente paso y propuestas de recorte y edición. Free: %free% análisis al mes, Prime: %pro%.'
+'features.coach.t': 'Coach IA'
+'features.critique.d': 'Pide a la comunidad un feedback detallado sobre una foto. Si escribes críticas, ganas créditos para tus propias peticiones.'
+'features.critique.t': Crítica
+'features.data.d': 'Descarga todos tus datos en un archivo cuando quieras o borra tu cuenta por completo, ambas cosas desde los ajustes.'
+'features.data.t': 'Tus datos'
+'features.exercises.d': 'Cada análisis se convierte en ejercicios concretos. Los encuentras en «Mis fotos» y los marcas cuando los hayas hecho.'
+'features.exercises.t': Ejercicios
+'features.explore.d': 'Todas las fotos públicas de la comunidad, filtradas por género y ordenadas por «Nuevas» o «Top».'
+'features.explore.t': Explorar
+'features.feed.d': 'Tu inicio con tres vistas: «Para ti» con fotos de tus géneros, «Siguiendo» con fotos de las personas que sigues y «Bienvenida» con fotos nuevas que aún no tienen respuesta.'
+'features.feed.t': Feed
+'features.follow.d': 'Sigue a fotógrafos que te gustan. Sus fotos nuevas aparecen en «Siguiendo» y reciben una notificación.'
+'features.follow.t': Seguir
+'features.friends.d': 'La amistad necesita el sí de ambas partes. Gestiona las solicitudes pendientes, aceptadas y rechazadas en «Amigos».'
+'features.friends.t': Amigos
+'features.help': 'Ayuda y funciones'
+'features.licenses.d': 'Define la licencia de cada foto. Quien quiera usar una foto te envía una solicitud, que respondes en la gestión de la foto.'
+'features.licenses.t': 'Licencias y solicitudes'
+'features.light.d': 'Ganas Luz ✦ participando de verdad: misiones diarias, rachas y comentarios útiles. Cada 50 ✦ se convierten automáticamente en una foto extra por encima de tu límite semanal, válida 30 días.'
+'features.light.t': Light
+'features.look.d': 'Fotoshare está en alemán, inglés, francés, español, italiano, neerlandés, polaco, portugués y árabe, con tema claro u oscuro.'
+'features.look.t': 'Idioma y tema'
+'features.mail.d': 'Si quieres, recibes las notificaciones por correo en tu idioma. Te das de baja con un clic en cada correo o en los ajustes.'
+'features.mail.t': Correos
+'features.map.d': 'Fotos en un mapa para descubrir sitios bonitos. Los autores deciden si el lugar se muestra exacto o solo aproximado (a ~1 km).'
+'features.map.t': 'Mapa de lugares'
+'features.memory.d': 'El coach detecta lo que se repite en tus fotos y te prepara un plan para la semana.'
+'features.memory.t': 'Memoria del coach y plan semanal'
+'features.messages.d': 'Escribe a tus amigos, a las personas que sigues y a tus seguidores. El avión de papel de arriba abre el chat; puedes editar y borrar tus mensajes.'
+'features.messages.t': Mensajes
+'features.meta': 'Lo que puedes hacer con Fotoshare: compartir, aprender, comunidad, herramientas pro y tu cuenta, explicado de forma sencilla.'
+'features.notifications.d': 'La campana muestra reacciones, comentarios, nuevos seguidores, solicitudes de amistad y fotos nuevas de tu red, en directo.'
+'features.notifications.t': Notificaciones
+'features.open': Abrir
+'features.places.d': 'Para cada foto eliges: lugar exacto, solo aproximado o ninguno. Los lugares aproximados se redondean ya al guardarlos.'
+'features.places.t': 'Proteger lugares'
+'features.plan.d': 'Plus y Prime desbloquean más fotos por semana, más análisis, preguntas al coach, series y portfolios más grandes, y proponer y votar; Prime añade la memoria del coach y la revisión de ejercicios. Los miembros Prime tienen un anillo de color alrededor de su foto de perfil.'
+'features.plan.t': 'Suscripción Prime'
+'features.portfolio.d': 'Una página propia para clientes con fotos seleccionadas, diseño, titular, web y contacto. Plus: %plus% fotos, Prime: %pro%.'
+'features.portfolio.t': Portfolio
+'features.post.d': 'Sube JPEG, PNG o WebP y elige género y visibilidad (pública o privada). Se leen los datos EXIF; el GPS solo si quieres mostrar el lugar.'
+'features.post.t': 'Publicar fotos'
+'features.pro_tag': Prime
+'features.profile.d': 'Nombre, bio, nivel y géneros favoritos en los ajustes. El recorte de la foto de perfil lo eliges tú.'
+'features.profile.t': 'Perfil y foto'
+'features.react.d': 'Doble toque para ❤️, pulsación larga para más reacciones. Los comentarios tienen respuestas, y el feedback honesto y concreto da Light.'
+'features.react.t': 'Reacciones y comentarios'
+'features.report.d': 'Puedes denunciar fotos y comentarios que incumplan las normas. El equipo revisa cada denuncia.'
+'features.report.t': Denunciar
+'features.save.d': 'Con el marcador guardas fotos para más tarde. Las encuentras en «Guardadas» en el menú de tu foto de perfil.'
+'features.save.t': Guardar
+'features.search.d': 'El campo de búsqueda de arriba encuentra personas y fotos desde cualquier página, mientras escribes. Con Intro ves todos los resultados.'
+'features.search.t': Búsqueda
+'features.series.d': 'Sube una serie completa: el coach elige las mejores imágenes y explica por qué. Las mejores pasan directamente a tu perfil. Desde Plus.'
+'features.series.t': 'Selección de series'
+'features.sub': 'Todo lo que Fotoshare puede hacer, explicado en breve y a un clic.'
+'features.tab.account': 'Cuenta y datos'
+'features.tab.community': Comunidad
+'features.tab.learn': Aprender
+'features.tab.pro': 'Para profesionales'
+'features.tab.share': 'Compartir y descubrir'
+'features.title': 'Todas las funciones'
+'features.translate.d': 'Títulos, descripciones y comentarios en otros idiomas se traducen al tuyo con un clic. Desde Plus.'
+'features.translate.t': Traducir
+'features.verify.d': 'Sube la foto de un ejercicio y el coach comprueba si de verdad lo aplicaste.'
+'features.verify.t': 'Revisión de ejercicios'
+'features.voting.d': 'Propón tus mejores fotos como candidatas. Los miembros Prime votan y el ranking muestra las imágenes favoritas.'
+'features.voting.t': Votaciones
+'features.watermark.d': 'Si quieres, los demás ven tus fotos con una marca de agua con tu nombre. Tú siempre ves el original.'
+'features.watermark.t': 'Marca de agua'
+'features.welcome.d': 'Fotos nuevas sin ninguna reacción todavía. Un primer comentario sincero ayuda a los demás y te da Light.'
+'features.welcome.t': Bienvenida
+'features.wrapped.d': 'Tu mes en cifras: fotos, avances y momentos destacados, con un enlace para compartir.'
+'features.wrapped.t': 'Resumen del mes'
+'feed.algo_note': '«Para ti» mezcla fotos nuevas, reacciones, tus géneros favoritos y las personas que sigues. Sin anuncios.'
+'feed.end': 'Estás al día'
+'feed.exercise': 'Tu ejercicio'
+'feed.exercise_go': Ver
+'feed.following': Siguiendo
+'feed.following_empty': 'Aún no sigues a nadie'
+'feed.following_empty_sub': 'Sigue a algunas personas: sus fotos nuevas aparecerán aquí.'
+'feed.foryou': 'Para ti'
+'feed.loading': Cargando…
+'feed.suggestions': 'Sugerencias para ti'
+'feed.welcome': '¡Bienvenido, %name%! 👋'
+'feed.welcome_cta': 'Publica tu primera foto'
+'feed.welcome_sub': 'Publica tu primera foto: recibirás feedback inmediato del coach IA y 2 créditos para pedir críticas a la comunidad.'
+'flash.account_deleted': 'Tu cuenta y todos tus datos se han eliminado.'
+'flash.comment_length': 'Los comentarios deben tener entre 2 y 1000 caracteres.'
+'flash.email_invalid': 'Dirección de correo no válida.'
+'flash.photo_deleted': 'Foto eliminada.'
+'flash.profile_saved': 'Perfil guardado.'
+'flash.report_ok': 'Gracias, tu reporte se ha enviado a moderación.'
+'flash.report_reason': 'Elige un motivo.'
+'flash.waitlist_ok': '¡Gracias! Te mantendremos informado.'
+'flash.wrong_password': 'Contraseña incorrecta.'
+'follow.follow': Seguir
+'follow.following': Siguiendo
+'footer.ai_note': 'Las puntuaciones de la IA son subjetivas y solo orientativas.'
+'footer.claim': 'La comunidad fotográfica para quienes quieren mejorar. Personas reales y además un coach IA.'
+'footer.learn': Aprender
+'footer.legal': Legal
+'footer.product': Producto
+'friends.accept': Aceptar
+'friends.accepted': 'Ahora sois amigos.'
+'friends.add': 'Añadir amigo'
+'friends.are_friends': Amigos
+'friends.cancel': Retirar
+'friends.cancelled': 'Solicitud retirada.'
+'friends.decline': Rechazar
+'friends.declined': 'Solicitud rechazada.'
+'friends.empty_friends': 'Aún no tienes amigos. Envía una solicitud desde el perfil de alguien.'
+'friends.empty_received': 'Aún no has recibido solicitudes de amistad.'
+'friends.empty_sent': 'Aún no has enviado solicitudes de amistad.'
+'friends.error.exists': 'Ya hay una solicitud o ya sois amigos.'
+'friends.error.invalid': 'Esta solicitud ya no es válida.'
+'friends.pending_sent': 'Solicitud enviada'
+'friends.remove': 'Eliminar amistad'
+'friends.removed': 'Ya no eres amigo de %name%.'
+'friends.sent_ok': 'Solicitud de amistad enviada a %name%.'
+'friends.since': 'Amigos desde %d%'
+'friends.status.ACCEPTED': Aceptada
+'friends.status.DECLINED': Rechazada
+'friends.status.PENDING': Pendiente
+'friends.sub': 'Solo sois amigos cuando ambos aceptáis. Seguir no requiere permiso.'
+'friends.tab.friends': Amigos
+'friends.tab.received': Recibidas
+'friends.tab.sent': Enviadas
+'friends.title': Amigos
+'friends.vs_follow': 'Seguir: ves las fotos de alguien en tu feed sin que tenga que aprobarlo. Amigos: una conexión mutua, solo tras aceptar la solicitud.'
+'genre.landscape': Paisaje
+'genre.nature': 'Naturaleza y macro'
+'genre.animals': Animales
+'genre.people': Personas
+'genre.nude': 'Desnudo y erótico'
+'genre.street': Calle
+'genre.reportage': Reportaje
+'genre.architecture': Arquitectura
+'genre.technique': 'Técnica y transporte'
+'genre.still-life': 'Bodegón y gastronomía'
+'genre.sport': Deporte
+'genre.events': Eventos
+'genre.travel': Viajes
+'genre.night': Nocturna
+'genre.black-and-white': 'Blanco y negro'
+'genre.creative': 'Creativa y abstracta'
+'genre.ki': IA
+'grade.advanced': Sólido
+'grade.base': Básico
+'grade.good': Bueno
+'home.cta': 'Empieza gratis'
+'home.cta2': 'Ver el feed'
+'home.eyebrow': 'Comunidad fotográfica · era IA · Beta'
+'home.f.coach.d': 'Criterios claros en lugar de intuición, tus ajustes reales, un encuadre sobre tu foto y un coach que recuerda tus hábitos.'
+'home.f.coach.t': 'Coach IA en segundos'
+'home.f.critique.d': 'Da dos críticas y recibe una. La IA te ayuda a escribir con claridad y amabilidad, para que cada feedback sea útil.'
+'home.f.critique.t': 'Crítica por crítica'
+'home.f.feed.d': 'Sigue a fotógrafos, reacciona con algo más que un like y descubre fotos de tu estilo. Sin algoritmo secreto: te mostramos por qué ves lo que ves.'
+'home.f.feed.t': 'Un feed que te hace mejorar'
+'home.final': '¿Listo para tu próxima foto?'
+'home.final_sub': 'Gratis, sin anuncios, en tu idioma.'
+'home.float_coach': 'Coach IA · impacto'
+'home.float_tip': 'Acércate: el primer plano sostiene la foto.'
+'home.h1a': 'Fotos reales.'
+'home.h1b': 'Feedback real.'
+'home.live': 'Tendencias ahora'
+'home.note': '%n% análisis IA gratis al mes · sin tarjeta'
+'home.people': 'Personas que vale la pena seguir'
+'home.see_all': 'Explorar todo'
+'home.sub': 'Publica tus fotos, recibe reacciones y críticas sinceras de gente que fotografía como tú, y además un coach IA que te dice qué probar después.'
+'home.waitlist': 'Recibir novedades'
+'home.waitlist_ph': tu@email.com
+'issue.centered': 'Motivo siempre centrado'
+'issue.centered.drill_d': 'Fotografía el mismo motivo en cada una de las cuatro intersecciones de los tercios. Sube la versión en la que el espacio vacío diga más.'
+'issue.centered.drill_t': 'Fuera del centro'
+'issue.centered.fix': 'Coloca el motivo en un tercio y deja espacio hacia donde mira.'
+'issue.clutter': 'Fondo recargado'
+'issue.clutter.drill_d': 'Fotografía un motivo con tres fondos: una pared, el cielo, un espacio abierto. Muévete tú, no el motivo.'
+'issue.clutter.drill_t': 'Fondo limpio'
+'issue.clutter.fix': 'Cambia de posición hasta tener una zona tranquila detrás del motivo.'
+'issue.color_cast': 'Dominante de color'
+'issue.color_cast.drill_d': 'Fotografía la misma escena en automático, luz de día, sombra y tungsteno. Sube la versión con los colores más naturales.'
+'issue.color_cast.drill_t': 'Balance de blancos manual'
+'issue.color_cast.fix': 'Ajusta el balance de blancos a la luz en lugar de usar el automático.'
+'issue.edges': 'Bordes que distraen'
+'issue.edges.drill_d': 'Antes de cada foto, recorre el borde una vez. Haz 10 fotos sin nada mal cortado ni que distraiga en el borde.'
+'issue.edges.drill_t': 'Revisión de bordes'
+'issue.edges.fix': 'Antes de disparar, recorre con la mirada el borde del encuadre y quita lo que no aporte.'
+'issue.flat_light': 'Luz plana'
+'issue.flat_light.drill_d': 'Mismo motivo a las 9, a las 13 y a las 18 h. Sube aquella en la que la luz lateral lo modela.'
+'issue.flat_light.drill_t': 'Luz lateral'
+'issue.flat_light.fix': 'Fotografía cuando la luz llega de lado: a primera hora o al final de la tarde.'
+'issue.focus': 'Enfoque fallido'
+'issue.focus.drill_d': 'Configura el AF de punto único. 10 fotos a máxima apertura enfocando justo en el detalle clave. Revisa al 100 %.'
+'issue.focus.drill_t': 'Un punto, un ojo'
+'issue.focus.fix': 'Usa un único punto de enfoque y ponlo sobre el motivo (retratos: el ojo más cercano).'
+'issue.highlights': 'Altas luces quemadas'
+'issue.highlights.drill_d': 'Activa el aviso de altas luces. Fotografía una escena luminosa a 0, −2/3 y −1 1/3 EV y sube la que no tenga zonas parpadeando.'
+'issue.highlights.drill_t': 'Protege las altas luces'
+'issue.highlights.fix': 'Expón para la zona más clara: −2/3 EV y levanta las sombras después.'
+'issue.horizon': 'Horizonte torcido'
+'issue.horizon.drill_d': 'Activa la cuadrícula y el nivel. 10 fotos con horizonte o fachadas, todas rectas y sin edición.'
+'issue.horizon.drill_t': 'Líneas rectas'
+'issue.horizon.fix': 'Activa la cuadrícula del visor y endereza el horizonte antes de disparar.'
+'issue.no_subject': 'Sin motivo claro'
+'issue.no_subject.drill_d': 'Elige un motivo y haz 10 fotos en las que ocupe al menos un tercio del encuadre cada vez. Sube la mejor.'
+'issue.no_subject.drill_t': 'Un motivo, diez fotos'
+'issue.no_subject.fix': 'Decide cuál es el motivo antes de disparar y acércate hasta que domine el encuadre.'
+'issue.noise': 'Mucho ruido'
+'issue.noise.drill_d': 'Con poca luz: abre al máximo, apoya la cámara y mantén el ISO lo más bajo posible. Compara con una foto en ISO automático.'
+'issue.noise.drill_t': 'ISO más bajo'
+'issue.noise.fix': 'Baja el ISO: busca más luz, abre el diafragma o usa trípode.'
+'issue.shadows': 'Sombras empastadas'
+'issue.shadows.drill_d': 'Busca una escena con mucho contraste. Haz un bracketing de +1/3 a +1 EV y comprueba que el histograma no esté cortado a la izquierda.'
+'issue.shadows.drill_t': 'Detalle en la oscuridad'
+'issue.shadows.fix': 'Suma +2/3 EV o busca una posición en la que la luz llegue al motivo.'
+'issue.shake': Trepidación
+'issue.shake.drill_d': 'A pulso: el mismo motivo a 1/15, 1/60 y 1/250 s. Encuentra tu mínimo seguro al 100 % y sube la más nítida.'
+'issue.shake.drill_t': 'Tu velocidad segura'
+'issue.shake.fix': 'Mantén la velocidad por encima de 1/focal, o apoya la cámara.'
+'kpi.activation': Activación
+'kpi.activation_sub': '%n% con al menos 1 análisis'
+'kpi.chat': 'Preguntas al coach'
+'kpi.chat_sub': 'personas que hicieron preguntas'
+'kpi.conversion': 'Free → Prime'
+'kpi.conversion_sub': '%n% usuarios Prime'
+'kpi.cost': 'Coste IA por análisis'
+'kpi.cost_sub': 'solo análisis reales'
+'kpi.critiques': 'Críticas de la comunidad'
+'kpi.critiques_sub': '%n% seguimientos'
+'kpi.d30': 'Retorno a 30 días'
+'kpi.d7': 'Retorno a 7 días'
+'kpi.exercises': 'Ejercicios completados'
+'kpi.exercises_sub': '%n% análisis en total'
+'kpi.exif': 'Fotos con datos de cámara'
+'kpi.exif_sub': '%n% fotos'
+'kpi.helpful': 'Feedback útil'
+'kpi.helpful_sub': '%n% valoraciones'
+'kpi.light_active': 'Activos hoy'
+'kpi.light_active_sub': 'racha media %s% días · %m% misiones completadas'
+'kpi.note': 'El margen bruto y el churn necesitan datos reales de facturación de Stripe.'
+'kpi.plans': 'Planes semanales'
+'kpi.plans_sub': 'personas con plan · %n% Prime'
+'kpi.ratio_sub': '%a%/%b% usuarios'
+'kpi.series': 'Usuarios de series'
+'kpi.series_sub': 'han ordenado una serie'
+'kpi.title': 'KPI clave'
+'kpi.users': 'Usuarios registrados'
+'kpi.users_sub': '%n% en la lista de espera'
+'kpi.verified': 'Ejercicios superados'
+'kpi.verified_sub': 'de %n% revisados'
+'kpi.vote_blocked': 'Querían votar (Free)'
+'kpi.vote_blocked_sub': 'Usuarios Free que pulsaron «Votar con Prime»'
+'kpi.votes': Votos
+'kpi.votes_sub': '%c% candidatas · %v% votantes'
+'kpi.wau': 'Activos (7 días)'
+'kpi.wau_sub': WAU
+'kpi.welcomed': 'Fotos respondidas en 24 h'
+'kpi.welcomed_sub': 'últimos 7 días · %n% destacados'
+'kpi.wrapped': 'Vistas del resumen mensual'
+'kpi.wrapped_sub': 'incl. enlaces compartidos'
+'legal.draft': 'Borrador para la beta: revísalo legalmente antes del lanzamiento público.'
+'legal.imprint.h_contact': Contacto
+'legal.imprint.h_provider': 'Información según el § 5 DDG (Alemania)'
+'legal.imprint.h_responsible': 'Responsable del contenido'
+'legal.imprint.title': 'Aviso legal'
+'legal.privacy.ai.h': 'Cómo usamos la IA'
+'legal.privacy.ai.p': 'Para análisis, ayuda con las críticas y traducciones enviamos una imagen reducida o el texto por API a un proveedor de IA (Anthropic). El contenido no se usa para entrenar modelos.'
+'legal.privacy.data.h': 'Qué datos tratamos'
+'legal.privacy.data.p': 'Datos de la cuenta (nombre, usuario, correo, contraseña cifrada, preferencias), tus fotos con título y descripción (eliminamos los datos EXIF, incluido el GPS, al subirlas), análisis, comentarios, reacciones, críticas, seguimientos y eventos de uso seudonimizados para mejorar el producto. Las fuentes y scripts están alojados por nosotros; no hay rastreadores publicitarios.'
+'legal.privacy.rights.h': 'Tus derechos'
+'legal.privacy.rights.p': 'Puedes exportar todos tus datos en JSON y eliminar tu cuenta de forma definitiva en los ajustes (RGPD art. 15–20). Para otras solicitudes, contacta con el responsable indicado en el aviso legal.'
+'legal.privacy.title': Privacidad
+'legal.privacy.visibility.h': Visibilidad
+'legal.privacy.visibility.p': 'Tú decides para cada foto si aparece en el feed o sigue privada. Pedir una crítica hace pública la foto.'
+'legal.terms.ai.h': 'Puntuaciones de IA'
+'legal.terms.ai.p': 'Los análisis y las traducciones se generan automáticamente, son orientativos y pueden contener errores. No son un veredicto sobre el valor artístico de una obra.'
+'legal.terms.authentic.h': 'Fotografía real'
+'legal.terms.authentic.p': 'Fotoshare es para fotos hechas con una cámara. No se permiten imágenes generadas íntegramente por IA; menciona las ediciones importantes en la descripción.'
+'legal.terms.feedback.h': 'Feedback constructivo'
+'legal.terms.feedback.p': 'Comenta la foto, no a la persona. Nada de spam, insultos, acoso ni contenido explícito. Respeta a las personas que aparecen en las fotos.'
+'legal.terms.moderation.h': Moderación
+'legal.terms.moderation.p': 'Todo el contenido se puede reportar. Los moderadores pueden ocultar contenido y suspender cuentas que incumplan estas normas.'
+'legal.terms.own.h': 'Tus fotos siguen siendo tuyas'
+'legal.terms.own.p': 'Sube solo imágenes que hayas hecho tú y cuyos derechos tengas. Nos concedes una licencia limitada para mostrarlas según tu ajuste de visibilidad y generar los análisis que pidas.'
+'legal.terms.title': Condiciones
+'lens.both': Ambos
+'lens.crop': Encuadre
+'lens.edit': Edición
+'lens.edit_values': 'Exposición %ev% EV, contraste %c%, saturación %s%'
+'lens.grid': Tercios
+'lens.hint': 'Prueba el encuadre y la edición sugeridos directamente sobre tu foto.'
+'lens.label': 'Vista previa de sugerencias'
+'lens.original': Original
+'level.amatoriale': Aficionado
+'level.avanzato': Avanzado
+'level.principiante': Principiante
+'license.ARR': 'Todos los derechos reservados'
+'license.CC0': 'CC0 (dominio público)'
+'license.CC_BY': 'CC BY 4.0 (Reconocimiento)'
+'license.CC_BY_NC': 'CC BY-NC 4.0 (NoComercial)'
+'license.CC_BY_NC_ND': 'CC BY-NC-ND 4.0 (NoComercial, SinObraDerivada)'
+'license.CC_BY_SA': 'CC BY-SA 4.0 (CompartirIgual)'
+'license.ask': 'Solicitar licencia'
+'license.consent': 'El fotógrafo ve tu nombre y tu correo para responderte.'
+'license.d.ARR': 'Cualquier uso necesita el permiso del fotógrafo.'
+'license.d.CC0': 'Uso libre sin condiciones.'
+'license.d.CC_BY': 'Uso libre con atribución, también comercial.'
+'license.d.CC_BY_NC': 'Uso no comercial con atribución. Comercial solo con permiso.'
+'license.d.CC_BY_NC_ND': 'Compartir sin cambios, no comercial, con atribución.'
+'license.d.CC_BY_SA': 'Uso libre con atribución; adaptaciones con la misma licencia.'
+'license.done': 'Marcar como resuelta'
+'license.error.closed': 'No es posible solicitar esta foto.'
+'license.error.limit': 'Demasiadas solicitudes hoy. Inténtalo mañana.'
+'license.error.message': 'Describe el uso en 10 a 1500 caracteres.'
+'license.error.usage': 'Elige un uso.'
+'license.mail_subject': 'Solicitud de licencia'
+'license.message': Mensaje
+'license.message_ph': '¿Para qué, cuánto tiempo, qué formato y tirada?'
+'license.none': 'Aún no hay solicitudes.'
+'license.reopen': Reabrir
+'license.reply': 'Responder por correo'
+'license.requests': 'Solicitudes de licencia'
+'license.send': 'Enviar solicitud'
+'license.sent': 'Solicitud enviada. El fotógrafo te responderá por correo.'
+'license.usage': 'Uso previsto'
+'license.use.commercial': 'Comercial (publicidad, producto)'
+'license.use.editorial': 'Editorial (prensa, blog)'
+'license.use.other': Otro
+'license.use.personal': 'Personal (impresión, regalo)'
+'light.earn': 'Cómo ganar Luz'
+'light.error.active': 'Ya tienes una foto destacada.'
+'light.error.not_public': 'Solo las fotos públicas pueden destacarse.'
+'light.fair': 'Juego limpio: cada acción cuenta una vez por foto, tus propias fotos no cuentan, «¡bonita foto!» no cuenta y los círculos de like por like se frenan.'
+'light.flash': 'Luz ganada'
+'light.free_pro': 'Gratis con Prime'
+'light.freeze_pro': 'Prime: una vez por semana, la protección de racha te salva si te saltas un día.'
+'light.h.comment': Comentario
+'light.h.credit': 'Crédito de crítica'
+'light.h.like': Reacción
+'light.h.missions': 'Misiones completadas'
+'light.h.post': 'Foto publicada'
+'light.h.pro_spotlight': 'Destacado (Prime, gratis)'
+'light.h.spotlight': Destacado
+'light.h.streak': 'Bonus de racha'
+'light.h.welcome': 'Has dado la bienvenida a una foto nueva'
+'light.hint_quality': 'Consejo: los comentarios con una frase de verdad (qué te gusta, qué probarías) dan más Luz.'
+'light.history': Historial
+'light.m.comment': '{1} Escribe 1 comentario de verdad|]1,Inf[ Escribe %count% comentarios de verdad'
+'light.m.follow': 'Sigue a alguien nuevo'
+'light.m.new_people': '{1} Da like a 1 persona que no sigues|]1,Inf[ Da like a %count% personas que no sigues'
+'light.m.post': 'Publica una foto'
+'light.m.react': '{1} Reacciona a 1 foto|]1,Inf[ Reacciona a %count% fotos'
+'light.m.reply': 'Responde a un comentario'
+'light.m.welcome': 'Da la bienvenida a una foto nueva (primer comentario)'
+'light.missions': 'Misiones de hoy'
+'light.missions_done': '¡Hecho! Mañana, nuevas.'
+'light.missions_reward': 'Las tres = +15 ✦'
+'light.missions_sub': 'Tres pequeñas tareas, nuevas cada día. Todas hechas = bonus, y tu racha crece.'
+'light.no_public': 'Publica primero una foto pública.'
+'light.pill_label': '%n% de Luz, racha de %s% días'
+'light.r.comment': 'Comentario de verdad en la foto de otra persona (máx. %cap% al día)'
+'light.r.like': 'Like o reacción (máx. %cap% al día)'
+'light.r.missions': 'Todas las misiones del día'
+'light.r.post': 'Publicar una foto pública (una vez al día)'
+'light.r.streak': 'Cada 7 días de racha'
+'light.r.welcome': 'Primer comentario en una foto nueva que aún no tiene respuestas'
+'light.see': ver
+'light.spotlight': Destacado
+'light.spotlight_free_cta': 'Destacado gratis (Prime, una vez al mes)'
+'light.spotlight_label': Destacada
+'light.spotlight_on': '¡Tu foto ya está destacada!'
+'light.spotlight_sub': 'Tu foto aparece arriba del feed «Para ti» durante 24 horas, con la etiqueta «Destacada».'
+'light.spotlight_until': 'destacada hasta las %time%'
+'light.streak': Racha
+'light.streak_best': '{1} Récord: 1 día|]1,Inf[ Récord: %count% días'
+'light.streak_next': '{1} +%bonus% ✦ mañana|]1,Inf[ +%bonus% ✦ en %count% días'
+'light.sub': 'Da atención a los demás y recibe más tú también.'
+'light.tab_welcome': 'Dar la bienvenida'
+'light.title': Luz
+'light.welcome_empty': 'Cada foto nueva ya tiene respuesta. ¡Qué comunidad!'
+'light.welcome_intro': 'Estas fotos son nuevas y aún no tienen comentarios. Sé el primero en responder: +%n% ✦.'
+'light.welcome_label': 'Sin comentarios aún · primer comentario +%n%'
+'login.blocked': 'Esta cuenta está bloqueada. Si tienes dudas, contacta con soporte.'
+'login.error': 'Credenciales incorrectas.'
+'login.h1': 'Bienvenido de nuevo'
+'login.id': 'Correo o nombre de usuario'
+'login.no_account': '¿Aún no tienes cuenta?'
+'login.password': Contraseña
+'login.sub': 'Inicia sesión para seguir donde lo dejaste.'
+'login.title': 'Iniciar sesión'
+'map.by': de
+'map.empty': 'Aún no hay fotos con lugar.'
+'map.meta': 'Descubre en el mapa dónde se tomaron las fotos de la comunidad.'
+'map.open': 'En el mapa'
+'map.privacy': 'Solo fotos públicas cuyos autores compartieron el lugar. Los lugares aproximados se redondean a ~1 km.'
+'map.sub': 'Dónde se tomaron las imágenes de la comunidad, con la hora de la toma para planear tu próxima salida.'
+'map.taken': 'Tomada:'
+'map.title': 'Spots fotográficos'
+'me.chart_empty': 'Haz al menos dos análisis para ver tu progreso.'
+'me.done_count': '%n% hechos'
+'me.empty': 'Tu portafolio está vacío. ¡Publica tu primera foto!'
+'me.exercises': Ejercicios
+'me.portfolio': Portafolio
+'me.progress': 'Tu progreso'
+'me.stats.title': Estadísticas
+'me.stats.uploads': 'Subidas totales'
+'me.stats.likes_received': 'Me gusta y reacciones recibidos'
+'me.stats.likes_given': 'Me gusta y reacciones dados'
+'me.stats.comments_received': 'Comentarios en mis fotos'
+'me.stats.comments_given': 'Comentarios escritos'
+'me.stats.following': Siguiendo
+'me.stats.exercises_done': 'Ejercicios completados'
+'memory.eyebrow': 'Tu coach te conoce'
+'memory.improving': 'Mejorando: solo en %n% de las últimas %total%'
+'memory.in_photos': 'en %n% de %total% fotos'
+'memory.more_locked': '{1} + 1 patrón más y tu progreso por habilidad con Prime|]1,Inf[ + %count% patrones más y tu progreso por habilidad con Prime'
+'memory.need_more': 'Analiza al menos %n% fotos: entonces el coach detectará qué errores se te repiten, algo que ningún chatbot puede hacer.'
+'memory.no_patterns': 'No hay problemas recurrentes en tus %n% fotos. ¡Genial! Sigue con los retos.'
+'memory.note_default': '%issue% aparece en %count% de %total% fotos. Corrígelo esta semana y casi todas tus fotos ganarán fuerza.'
+'memory.sub': 'Según tus últimas %n% fotos analizadas.'
+'memory.title': 'Tus patrones'
+'messages.cancel': Cancelar
+'messages.close': Cerrar
+'messages.delete': Eliminar
+'messages.delete_confirm': '¿Eliminar de verdad?'
+'messages.deleted': 'Mensaje eliminado'
+'messages.edit': Editar
+'messages.edited': editado
+'messages.empty_thread': 'Escribe el primer mensaje.'
+'messages.error': 'No se pudo enviar. Inténtalo de nuevo.'
+'messages.error.length': 'El mensaje está vacío o es demasiado largo (máx. 2000 caracteres).'
+'messages.error.not_allowed': 'Tenéis que ser amigos o uno debe seguir al otro.'
+'messages.inbox_empty': 'Aún no hay mensajes.'
+'messages.new': 'Nuevo mensaje'
+'messages.none': 'Ningún contacto coincide. Puedes escribir a amigos, a quien sigues y a tus seguidores.'
+'messages.not_allowed': 'No puedes escribir a %name%: tenéis que ser amigos o uno debe seguir al otro.'
+'messages.older': 'Cargar mensajes anteriores'
+'messages.open_all': 'Abrir todos los mensajes'
+'messages.options': Opciones
+'messages.pick': 'Elige una conversación'
+'messages.placeholder': 'Escribe un mensaje…'
+'messages.rel.follower': '%name% te sigue'
+'messages.rel.following': 'Sigues a %name%'
+'messages.rel.friends': 'Sois amigos en fotoshare'
+'messages.rel.mutual': 'Os seguís mutuamente'
+'messages.rule': 'Puedes escribir a amigos, a quien sigues y a tus seguidores.'
+'messages.save': Guardar
+'messages.search': 'Escribe un nombre…'
+'messages.send': Enviar
+'messages.title': Mensajes
+'messages.to': 'Para:'
+'messages.today': Hoy
+'messages.write': Mensaje
+'messages.yesterday': Ayer
+'messages.you': 'Tú:'
+'meta.description': 'Comparte tus fotos, recibe feedback sincero de la comunidad y del coach IA, participa en retos y mejora cada semana.'
+'meta.title': 'Fotoshare — La comunidad fotográfica con coach IA'
+'nav.academy': Academy
+'nav.account': Cuenta
+'nav.challenges': Retos
+'nav.coach': 'Coach IA'
+'nav.critique': Crítica
+'nav.explore': Explorar
+'nav.feed': Feed
+'nav.go_premium': 'Hazte Premium'
+'nav.join': 'Únete gratis'
+'nav.join_short': Unirse
+'nav.language': Idioma
+'nav.login': 'Iniciar sesión'
+'nav.logout': 'Cerrar sesión'
+'nav.main': 'Navegación principal'
+'nav.map': Mapa
+'nav.me': Perfil
+'nav.mine': 'Mi espacio'
+'nav.notifications': Notificaciones
+'nav.open_app': 'Abrir la app'
+'nav.pricing': Precios
+'nav.saved': Guardadas
+'nav.series': Series
+'nav.settings': Ajustes
+'nav.upload': Publicar
+'nav.voting': Votaciones
+'notif.challenge': 'Ha empezado un nuevo reto'
+'notif.comment': 'ha comentado tu foto'
+'notif.critique': 'te ha escrito una crítica'
+'notif.critique_rated': 'ha encontrado útil tu crítica (+1 crédito)'
+'notif.empty': 'Nada por ahora. ¡Publica una foto o da una crítica!'
+'notif.follow': 'ha empezado a seguirte'
+'notif.friend_accept': 'ha aceptado tu solicitud de amistad'
+'notif.friend_request': 'te ha enviado una solicitud de amistad'
+'notif.license': 'quiere licenciar tu foto'
+'notif.message': 'te ha enviado un mensaje'
+'notif.post': 'ha publicado una foto nueva'
+'notif.reaction': 'ha reaccionado a tu foto'
+'notif.reply': 'te ha respondido'
+'photo.analyses': Análisis
+'photo.analyze': 'Análisis IA'
+'photo.coach_btn': 'Pruébalo gratis'
+'photo.coach_cta': '¿Quieres feedback así para tus fotos?'
+'photo.delete': 'Eliminar foto'
+'photo.delete_confirm': 'Eliminar definitivamente'
+'photo.delete_d': 'La foto, los análisis, comentarios, reacciones y críticas se eliminarán definitivamente.'
+'photo.hidden': 'Esta foto ha sido ocultada por moderación.'
+'photo.info': Información
+'photo.make_private': 'Hacer privada'
+'photo.make_public': 'Publicar en el feed'
+'photo.manage': 'Gestionar foto'
+'photo.meta': 'Foto de %genre% de %name% en Fotoshare.'
+'photo.more': 'Más %genre%'
+'photo.more_by': 'Más fotos de %name%'
+'photo.no_analyses': 'Aún no hay análisis.'
+'photo.camera': Cámara
+'photo.lens': Objetivo
+'photo.settings': Ajustes
+'photo.flash': Flash
+'photo.taken': Tomada
+'photo.published': Publicada
+'photo.reacted_by': 'Reacciones de'
+'photo.view_post': 'Ver publicación'
+'photo.previous': 'Foto anterior'
+'photo.next': 'Foto siguiente'
+'place.approx_note': 'Lugar aproximado (~1 km)'
+'place.approx_short': aprox.
+'place.exact_note': 'Spot fotográfico exacto'
+'place.mode.approx': 'Aproximado (~1 km)'
+'place.mode.exact': 'Exacto (spot fotográfico)'
+'place.mode.off': 'No mostrar'
+'place.name': 'Nombre del lugar'
+'place.name_ph': 'p. ej. Seceda, Dolomitas'
+'place.no_gps': 'La foto no tiene datos GPS. Elige el lugar en el mapa de abajo.'
+'place.pick': 'Elige primero un punto en el mapa.'
+'place.pick_help': 'Haz clic en el mapa o arrastra el punto al lugar de la toma.'
+'place.private_note': 'Las fotos privadas no aparecen en el mapa.'
+'place.saved': 'Lugar guardado.'
+'place.show': 'Mostrar en el mapa'
+'place.title': Lugar
+'place.upload_help': 'Los datos GPS solo se leen si muestras el lugar. Sin GPS lo eliges después en el mapa.'
+'plan.pitch': 'Un foco por semana, elegido a partir de tus propias fotos: un ejercicio que revisa el coach, una lección breve y el reto que encaja.'
+'plan.start': 'Crear mi plan semanal'
+'plan.step_challenge': 'Reto:'
+'plan.step_ex': 'Ejercicio:'
+'plan.step_lesson': 'Lección:'
+'plan.this_week': 'Tu plan de esta semana'
+'portfolio.city': Ciudad
+'portfolio.community': 'Perfil en la comunidad'
+'portfolio.contact': 'Correo de contacto'
+'portfolio.contact_btn': Contactar
+'portfolio.contact_help': 'Se muestra en el portfolio. Déjalo vacío para ocultar el botón de contacto.'
+'portfolio.edit': Editar
+'portfolio.empty': 'Aún no hay trabajos aquí.'
+'portfolio.empty_own': 'Elige en el editor las fotos que aparecerán aquí.'
+'portfolio.headline': Titular
+'portfolio.headline_ph': 'p. ej. Fotógrafo de arquitectura e interiores'
+'portfolio.layout': Diseño
+'portfolio.layout.columns': Columnas
+'portfolio.layout.grid': Cuadrícula
+'portfolio.layout.single': 'Grande, una por fila'
+'portfolio.mail_subject': 'Consulta a través de tu portfolio'
+'portfolio.meta': 'Portfolio fotográfico de %name%'
+'portfolio.no_public': 'Aún no tienes fotos públicas.'
+'portfolio.open': 'Abrir portfolio'
+'portfolio.owner_draft': 'Vista previa: solo tú ves esta página.'
+'portfolio.owner_live': 'Tu portfolio está publicado.'
+'portfolio.photos': Selección
+'portfolio.photos_help': 'Elige tus fotos públicas y ordénalas arrastrando o con las flechas, en el orden en que las verán los clientes.'
+'portfolio.preview': 'Vista previa'
+'portfolio.publish': 'Publicar portfolio'
+'portfolio.publish_help': 'Disponible públicamente en'
+'portfolio.saved': 'Portfolio guardado.'
+'portfolio.sub': 'Tu tarjeta de visita para clientes: una página limpia solo con tus mejores trabajos.'
+'portfolio.title': Portfolio
+'portfolio.website': 'Sitio web'
+'post.save': Guardar
+'pricing.b2b': 'Escuelas de fotografía, clubes y talleres: licencias de grupo muy pronto.'
+'pricing.current': 'Tu plan actual'
+'pricing.f.analyses': '%n% análisis IA al mes'
+'pricing.f.analyses_full': '%n% análisis completos al mes: criterios, ajustes de cámara, encuadre y antes/después'
+'pricing.f.badge': 'Insignia Prime y acceso anticipado a novedades'
+'pricing.f.chat': '%n% preguntas de seguimiento por foto'
+'pricing.f.critique_free': 'Crítica por crítica (2 créditos por solicitud)'
+'pricing.f.critique_pro': 'Solicitudes de crítica por solo 1 crédito'
+'pricing.f.feed': 'Feed, seguimientos, reacciones, comentarios, retos'
+'pricing.f.light_pro': 'Protección de racha semanal + 1 destacado gratis al mes'
+'pricing.f.memory': 'Un coach con memoria: todos tus hábitos recurrentes y tu progreso por habilidad'
+'pricing.f.memory_teaser': 'Tu hábito más frecuente'
+'pricing.f.paths': 'Rutas de aprendizaje personales'
+'pricing.f.plan': 'Plan semanal personal creado a partir de tus fotos'
+'pricing.f.portfolio': 'Página de portfolio con hasta %n% fotos'
+'pricing.f.progress': 'Progreso detallado'
+'pricing.f.series_pro': '%m% series al mes de hasta %n% fotos'
+'pricing.f.translate': 'Traducción automática a 9 idiomas'
+'pricing.f.verify': 'El coach revisa las fotos de tus ejercicios'
+'pricing.f.wrapped': 'Resumen mensual para compartir'
+'pricing.go_pro': 'Elegir Prime'
+'pricing.h1': 'Empieza gratis. Crece con Prime.'
+'pricing.meta': 'Empieza gratis, crece más rápido con Prime.'
+'pricing.month': mes
+'pricing.popular': Popular
+'pricing.start': 'Empieza gratis'
+'pricing.sub': 'Precios beta: pueden cambiar antes del lanzamiento final.'
+'pricing.title': Precios
+'pricing.try_pro': 'Prueba Prime'
+'pro.required': 'Es una función Prime.'
+'pro.unlock': 'Desbloquear con Prime'
+'profile.edit': 'Editar perfil'
+'profile.empty': 'Aún no hay fotos públicas.'
+'profile.empty_own': 'Aún no tienes fotos públicas. Muestra tu primera imagen a la comunidad.'
+'profile.followers': Seguidores
+'profile.following': Siguiendo
+'profile.karma': '{1} 1 crítica útil|]1,Inf[ %count% críticas útiles'
+'profile.meta': 'Fotos de %name% en Fotoshare.'
+'profile.photos': Fotos
+'profile.photos_count': '{1} 1 foto|]1,Inf[ %count% fotos'
+'profile.public': 'Perfil público'
+'profile.reactions': Reacciones
+'profile.share': 'Compartir perfil'
+'profile.since': 'Miembro desde %d%'
+'profile.tab.activity': Actividad
+'profile.tab.public_photos': 'Fotos públicas'
+'profile.tab.private_photos': 'Fotos privadas'
+'profile.tab.reactions': 'Me gusta y reacciones'
+'profile.empty_private': 'Todavía no tienes fotos privadas.'
+'profile.empty_reactions': 'Todavía no has dado me gusta ni reaccionado a fotos públicas.'
+'profile.activity.comment': 'Comentó la foto'
+'reaction.choose': 'Elige una reacción'
+'reaction.compo': 'Gran composición'
+'reaction.count': '{1} 1 reacción|]1,Inf[ %count% reacciones'
+'reaction.fire': Fuego
+'reaction.light': 'Luz increíble'
+'reaction.love': 'Me encanta'
+'reaction.react': Reaccionar
+'reaction.wow': Alucinante
+'register.creating': 'Creando cuenta…'
+'register.error.email_taken': 'Este correo ya está registrado.'
+'register.error.name': 'Escribe tu nombre (2–60 caracteres).'
+'register.error.password': 'La contraseña necesita al menos 8 caracteres.'
+'register.error.terms': 'Acepta las condiciones y la política de privacidad.'
+'register.error.username': 'Usuario: 3–24 caracteres, solo letras, números, punto y guion bajo.'
+'register.error.username_taken': 'Este nombre de usuario ya existe.'
+'register.genres': '¿Qué te gusta fotografiar?'
+'register.h1': 'Únete a Fotoshare'
+'register.have_account': '¿Ya eres miembro?'
+'register.level': 'Tu nivel'
+'register.meta': 'Crea una cuenta gratis en Fotoshare.'
+'register.name': Nombre
+'register.password_help': 'Al menos 8 caracteres.'
+'register.sub': 'Gratis. Sin tarjeta. En 30 segundos.'
+'register.submit': 'Crear cuenta'
+'register.terms': 'Acepto las <a class="link" href="%terms%">condiciones</a> y he leído la <a class="link" href="%privacy%">política de privacidad</a>.'
+'register.title': Registro
+'register.username': 'Nombre de usuario'
+'report.r.ai_generated': 'Generada por IA, sin indicarlo'
+'report.r.harassment': 'Acoso o insultos'
+'report.r.inappropriate': 'Contenido inapropiado'
+'report.r.rights': 'No es del autor / infracción de derechos'
+'report.r.spam': Spam
+'report.reason': Motivo
+'report.send': Enviar
+'report.title': Reportar
+'rights.license': Licencia
+'rights.license_help': 'Define qué pueden hacer otros con tu foto. Se muestra en la página de la foto y a los buscadores.'
+'rights.manage': 'Gestionar derechos'
+'rights.saved': 'Derechos guardados.'
+'rights.title': 'Derechos y licencia'
+'rights.watermark': 'Marca de agua'
+'rights.watermark_help': 'Los demás ven la versión grande con un © discreto y tu nombre. Tú siempre ves el original.'
+'rubric.clean': 'Ruido y color bajo control'
+'rubric.edges': 'Bordes del encuadre limpios'
+'rubric.exposure': 'Exposición correcta, sin altas luces quemadas'
+'rubric.focus': 'Enfoque en el punto correcto'
+'rubric.lines': 'Horizonte recto, líneas que guían'
+'rubric.moment': 'Momento o punto de vista especial'
+'rubric.on_subject': 'La zona más clara está en el motivo'
+'rubric.placement': 'Colocación del motivo intencionada'
+'rubric.quality': 'La calidad de la luz encaja con el motivo'
+'rubric.simplicity': 'Nada distrae'
+'rubric.steady': 'Sin trepidación'
+'rubric.story': 'Transmite un ambiente o una idea'
+'rubric.sub': 'mismos criterios para cada foto'
+'rubric.subject': 'Un motivo principal claro'
+'rubric.title': Criterios
+'saved.empty': 'Aún no has guardado nada. Toca el marcador en el feed para reunir fotos aquí.'
+'saved.sub': 'Fotos que guardaste con el marcador. Solo tú ves esta lista.'
+'search.all': 'Todos los resultados para «%q%»'
+'search.label': Buscar
+'search.none': 'Sin resultados'
+'search.people': Personas
+'search.photos': Fotos
+'search.placeholder': 'Buscar personas o fotos'
+'series.closed': 'Esta serie ya se ha ordenado.'
+'series.count': '{0} Aún no hay fotos|{1} 1 foto subida|]1,Inf[ %count% fotos subidas'
+'series.create': 'Crear serie'
+'series.cull': 'Elegir las mejores'
+'series.cull_help': 'Al menos 3 fotos. Las movidas y duplicadas se filtran primero en local.'
+'series.culling': 'El coach está ordenando…'
+'series.delete': 'Eliminar serie'
+'series.deleted': 'Serie eliminada.'
+'series.discarded': Descartadas
+'series.drop': 'Elegir fotos'
+'series.drop_sub': 'Varias a la vez, hasta %n% · redimensionadas antes de subirlas'
+'series.in_portfolio': 'En el portafolio'
+'series.keep': 'Añadir al portafolio'
+'series.kept': 'Guardada en tu portafolio (privada). Ya puedes publicarla o analizarla.'
+'series.left_short': 'quedan %n%'
+'series.limit': 'Has usado las %n% series de este mes.'
+'series.name': 'Nombre de la serie'
+'series.name_ph': 'p. ej. Lisboa, octubre'
+'series.need_more': 'Sube al menos 3 fotos.'
+'series.picks': 'Tu selección, en secuencia'
+'series.quota': 'Te quedan %left% series este mes · hasta %max% fotos por serie'
+'series.quota_pro': 'Más con Prime'
+'series.reject.blur': movida
+'series.reject.duplicate': duplicada
+'series.reject.exposure': exposición
+'series.sim_note': 'Selección de demo basada solo en nitidez, exposición y contraste. Con una clave API el coach también valora contenido, impacto y orden.'
+'series.sim_reason': 'Nítida y bien expuesta (nitidez %sharp%).'
+'series.sim_sequence': 'Ordenadas por calidad técnica.'
+'series.status_done': '%n% de %total% elegidas'
+'series.status_open': Subiendo
+'series.sub': 'Después de un viaje o un evento: sube todas las fotos. Las movidas y mal expuestas se descartan, de cada duplicado queda la más nítida y vuelven las 5 mejores en un orden que cuenta una historia, perfecto para un carrusel.'
+'series.summary': '%total% fotos: %rejects% descartadas por motivos técnicos, %dupes% duplicadas, %picks% elegidas.'
+'series.teaser': 'Sube una serie entera y el coach elige las 5 mejores.'
+'series.title': 'Elegir las mejores fotos'
+'series.too_many': 'Hasta %n% fotos por serie.'
+'series.untitled': 'Nueva serie'
+'series.yours': 'Tus series'
+'settings.about': 'Sobre ti'
+'settings.bio_ph': 'Una o dos frases sobre ti y tu fotografía.'
+'settings.data': 'Tus datos'
+'settings.data_d': 'Descarga en JSON tu perfil, fotos (metadatos), análisis, ejercicios y comentarios.'
+'settings.delete': 'Eliminar cuenta'
+'settings.delete_confirm': 'Eliminar cuenta y datos'
+'settings.delete_d': 'Eliminamos definitivamente tu cuenta, fotos, análisis, comentarios, reacciones y críticas.'
+'settings.delete_pw': 'Confirma con tu contraseña'
+'settings.display': 'Idioma y apariencia'
+'settings.email_notify': 'Correo cuando haya actividad nueva'
+'settings.email_notify_d': 'Comentarios, respuestas, reacciones, nuevos seguidores, solicitudes de licencia y fotos nuevas de tu red. En tu idioma, los comentarios tal cual.'
+'settings.export': 'Exportar mis datos'
+'settings.level_help': 'El coach adapta el tono y la profundidad a tu nivel.'
+'settings.notifications': Notificaciones
+'settings.photography': 'Tu fotografía'
+'settings.plan': 'Plan y uso'
+'settings.plan_line': 'Plan: %plan% · %used%/%limit% análisis este mes'
+'settings.pro_demo': '%plan% activado en modo demo (Stripe no configurado).'
+'settings.pro_ok': '¡Bienvenido a %plan%! Gracias por tu apoyo.'
+'settings.profile': Perfil
+'skill.composition': Composición
+'skill.impact': Impacto
+'skill.light': Luz
+'skill.technique': Técnica
+'skill_it.composizione': Composición
+'skill_it.impatto': Impacto
+'skill_it.luce': Luz
+'skill_it.tecnica': Técnica
+'theme.dark': Oscuro
+'theme.label': Apariencia
+'theme.light': Claro
+'theme.system': 'Según el sistema'
+'time.days': 'hace %n% d'
+'time.hours': 'hace %n% h'
+'time.min': 'hace %n% min'
+'time.now': 'ahora mismo'
+'translate.loading': Traduciendo…
+'translate.original': 'Ver original'
+'translate.show': Traducir
+'translate.unavailable': 'La traducción necesita una clave de IA (ANTHROPIC_API_KEY).'
+'unsub.confirm': 'Darme de baja'
+'unsub.done': 'Hecho: ya no recibirás correos de notificación. Seguirás viéndolo todo en la app y puedes reactivarlos en ajustes cuando quieras.'
+'unsub.question': '¿Dejar de enviar notificaciones a %email%?'
+'unsub.title': 'Darse de baja'
+'upload.analyze': 'Analizar ahora con el coach IA (te quedan %n% este mes)'
+'upload.busy': 'Subiendo y analizando…'
+'upload.caption': Descripción
+'upload.caption_ph': '¿Dónde, cuándo, qué querías mostrar?'
+'upload.error.file': 'Elige una foto (máx. 12 MB).'
+'upload.error.genre': 'Elige una categoría.'
+'upload.error.read': 'No se ha podido leer la imagen. Prueba con un JPEG o PNG.'
+'upload.error.size': 'Archivo demasiado grande (máx. 12 MB).'
+'upload.error.title': 'Ponle un título a tu foto.'
+'upload.error.type': 'Formato no compatible (JPEG, PNG o WebP).'
+'upload.exif': 'El GPS y los metadatos se eliminan del archivo. Solo se guardan los ajustes de cámara (velocidad, diafragma, ISO, focal), en privado, para tu coach.'
+'upload.formats': 'JPEG, PNG o WebP · máx. 12 MB'
+'upload.genre': Categoría
+'upload.h1': 'Publicar una foto'
+'upload.pick': 'Elige una foto'
+'upload.remove_photo': 'Quitar foto'
+'upload.sub': 'Primero el feedback de la IA y luego el feed, o las dos cosas a la vez.'
+'upload.submit': Publicar
+'upload.title': Título
+'upload.title_ph': 'El último rayo de luz'
+'upload.vis.PRIVATE': Privada
+'upload.vis.PUBLIC': 'En el feed'
+'upload.vis_d.PRIVATE': 'Solo la ves tú: ideal para practicar.'
+'upload.vis_d.PUBLIC': 'Todos la ven en el feed y en tu perfil.'
+'upload.visibility': Visibilidad
+'verify.again': 'Intentar de nuevo'
+'verify.applied': Conseguido
+'verify.cta': 'Comprobar con una foto'
+'verify.cta_short': Comprobar
+'verify.not_yet': 'Todavía no del todo'
+'verify.pro_pitch': 'Con Prime subes la foto de tu ejercicio y el coach te dice si ha funcionado y qué cambiar la próxima vez. Así una lista de tareas se convierte en un entrenamiento de verdad.'
+'verify.sim_ko': 'Las mediciones aún muestran el problema. Vuelve a leer el ejercicio e inténtalo otra vez.'
+'verify.sim_note': 'Comprobación de demo: solo se pueden medir exposición, contraste y nitidez.'
+'verify.sim_ok': 'Las mediciones muestran que lo has aplicado. Ahora pruébalo en una escena más difícil.'
+'verify.sim_unknown': 'En modo demo el coach no puede valorar el contenido de la imagen. Compárala tú con el ejercicio; con una clave API lo comprueba por ti.'
+'verify.submit': Comprobar
+'verify.title': 'Comprobar ejercicio'
+'verify.upload_sub': 'El coach comprueba si de verdad has aplicado el ejercicio. Si es así, se marca automáticamente. La foto sigue siendo privada.'
+'verify.upload_title': 'Sube la foto de tu ejercicio'
+'vote.candidates': 'Fotos candidatas'
+'vote.candidates_lead': 'Los miembros Plus y Prime proponen sus propias fotos y dan un voto por foto – las más populares llegan a «Más votadas».'
+'vote.candidates_meta': 'Fotos propuestas por la comunidad: votan los miembros Prime.'
+'vote.consent': 'La foto pasa a ser pública (feed, candidatas, ranking).'
+'vote.count': '{0} Sin votos|{1} 1 voto|]1,Inf[ %count% votos'
+'vote.empty': 'Aún no hay candidatas. ¡Sé el primero en proponer una foto!'
+'vote.error.already': 'Esta foto ya es candidata.'
+'vote.error.closed': 'Esta foto ya no está en votación.'
+'vote.error.consent': 'Confirma que la foto pasará a ser pública.'
+'vote.error.duplicate': 'Ya has votado esta foto.'
+'vote.error.hidden': 'Esta foto ha sido ocultada por moderación.'
+'vote.error.not_voted': 'No has votado esta foto.'
+'vote.error.not_yours': 'Solo puedes proponer tus propias fotos.'
+'vote.error.own': 'No puedes votar tus propias fotos.'
+'vote.error.pick': 'Elige una foto.'
+'vote.error.pro_only': 'Votar está disponible desde Plus.'
+'vote.error.series': 'Primero pasa las fotos de una serie a tu portafolio.'
+'vote.is_candidate': 'Esta foto está en votación'
+'vote.login_to_vote': 'Iniciar sesión'
+'vote.mine': 'Tus candidatas'
+'vote.newer': 'Más recientes'
+'vote.no_eligible': 'Aún no tienes ninguna foto que puedas proponer.'
+'vote.older': 'Más antiguas'
+'vote.own_hint': 'No puedes votar tus propias fotos.'
+'vote.pick': '¿Qué foto?'
+'vote.pricing_note': 'Desde Plus puedes votar las fotos candidatas – un voto por foto.'
+'vote.pro_only_hint': 'Votar está disponible desde Plus.'
+'vote.pro_to_vote': 'Votar con Plus'
+'vote.propose_cta': 'Proponer una foto'
+'vote.propose_hint': 'Propón esta foto para la votación: los miembros Plus y Prime pueden votarla.'
+'vote.propose_sub': 'Elige una de tus fotos. Aparecerá en Fotos candidatas y los miembros Prime podrán votarla. Puedes retirarla cuando quieras.'
+'vote.propose_submit': Proponer
+'vote.propose_title': 'Propón una foto para votar'
+'vote.proposed': '¡Tu foto ya es candidata!'
+'vote.rank': 'Puesto %n%'
+'vote.rules_free': 'Mirar puede cualquiera – proponer y votar desde Plus.'
+'vote.see_top': 'Ver el ranking'
+'vote.top': 'Las más votadas'
+'vote.top_empty': 'Aún no hay votos. En cuanto los miembros voten, aquí aparecerá la clasificación.'
+'vote.top_lead': 'Ordenadas por votos totales. En caso de empate, va primero la foto propuesta antes.'
+'vote.top_meta': 'Las fotos más votadas de la comunidad Fotoshare.'
+'vote.vote': Votar
+'vote.voted': Votado
+'vote.withdraw': Retirar
+'vote.withdrawn': 'Candidatura retirada; sus votos se han eliminado.'
+'vote.yours': 'Tu foto'
+'voter.close': 'Dejar de votar'
+'voter.comment': 'Comentario (opcional)'
+'voter.done_sub': 'Has visto todas las candidatas actuales. Mira el ranking o propón tú una foto.'
+'voter.done_title': '¡Las has visto todas!'
+'voter.error': 'No ha funcionado. Inténtalo de nuevo.'
+'voter.hint': 'Consejo: ↑ o V = votar, → = saltar. En el móvil: desliza a la derecha = votar, a la izquierda = saltar.'
+'voter.hint_free': 'Puedes ver todas las candidatas. Votar está disponible desde Plus.'
+'voter.loading': 'Cargando fotos…'
+'voter.next': Siguiente
+'voter.no': 'No'
+'voter.remaining': 'por ver'
+'voter.session': votadas
+'voter.skip': Saltar
+'voter.start': 'Empezar a votar'
+'voter.start_free': 'Ver candidatas'
+'voter.title': Votación
+'voter.toast_undone': 'Voto eliminado'
+'voter.toast_voted': 'Voto registrado ✓'
+'voter.undo': Deshacer
+'voter.yes': Sí
+'wrapped.analyses': 'Fotos analizadas'
+'wrapped.best': 'Mejor foto del mes'
+'wrapped.copied': 'Enlace copiado'
+'wrapped.critiques': 'Críticas dadas'
+'wrapped.empty': 'Nada este mes todavía: sube una foto y recibe tu primer feedback.'
+'wrapped.exercises': Ejercicios
+'wrapped.eyebrow': 'Resumen mensual'
+'wrapped.fixed': 'Hábito casi corregido'
+'wrapped.fixed_from_to': 'del %before% % al %now% % de tus fotos'
+'wrapped.headline': '%name% está subiendo de nivel.'
+'wrapped.improved': 'Mayor mejora'
+'wrapped.join': 'Mejora tú también, gratis'
+'wrapped.og': '%name% en Fotoshare · %month%'
+'wrapped.photos': Publicadas
+'wrapped.prev': 'Mes anterior'
+'wrapped.privacy': 'El enlace solo muestra cifras y una foto pública, ninguna imagen ni análisis privado.'
+'wrapped.reactions': Reacciones
+'wrapped.share': Compartir
+'wrapped.teaser': 'Tu progreso como historia para compartir.'
+'wrapped.title': 'Tu mes'
+'support.menu': 'Ayuda y soporte'
+'support.eyebrow': Soporte
+'support.title': '¿Cómo podemos ayudarte?'
+'support.lead': 'Echa primero un vistazo a las respuestas de abajo. Si no encuentras lo que necesitas, escríbenos: te responderá una persona del equipo, normalmente en un día.'
+'support.mine': 'Mis solicitudes'
+'support.help.features': 'Todas las funciones explicadas'
+'support.help.features_d': 'Qué hay y dónde encontrarlo.'
+'support.help.faq': 'Preguntas sobre Prime y pagos'
+'support.help.faq_d': 'Precios, cancelación, facturas.'
+'support.help.privacy': 'Privacidad y tus datos'
+'support.help.privacy_d': 'Exportar, borrar, visibilidad.'
+'support.form_title': 'Escribir al equipo'
+'support.category': '¿De qué se trata?'
+'support.subject': Asunto
+'support.message': 'Tu mensaje'
+'support.message_ph': '¿Qué pasó? ¿Qué esperabas? ¿Qué pasos llevan al problema?'
+'support.screenshot': 'Captura de pantalla (opcional)'
+'support.screenshot_help': 'JPG, PNG o WebP hasta 12 MB. Una imagen suele decir más que una larga descripción.'
+'support.context_note': 'Para ayudarte más rápido, adjuntamos datos técnicos: navegador, tamaño de pantalla, zona horaria y la página de la que vienes. Nada más.'
+'support.send': Enviar
+'support.sent': '¡Gracias! Tu solicitud #%n% ha llegado.'
+'support.sent_title': 'Tu solicitud ha llegado'
+'support.sent_guest': 'Te enviamos un correo a %email%. Con el enlace que contiene ves nuestra respuesta y puedes seguir escribiendo.'
+'support.view': 'Ver solicitud'
+'support.new': 'Nueva solicitud'
+'support.none': 'Todavía no has enviado ninguna solicitud.'
+'support.team': 'Equipo de Fotoshare'
+'support.note': 'Nota interna'
+'support.reply': Responder
+'support.reopen': '¿Otra pregunta? Escribe sin más: la solicitud se volverá a abrir.'
+'support.solved': 'Problema resuelto – cerrar solicitud'
+'support.waiting_you': 'Hemos respondido y esperamos tu respuesta.'
+'support.answered': 'Mensaje enviado.'
+'support.closed': 'Solicitud cerrada. ¡Gracias!'
+'support.error.subject': 'Indica un asunto breve.'
+'support.error.body': 'Describe tu solicitud con un poco más de detalle.'
+'support.status': Estado
+'support.status.OPEN': Abierta
+'support.status.WAITING': 'Esperando respuesta'
+'support.status.CLOSED': Cerrada
+'support.status.ALL': Todas
+'support.priority': Prioridad
+'support.priority.LOW': Baja
+'support.priority.NORMAL': Normal
+'support.priority.HIGH': Alta
+'support.priority.URGENT': Urgente
+'support.cat.account': 'Cuenta y perfil'
+'support.cat.login': 'Acceso y contraseña'
+'support.cat.billing': 'Prime, pago y factura'
+'support.cat.upload': 'Subir fotos'
+'support.cat.bug': 'Informar de un error'
+'support.cat.content': 'Contenidos y denuncias'
+'support.cat.privacy': 'Privacidad y datos'
+'support.cat.feature': 'Idea o deseo'
+'support.cat.other': 'Otra cosa'
+'support.admin': Soporte
+'support.admin_sub': '%n% solicitudes abiertas'
+'support.search_ph': '#número, asunto, correo, nombre'
+'support.who.all': Todas
+'support.who.mine': 'Asignadas a mí'
+'support.who.none': 'Sin asignar'
+'support.guest': Invitado
+'support.unassigned': 'Nadie asignado'
+'support.queue_empty': 'No hay solicitudes en esta vista.'
+'support.answer_to': 'Respuesta a %name%'
+'support.as_note': 'Solo nota interna'
+'support.and_close': 'Cerrar con esta respuesta'
+'support.reply_help_user': 'La persona recibe un aviso en la app y por correo.'
+'support.reply_help_guest': 'Invitado sin cuenta: la respuesta va por correo a %email%.'
+'support.ticket': Solicitud
+'support.assignee': Responsable
+'support.requester': 'Quién pregunta'
+'support.member_since': 'Miembro desde'
+'support.last_active': 'Última actividad'
+'support.reports_by': 'Denuncias enviadas'
+'support.reported_photos': 'Fotos denunciadas por otros'
+'support.notify_mail': 'Avisos por correo'
+'support.yes': activados
+'support.no': desactivados
+'support.email_matches': 'Este correo pertenece a la cuenta %u%, pero la persona no había iniciado sesión. Verifica su identidad antes de cambiar la cuenta.'
+'support.context': 'Contexto técnico'
+'support.ctx.page': Página
+'support.ctx.browser': Navegador
+'support.ctx.screen': Pantalla
+'support.ctx.timezone': 'Zona horaria'
+'support.ctx.language': Idioma
+'support.ctx.plan': 'Plan al enviar'
+'support.earlier': 'Solicitudes anteriores'
+'support.noted': 'Nota guardada.'
+'support.replied': 'Respuesta enviada.'
+'support.saved': 'Solicitud guardada.'
+'support.mail.opened': 'Hemos recibido tu solicitud'
+'support.mail.opened_lead': 'Gracias por tu mensaje. Te responderemos lo antes posible. Con el botón ves tu solicitud en cualquier momento y puedes añadir algo.'
+'support.mail.replied': 'Nueva respuesta a tu solicitud'
+'support.mail.replied_lead': 'El equipo de Fotoshare te ha respondido. Abre la solicitud para leer la respuesta y contestar.'
+'support.mail.keep': 'Guarda este correo: el enlace es tu acceso personal a esta solicitud. No lo compartas.'
+'email.cta.support': 'Abrir solicitud'
+'email.cta.ticket': 'Gestionar solicitud'
+'notif.support': 'ha respondido a tu solicitud de soporte'
+'notif.support_new': 'ha enviado una solicitud de soporte'
+'notif.support_reply': 'ha respondido en una solicitud de soporte'
+'settings.renews': '%plan% · %interval% · se renueva el %date%'
+'settings.interval.month': mensual
+'settings.interval.year': anual
+'settings.period.month': 'un mes más'
+'settings.period.year': 'un año más'
+'settings.notice_rule': 'Preaviso: %n% días antes del final del periodo de facturación.'
+'settings.cancel': 'Cancelar suscripción'
+'settings.cancel_in_time': 'Si cancelas ahora, tu suscripción termina el %end%. Hasta entonces puedes usarlo todo y no se cobrará nada más. Puedes hacerlo hasta el %deadline% incluido.'
+'settings.cancel_late': 'El plazo para cancelar al %renews% venció el %missed%. Si cancelas ahora, el %renews% se cobrará %period% y tu suscripción terminará el %end%.'
+'settings.cancel_confirm': 'Cancelar ahora (al %date%)'
+'settings.cancelled': 'Cancelado el %date%. Tu suscripción sigue activa hasta el %end%, después pasas automáticamente a Free.'
+'settings.last_charge': 'Último cobro el %date%.'
+'settings.resume': 'Retirar la cancelación'
+'settings.pro_manual': 'Tu plan fue activado por el equipo. No hay ninguna suscripción que cancelar.'
+'flash.pro_cancelled': 'Cancelación recibida. Tu suscripción termina el %date%.'
+'flash.pro_resumed': '¡Qué bien que te quedes! La cancelación se ha retirado.'
+'pricing.billing': Facturación
+'pricing.interval.month': Mensual
+'pricing.interval.quarter': Trimestral
+'pricing.interval.year': Anual
+'pricing.billed.month': 'Facturado cada mes'
+'pricing.billed.quarter': '%total% facturados cada 3 meses'
+'pricing.billed.year': '%total% facturados al año'
+'settings.interval.quarter': trimestral
+'settings.period.quarter': 'un trimestre más'
+'pricing.save_upto': 'hasta −%n% %'
+'pricing.go_plus': 'Elegir Plus'
+'pricing.in_pro': 'Incluido en Prime'
+'pricing.upgrade': 'Pasar a Prime'
+'pricing.f.all_free': 'Todo lo de Free, y además:'
+'settings.choose_plan': 'Elegir plan'
+'nav.plan_active': '%plan% activo · gestionar plan'
+'upgrade.cta': 'Pasar a %plan%'
+'upgrade.compare': 'Comparar planes'
+'upgrade.propose': 'Proponer fotos para la votación y votar las de otros está disponible desde Plus.'
+'upload.quota': 'Esta semana: %used% de %limit% fotos'
+'upload.limit_title': 'Has alcanzado tu límite semanal'
+'upload.limit_text': 'Con %plan% puedes publicar %photos% por semana. Podrás publicar tu próxima foto el %date%.'
+'upload.limit_more': 'Con %plan% son %n% por semana.'
+'pricing.f.uploads': 'Publica %n% fotos por semana'
+'pricing.f.uploads_one': 'Publica 1 foto por semana'
+'pricing.f.categories': 'Publica en %n% categorías por foto'
+'pricing.f.vote_propose': 'Propón fotos para votar y vota (1 voto por foto)'
+'vote.error.plan_propose': 'Proponer fotos está disponible desde Plus.'
+'upload.one_photo': '1 foto'
+'upload.n_photos': '%n% fotos'
+'translate.upgrade': 'Traducir con %plan%'
+'upgrade.series': 'Deja que el coach elija las mejores fotos de tus series: con Plus, %m% series al mes con hasta %n% fotos.'
+'upgrade.portfolio': 'Con Plus tienes tu propia página de portfolio para clientes con hasta %n% fotos.'
+'light.extra.title': 'Fotos extra'
+'light.extra.rule': 'Cada %n% ✦ se convierten automáticamente en una foto extra – además de tu límite semanal, sea cual sea tu plan. Después el contador vuelve a cero. Cada foto extra es válida %days% días y luego caduca.'
+'light.extra.next': 'Faltan %n% ✦ para la próxima foto extra'
+'light.extra.until': 'válida hasta el %date%'
+'light.extra.one': '1 foto extra'
+'light.extra.none': 'Aún no tienes fotos extra. Consigue Luz con reacciones, comentarios reales y misiones.'
+'light.h.extra_post': 'Foto extra desbloqueada'
+'light.error.pro_only': 'El foco viene con Prime: gratis una vez al mes.'
+'light.error.month_used': 'Ya usaste tu foco gratuito este mes.'
+'notif.extra_post': 'te regala una foto extra: 50 ✦ reunidos, válida 30 días'
+'upload.extras': '{1} +1 foto extra hasta el %date%|]1,Inf[ +%count% fotos extra, la primera hasta el %date%'
+'upload.earn_extra': 'Por cada %n% ✦ de Luz recibes una foto extra, válida 30 días.'
+'light.r.remark': 'Comentario en la foto de otra persona (máx. %cap% al día)'
+'light.h.remark': Comentario
+'notif.payment_failed': 'no ha podido cobrar tu suscripción. Revisa tu método de pago.'
+'email.cta.payment': 'Revisar método de pago'
+'settings.billing_portal': 'Pago y facturas'
+'settings.delete_paid': 'Tu suscripción termina en el acto y no se cobra nada más.'
+'pay.title': Pagos
+'pay.sub': 'Suscripciones, ingresos y pagos de un vistazo.'
+'pay.mrr': 'Ingresos recurrentes mensuales (MRR)'
+'pay.mrr_sub': '%n% suscriptores de pago · %a% por suscriptor'
+'pay.revenue_30': 'Cobrado en los últimos 30 días'
+'pay.revenue_30_sub': 'IVA incl. %t% · reembolsos %r%'
+'pay.revenue_all': 'Cobrado en total'
+'pay.revenue_all_sub': '%n% pagos completados'
+'pay.active': 'Suscripciones activas'
+'pay.active_sub': '%a% Plus · %b% Prime · %d% de ellas demo'
+'pay.new': 'Nuevos suscriptores (30 días)'
+'pay.new_sub': '%n% pagos iniciados'
+'pay.conversion': 'De Free a pago'
+'pay.conversion_sub': '%n% de %t% usuarios'
+'pay.cancelled': 'Cancelaciones (30 días)'
+'pay.cancelled_sub': '%n% suscripciones a punto de terminar'
+'pay.churn': 'Churn (30 días)'
+'pay.churn_sub': '%n% suscripciones terminadas'
+'pay.failed': 'Pagos fallidos (30 días)'
+'pay.failed_sub': '%a% sin cobrar'
+'pay.monthly': 'Ingresos por mes'
+'pay.no_payments': 'Aún no hay pagos a través de Stripe.'
+'pay.by_plan': 'Por plan y periodo de facturación'
+'pay.col.plan': Plan
+'pay.col.subs': 'De pago'
+'pay.demo': Demo
+'pay.col.share': Cuota
+'pay.none': 'No hay suscriptores en esta vista.'
+'pay.subscribers': Suscriptores
+'pay.search_ph': 'Nombre, @username, e-mail o cus_…'
+'pay.filter.all': Todos
+'pay.filter.plus': Plus
+'pay.filter.prime': Prime
+'pay.filter.ending': Terminando
+'pay.filter.failed': 'Pago fallido'
+'pay.filter.demo': Demo
+'pay.filter.former': Antiguos
+'pay.ends': 'termina el %d%'
+'pay.renews': 'se renueva el %d%'
+'pay.paid_total': '%a% pagado'
+'pay.note': 'El MRR usa los precios actuales y solo cuenta suscripciones pagadas con Stripe; los planes demo no generan ingresos. Los ingresos vienen de las facturas que registra Stripe (IVA incluido, reembolsos descontados).'
+'pay.subscription': Suscripción
+'pay.mrr_short': 'Valor mensual'
+'pay.renews_on': 'Próxima renovación'
+'pay.ends_on': 'Termina el'
+'pay.cancelled_on': 'Cancelada el'
+'pay.paid_all': 'Pagado en total'
+'pay.stripe_customer': 'Cliente en Stripe'
+'pay.stripe_subscription': 'Suscripción en Stripe'
+'pay.no_stripe': 'Nunca ha pagado con Stripe.'
+'pay.demo_note': 'Demo: plan activado sin Stripe, sin ingresos.'
+'pay.history': Historial
+'pay.ev.checkout_started': 'Pago iniciado'
+'pay.ev.upgrade_plus': 'Suscrito a Plus'
+'pay.ev.upgrade_pro': 'Suscrito a Prime'
+'pay.ev.pro_cancelled': Cancelada
+'pay.ev.pro_resumed': 'Cancelación retirada'
+'pay.ev.pro_ended': 'Suscripción terminada'
+'pay.no_history': 'Aún no hay cambios de plan.'
+'pay.payments': Pagos
+'pay.col.date': Fecha
+'pay.col.invoice': Factura
+'pay.col.amount': Importe
+'pay.col.tax': IVA
+'pay.col.status': Estado
+'pay.status.paid': Pagado
+'pay.status.failed': Fallido
+'pay.status.refunded': Reembolsado
+'pay.status.partly_refunded': 'Reembolsado en parte'
+'pay.no_payments_user': 'Aún no hay pagos.'
+'pay.tab.overview': Resumen
+'pay.tab.invoices': Facturas
+'pay.invoice_search_ph': 'N.º de factura, nombre, e-mail o cus_…'
+'pay.period': Periodo
+'pay.all_months': 'Todos los meses'
+'pay.export_csv': 'Exportar CSV'
+'pay.ifilter.all': Todas
+'pay.ifilter.paid': Pagadas
+'pay.ifilter.failed': Fallidas
+'pay.ifilter.refunded': Reembolsadas
+'pay.sum.gross': Bruto
+'pay.sum.tax': IVA
+'pay.sum.net': Neto
+'pay.sum.refunded': Reembolsado
+'pay.sum.collected': Cobrado
+'pay.col.customer': Cliente
+'pay.deleted_user': 'Cuenta eliminada'
+'pay.no_invoices': 'No hay facturas en esta vista.'
+'pay.invoice_note': 'Stripe crea y numera las facturas; el enlace abre la factura oficial. Los totales solo cuentan facturas pagadas. La exportación CSV incluye el filtro actual y se abre en Excel o Numbers.'
+'pay.tab.revenue': Ingresos
+'report.photo': 'Denunciar foto'
+'report.comment': 'Denunciar comentario'
+'report.note': '¿Qué pasa? (opcional)'
+'report.note_ph': 'Unas palabras ayudan al equipo a decidir más rápido.'
+'error.generic': 'No ha funcionado. Inténtalo de nuevo.'
+'section.landscape.mountains': Montañas
+'section.landscape.coast': 'Costa y mar'
+'section.landscape.lakes-rivers': 'Lagos y ríos'
+'section.landscape.forests': Bosques
+'section.landscape.countryside': 'Campo y cultivos'
+'section.landscape.desert': 'Desiertos y dunas'
+'section.landscape.islands': Islas
+'section.landscape.sky': 'Cielo y tiempo'
+'section.landscape.sky.sunrise-sunset': 'Amaneceres y atardeceres'
+'section.landscape.sky.clouds': 'Nubes y tormentas'
+'section.landscape.sky.aurora': 'Auroras boreales'
+'section.landscape.seasons': Estaciones
+'section.landscape.seasons.spring': Primavera
+'section.landscape.seasons.summer': Verano
+'section.landscape.seasons.autumn': Otoño
+'section.landscape.seasons.winter': Invierno
+'section.nature.plants': Plantas
+'section.nature.plants.flowers': Flores
+'section.nature.plants.trees': Árboles
+'section.nature.plants.fungi': 'Hongos y musgos'
+'section.nature.macro': Macro
+'section.nature.macro.insects': Insectos
+'section.nature.macro.drops': 'Gotas y texturas'
+'section.nature.water': Agua
+'section.nature.water.waterfalls': Cascadas
+'section.nature.water.underwater': Subacuática
+'section.nature.water.ice': 'Hielo y escarcha'
+'section.nature.rocks': 'Rocas y minerales'
+'section.animals.birds': Aves
+'section.animals.wildlife': 'Fauna salvaje'
+'section.animals.pets': Mascotas
+'section.animals.pets.dogs': Perros
+'section.animals.pets.cats': Gatos
+'section.animals.reptiles': 'Reptiles y anfibios'
+'section.animals.marine': 'Vida marina'
+'section.animals.farm': 'Granja y zoo'
+'section.people.portrait': Retrato
+'section.people.portrait.studio': Estudio
+'section.people.portrait.environmental': Ambiental
+'section.people.portrait.children': Niños
+'section.people.fashion': 'Moda y belleza'
+'section.people.family': 'Familia y parejas'
+'section.people.self-portrait': Autorretrato
+'section.people.groups': 'Grupos y multitudes'
+'section.nude.art': 'Desnudo artístico'
+'section.nude.studio': 'Desnudo en estudio'
+'section.nude.outdoor': 'Desnudo en exteriores'
+'section.nude.erotic': Erótico
+'section.nude.body-art': 'Arte corporal'
+'section.nude.body-art.bodypainting': 'Pintura corporal'
+'section.nude.body-art.tattoos': Tatuajes
+'section.nude.fetish': Fetichismo
+'section.nude.underwater': 'Desnudo subacuático'
+'section.nude.light-shadow': 'Luz y sombra'
+'section.nude.backstage': 'Backstage y modelos'
+'section.street.life': 'Vida urbana'
+'section.street.people': Personas
+'section.street.light-shadow': 'Luz y sombra'
+'section.street.geometry': 'Geometría y minimalismo'
+'section.street.markets': Mercados
+'section.street.transport': Transporte
+'section.street.night': 'Calle nocturna'
+'section.reportage.news': 'Noticias y política'
+'section.reportage.society': 'Sociedad y vida cotidiana'
+'section.reportage.work': 'Trabajo e industria'
+'section.reportage.culture': 'Cultura y religión'
+'section.reportage.environment': 'Medioambiente y clima'
+'section.reportage.conflict': 'Conflictos y crisis'
+'section.architecture.modern': Moderna
+'section.architecture.historic': Histórica
+'section.architecture.historic.churches': 'Iglesias y templos'
+'section.architecture.historic.castles': 'Castillos y palacios'
+'section.architecture.interiors': Interiores
+'section.architecture.bridges': Puentes
+'section.architecture.skyline': 'Horizontes urbanos'
+'section.architecture.industrial': 'Industrial y abandonado'
+'section.architecture.details': 'Detalles y fachadas'
+'section.technique.vehicles': Vehículos
+'section.technique.aviation': Aviación
+'section.technique.rail': Ferrocarriles
+'section.technique.ships': 'Barcos y embarcaciones'
+'section.technique.machines': 'Máquinas e ingeniería'
+'section.technique.macro': 'Macro técnico'
+'section.still-life.food': 'Comida y bebida'
+'section.still-life.products': Productos
+'section.still-life.objects': 'Objetos y composiciones'
+'section.still-life.tabletop': Tabletop
+'section.still-life.minimal': 'Bodegón minimalista'
+'section.sport.ball': 'Deportes de pelota'
+'section.sport.athletics': 'Atletismo y carreras'
+'section.sport.motorsport': Automovilismo
+'section.sport.water': 'Deportes acuáticos'
+'section.sport.winter': 'Deportes de invierno'
+'section.sport.outdoor': 'Aire libre y escalada'
+'section.sport.cycling': Ciclismo
+'section.events.concerts': 'Conciertos y música'
+'section.events.weddings': Bodas
+'section.events.festivals': 'Festivales y tradiciones'
+'section.events.stage': 'Teatro y danza'
+'section.events.parties': 'Fiestas y vida nocturna'
+'section.travel.europe': Europa
+'section.travel.asia': Asia
+'section.travel.africa': África
+'section.travel.americas': Américas
+'section.travel.oceania': Oceanía
+'section.travel.cities': Ciudades
+'section.travel.people-culture': 'Gente y cultura'
+'section.travel.reportage': 'Reportaje de viajes'
+'section.night.city': 'Ciudad de noche'
+'section.night.stars': 'Estrellas y cielo'
+'section.night.stars.milky-way': 'Vía Láctea'
+'section.night.stars.trails': 'Rastros de estrellas'
+'section.night.stars.moon': Luna
+'section.night.light-painting': 'Pintura con luz'
+'section.night.fireworks': 'Fuegos artificiales'
+'section.night.blue-hour': 'Hora azul'
+'section.night.long-exposure': 'Larga exposición'
+'section.black-and-white.portrait': Retrato
+'section.black-and-white.street': Calle
+'section.black-and-white.landscape': Paisaje
+'section.black-and-white.architecture': Arquitectura
+'section.black-and-white.fine-art': 'Bellas artes'
+'section.black-and-white.still-life': Bodegón
+'section.creative.abstract': Abstracto
+'section.creative.motion': 'Movimiento y larga exposición'
+'section.creative.multiple': 'Exposición múltiple'
+'section.creative.composites': 'Composiciones digitales'
+'section.creative.infrared': Infrarrojo
+'section.creative.film': 'Película y analógico'
+'section.creative.minimal': Minimalismo
+'section.creative.textures': 'Texturas y patrones'
+'section.ki.generated': 'Generado por IA'
+'section.ki.generated.landscape': Paisajes
+'section.ki.generated.portrait': Retratos
+'section.ki.generated.animals': 'Animales y criaturas'
+'section.ki.generated.fantasy': 'Fantasía y ciencia ficción'
+'section.ki.surreal': 'Surrealista y onírico'
+'section.ki.montage': 'Montaje y composición'
+'section.ki.illustration': 'Ilustración y pintura'
+'section.ki.rendering': '3D y renderizado'
+'section.ki.upscale': 'Mejora y escalado'
+'section.ki.experiments': 'Experimentos y arte con prompts'
+'upload.section': Sección
+'upload.subsection': Subsección
+'upload.all_categories': 'Todas las categorías'
+'upload.choose': 'Elige …'
+'upload.no_subsection': 'Sin subsección (opcional)'
+'upload.error.section': 'Elige una sección.'
+'photo.category_saved': 'Categoría guardada.'

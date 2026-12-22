@@ -1,0 +1,1635 @@
+'academy.exercise': تمرين
+'academy.h1': 'دروس قصيرة. تمارين حقيقية.'
+'academy.meta': 'دروس قصيرة وعملية عن التكوين والضوء والتقنية والتأثير – مع تمرين في كل درس.'
+'academy.minutes': 'قراءة %n% دقائق'
+'academy.sub': 'كل درس يستغرق بضع دقائق وينتهي بتمرين. ارفع النتيجة وسيخبرك المدرب كيف كانت.'
+'academy.title': 'الأكاديمية – دروس التصوير'
+'academy.upload': 'ارفع النتيجة واحصل على رأي'
+'action.back': رجوع
+'action.delete': حذف
+'action.no': لا
+'action.optional': اختياري
+'action.save': حفظ
+'action.yes': نعم
+'admin.block': حظر
+'admin.blocked': 'تم حظر %name%: تم تسجيل خروجه، ولا يمكنه الدخول، والمحتوى مخفي.'
+'admin.blocked_badge': محظور
+'admin.blocked_since': 'محظور منذ %d%'
+'admin.comment': تعليق
+'admin.confirm': 'اكتب «%u%» للتأكيد'
+'admin.confirm_wrong': 'اسم المستخدم غير مطابق.'
+'admin.delete': 'حذف المستخدم'
+'admin.delete_confirm': 'حذف نهائي'
+'admin.delete_d': 'سيُحذف %name% نهائيًا مع كل الصور والتعليقات والتحليلات والبيانات. لا يمكن التراجع عن ذلك.'
+'admin.deleted': 'تم حذف %name%.'
+'admin.dismiss': تجاهل
+'admin.edit': تعديل
+'admin.filter.admins': المشرفون
+'admin.filter.all': الكل
+'admin.filter.blocked': المحظورون
+'admin.filter.pro': Prime
+'admin.hide': إخفاء
+'admin.moderation': الإشراف
+'admin.no_reports': 'كل شيء هادئ.'
+'admin.no_users': 'لم يُعثر على مستخدمين.'
+'admin.not_self': 'لا يمكنك فعل ذلك بحسابك.'
+'admin.open_reports': '{0} لا توجد بلاغات مفتوحة|{1} بلاغ مفتوح واحد|{2} بلاغان مفتوحان|[3,10] %count% بلاغات مفتوحة|]10,Inf[ %count% بلاغًا مفتوحًا'
+'admin.own_role': 'لا يمكنك إزالة دور المشرف عن نفسك.'
+'admin.page': 'الصفحة %a% من %b%'
+'admin.photo': صورة
+'admin.plan': الخطة
+'admin.role': الدور
+'admin.role.USER': مستخدم
+'admin.search_ph': 'الاسم أو @اسم المستخدم أو البريد'
+'admin.unblock': 'إلغاء الحظر'
+'admin.unblocked': 'تم إلغاء حظر %name%.'
+'admin.user_saved': 'تم حفظ المستخدم.'
+'admin.username': 'اسم المستخدم'
+'admin.users': المستخدمون
+'admin.users_count': '{1} مستخدم واحد|{2} مستخدمان|[3,10] %count% مستخدمين|]10,Inf[ %count% مستخدمًا|{0} لا يوجد مستخدمون'
+'admin.you': أنت
+'avatar.add': 'إضافة صورة شخصية'
+'avatar.cancel': إلغاء
+'avatar.change': 'تغيير الصورة الشخصية'
+'avatar.choose': 'اختر صورة'
+'avatar.crop_hint': 'اسحب للتحريك · المنزلق أو عجلة الفأرة للتكبير'
+'avatar.error': 'اختر صورة JPG أو PNG أو WebP حتى 12 ميغابايت.'
+'avatar.help': 'JPG أو PNG أو WebP، بحد أقصى 12 ميغابايت. تظهر بجانب اسمك في كل مكان.'
+'avatar.other': 'صورة أخرى'
+'avatar.remove': 'إزالة الصورة الشخصية'
+'avatar.removed': 'تمت إزالة الصورة الشخصية.'
+'avatar.save': حفظ
+'avatar.saved': 'تم حفظ الصورة الشخصية.'
+'avatar.title': 'الصورة الشخصية'
+'avatar.zoom': تكبير
+'challenge.all': 'كل التحديات'
+'challenge.archive': 'أرشيف التحديات'
+'challenge.change': 'غيّر مشاركتك'
+'challenge.closed_closed': 'المشاركات مغلقة.'
+'challenge.closed_upcoming': 'تُفتح المشاركات عند بدء التحدي.'
+'challenge.empty': 'لا مشاركات بعد – كن الأول!'
+'challenge.entered': 'أنت مشارك الآن. بالتوفيق!'
+'challenge.entries': '{0} لا مشاركات بعد|{1} مشاركة واحدة|{2} مشاركتان|[3,10] %count% مشاركات|]10,Inf[ %count% مشاركة'
+'challenge.error.closed': 'التحدي غير نشط.'
+'challenge.error.photo': 'اختر إحدى صورك.'
+'challenge.error.public': 'يجب أن تكون الصورة عامة للمشاركة.'
+'challenge.from': 'من %d%'
+'challenge.goal': 'هدف الصورة'
+'challenge.h1': 'تحدٍّ واحد كل أسبوع.'
+'challenge.join': 'شارك في التحدي'
+'challenge.meta': 'موضوع وهدف تصوير كل أسبوع. شارك وشاهد كيف فسّره الآخرون.'
+'challenge.mine': مشاركاتك
+'challenge.next': 'التحدي التالي'
+'challenge.none_yet': 'لم تشارك في أي تحدٍّ بعد.'
+'challenge.pick': 'اختر إحدى صورك'
+'challenge.public_consent': 'أجعل هذه الصورة عامة لتظهر في التحدي.'
+'challenge.status.closed': منتهٍ
+'challenge.status.open': جارٍ
+'challenge.status.upcoming': قريبًا
+'challenge.sub': 'هدف واضح لجولتك التصويرية القادمة. اختياري، بلا تصنيفات معقدة: المهم هو التمرين.'
+'challenge.title': 'تحديات التصوير الأسبوعية'
+'challenge.title_one': 'تحدٍّ: %t%'
+'challenge.until': 'حتى %d%'
+'challenge.update': 'تحديث المشاركة'
+'challenge.upload_first': 'ارفع صورة أولًا:'
+'challenge.want': 'تريد المشاركة؟'
+'challenge.want_sub': 'أنشئ حسابًا مجانيًا، وارفع صورتك واحصل على رأي.'
+'challenge.weekly': 'تحدي الأسبوع'
+'chat.busy': 'المدرب يفكر…'
+'chat.error_length': 'يجب أن يكون سؤالك بين 3 و500 حرف.'
+'chat.label': 'سؤالك عن هذه الصورة'
+'chat.left': 'تبقّى %n% أسئلة'
+'chat.limit': 'لقد طرحت كل الأسئلة الـ%n% لهذه الصورة.'
+'chat.placeholder': 'مثلًا: ما سرعة الغالق التي كان عليّ استخدامها؟'
+'chat.send': اسأل
+'chat.sim_answer': 'إجابة تجريبية: مع مفتاح API يجيب المدرب عن سؤالك وهو ينظر إلى الصورة وإعدادات الكاميرا. حتى ذلك الحين، ركّز على خطوتك التالية أعلاه.'
+'chat.teaser': 'اطرح أسئلة متابعة عن صورتك: «كيف أتعامل مع هذا عكس الضوء؟» يعرف المدرب الصورة وإعدادات الكاميرا والتحليل.'
+'chat.title': 'اسأل المدرب'
+'chat.you': أنت
+'coach.all_ex': 'كل التمارين'
+'coach.analyses': التحليلات
+'coach.analyzing': 'المدرب ينظر إلى صورتك…'
+'coach.app_cta': 'ارفع وحلّل'
+'coach.app_h1': 'حلّل صورة جديدة'
+'coach.app_sub': 'معايير واضحة، وإعدادات كاميرتك الحقيقية، واقتراح قصّ على صورتك مباشرة – وتمرين يناسب مستواك.'
+'coach.ask_humans': 'تريد رأي أشخاص حقيقيين؟'
+'coach.ask_humans_sub': 'اطلب نقدًا من المجتمع.'
+'coach.b.exif.d': 'الغالق والفتحة وISO والبعد البؤري: يخبرك المدرب بالضبط لماذا الصورة مهتزة أو مشوشة – وأي إعداد تحتاجه في المرة القادمة.'
+'coach.b.exif.t': 'يقرأ إعدادات كاميرتك'
+'coach.b.explain.d': 'كل تقييم يأتي مع نقاط القوة ونصائح محددة عمّا يظهر في الصورة.'
+'coach.b.explain.t': 'قابل للتفسير'
+'coach.b.genre.d': 'البورتريه يُقيَّم بشكل مختلف عن المنظر الطبيعي أو صورة الشارع – بمعايير لكل نوع.'
+'coach.b.genre.t': 'يراعي النوع'
+'coach.b.memory.d': 'بعد بضع صور يلاحظ المدرب عاداتك المتكررة ويضع لك خطة أسبوعية.'
+'coach.b.memory.t': يتذكرك
+'coach.b.practice.d': 'كل تحليل يأتي مع تمرين. ترى تقدمك مع الوقت.'
+'coach.b.practice.t': 'ممارسة لا نظرية'
+'coach.b.series.d': 'ارفع رحلة كاملة: تُستبعد الصور المهتزة والمكررة، وتعود أفضل 5 بالترتيب.'
+'coach.b.series.t': 'يختار أفضل لقطاتك'
+'coach.b.verify.d': 'ارفع صورة تمرينك – وسيخبرك المدرب إن كنت قد نجحت فعلًا.'
+'coach.b.verify.t': 'يتحقق من تمارينك'
+'coach.b.visual.d': 'شبكة الأثلاث، والقصّ المقترح، وقبل/بعد على صورتك مباشرة.'
+'coach.b.visual.t': 'يُريك ولا يكتفي بالكلام'
+'coach.demo_mode': 'وضع تجريبي (بلا مفتاح API)'
+'coach.ex_done_undo': 'تم – تراجع'
+'coach.ex_mark_done': 'ضع علامة كمكتمل'
+'coach.example': مثال
+'coach.example_ex_d': 'عد إلى المكان نفسه والتقط نسخة عمودية مع عنصر في المقدمة.'
+'coach.example_ex_t': 'تمرين: قصّ مختلف'
+'coach.example_exif': '1/30 ثانية عند 85 مم باليد: هذا سبب الاهتزاز الطفيف. استخدم 1/125 ثانية على الأقل.'
+'coach.example_next': 'تحرّك خطوة إلى اليسار حتى لا تبدو الشجرة نابتة من خط الأفق.'
+'coach.failed': 'فشل التحليل. حاول مجددًا بعد قليل (لم يُحتسب).'
+'coach.feedback': 'رأي المدرب'
+'coach.feedback_demo': 'رأي تجريبي'
+'coach.h1': 'معلّم التصوير الخاص بك. على مدار الساعة.'
+'coach.history': السجل
+'coach.improve': للتحسين
+'coach.limit_cta': 'تم بلوغ الحد · رقِّ خطتك'
+'coach.limit_reached': 'استخدمت كل التحليلات الـ%limit% لهذا الشهر. انتقل إلى خطة أعلى للمتابعة.'
+'coach.meta': 'ارفع صورة واحصل على تحليل للتكوين والضوء والتأثير والتقنية – مع تمارين لنوع تصويرك.'
+'coach.next_step': 'خطوتك التالية'
+'coach.no_ex': 'لا تمارين مفتوحة. كل تحليل يقترح تمرينًا جديدًا.'
+'coach.no_history': 'لا تحليلات بعد. أولها على بُعد نقرة.'
+'coach.not_configured': 'لم يُعدّ مدرب الذكاء الاصطناعي بعد'
+'coach.open_ex': 'تمارين مفتوحة'
+'coach.page_title': 'مدرب التصوير بالذكاء الاصطناعي'
+'coach.remaining': '{0} لم يتبقَّ أي تحليل هذا الشهر|{1} تبقّى تحليل واحد هذا الشهر|{2} تبقّى تحليلان هذا الشهر|[3,10] تبقّت %count% تحليلات هذا الشهر|]10,Inf[ تبقّى %count% تحليلًا هذا الشهر'
+'coach.sim.balanced': 'التعريض متوازن جيدًا'
+'coach.sim.bright': 'المشهد ساطع جدًا'
+'coach.sim.contrasty': 'التباين يمنح الصورة طابعًا مميزًا'
+'coach.sim.crop': 'تجريبي: ينقل المنطقة الأغنى بالتفاصيل إلى خط ثلث.'
+'coach.sim.dark': 'المشهد يبدو داكنًا'
+'coach.sim.edit': 'تجريبي: يوازن السطوع والتباين المقيسين.'
+'coach.sim.ex_compo_d': 'الموضوع نفسه: على الأثلاث، في المنتصف، من الأسفل، قريب جدًا، مع إطار طبيعي. اختر الأفضل واشرح السبب.'
+'coach.sim.ex_compo_t': 'خمسة تأطيرات'
+'coach.sim.ex_light_d': 'صوّر موضوعًا واحدًا ثلاث مرات في اليوم: صباحًا وظهرًا وفي الساعة الذهبية. التأطير نفسه، ثم قارن.'
+'coach.sim.ex_light_t': 'مشهد واحد، ثلاثة أضواء'
+'coach.sim.ex_tech_d': 'صوّر باليد عند 1/15 و1/60 و1/250 ثانية. كبّر إلى 100% واعثر على أبطأ سرعة آمنة لك.'
+'coach.sim.ex_tech_t': 'الحدة تحت السيطرة'
+'coach.sim.flat': 'التباين منخفض نوعًا ما'
+'coach.sim.i_balanced': 'التعريض جيد: اعمل على التباين الموضعي لتوجيه العين.'
+'coach.sim.i_bright': 'مناطق ساطعة كثيرة: خفّض التعريض بمقدار 1/3–2/3 درجة للحفاظ على التفاصيل.'
+'coach.sim.i_contrast': 'تباين جيد: تأكد أن أكثر نقطة سطوعًا تقع على موضوعك.'
+'coach.sim.i_dark': 'الصورة داكنة عمومًا: جرّب +0.7 EV أو ارفع الظلال في التعديل.'
+'coach.sim.i_flat': 'التباين المنخفض يجعلها مسطحة: ابحث عن ضوء موجّه أو استخدم منحنى S خفيفًا.'
+'coach.sim.i_frame': 'بسّط الإطار: أزل عنصرًا عند الحافة لا يضيف شيئًا.'
+'coach.sim.s_exposure': 'تعريض صحيح عمومًا.'
+'coach.sim.s_sharp': 'تفاصيل وحدة جيدة.'
+'coach.sim.s_soft': 'طابع ناعم يناسب أجواء هادئة.'
+'coach.sim.s_tonal': 'اختيار لوني جريء ومميز.'
+'coach.sim.summary': 'تحليل تجريبي لصورة من نوع %genre%. %exposure% و%contrast%. أضف مفتاح API لتحصل على رأي في محتوى الصورة.'
+'coach.sim_note': 'تحليل تجريبي مبني على القياسات (التعريض، التباين، الحدة) وليس على محتوى الصورة. اضبط ANTHROPIC_API_KEY للحصول على رأي حقيقي من الذكاء الاصطناعي.'
+'coach.strengths': 'نقاط القوة'
+'coach.sub': 'رأي تفهمه فعلًا – مضبوط على نوع تصويرك ومستواك. ليس درجة، بل خطوتك التالية.'
+'coach.subjective': 'إرشادي وذاتي'
+'coach.thanks_rating': 'شكرًا على تقييمك!'
+'coach.transparency': الشفافية
+'coach.transparency_d': 'الجماليات ذاتية. لذلك يفحص المدرب كل صورة وفق المعايير الثابتة نفسها (نعم/لا) ويُريك أيها متحقق. تُحفظ إعدادات الكاميرا لك وللمدرب فقط، وموقع GPS أبدًا. لا تُستخدم صورك لتدريب نماذج الذكاء الاصطناعي.'
+'coach.try': 'جرّبه مع صورتك'
+'coach.unanalyzed': 'لم تُحلَّل بعد'
+'coach.useful': 'هل كان هذا الرأي مفيدًا؟'
+'coach.vs_avg': 'مقارنة بمتوسطك'
+'coach.your_ex': تمرينك
+'comments.add': 'اكتب تعليقًا'
+'comments.empty': 'لا تعليقات بعد. كن الأول!'
+'comments.enter_hint': 'Enter للإرسال · Shift+Enter لسطر جديد'
+'comments.login_to': للتعليق.
+'comments.placeholder': 'رأي بنّاء: ما الذي ينجح، وماذا كنت ستجرّب؟'
+'comments.placeholder_short': 'أضف تعليقًا…'
+'comments.post': نشر
+'comments.reply': رد
+'comments.reply_to': 'الرد على %name%…'
+'comments.sort': 'ترتيب التعليقات'
+'comments.sort_new': 'الأحدث أولًا'
+'comments.sort_old': 'الأقدم أولًا'
+'comments.title': التعليقات
+'comments.view_all': '{1} عرض تعليق واحد|]1,Inf[ عرض كل التعليقات (%count%)'
+'critique.ai_assisted': 'مع تلميحات الذكاء الاصطناعي'
+'critique.already_given': 'لقد انتقدت هذه الصورة من قبل.'
+'critique.already_open': 'يوجد بالفعل طلب مفتوح لهذه الصورة.'
+'critique.assist': '✨ دع الذكاء الاصطناعي يصوغه'
+'critique.assist_busy': 'جارٍ الكتابة…'
+'critique.assist_help': 'يحتفظ الذكاء الاصطناعي برأيك؛ يمكنك تعديل كل شيء.'
+'critique.assist_help_demo': 'وضع تجريبي: يرتّب ملاحظاتك في الحقول فقط.'
+'critique.assist_need_notes': 'اكتب بعض الملاحظات أولًا.'
+'critique.badge': 'يريد نقدًا'
+'critique.credit_each': 'رصيد لكل نقد'
+'critique.credits': '{0} لا أرصدة|{1} رصيد واحد|{2} رصيدان|[3,10] %count% أرصدة|]10,Inf[ %count% رصيدًا'
+'critique.credits_short': الأرصدة
+'critique.give': 'قدّم نقدًا'
+'critique.given_of': '%n%/%m% نقد'
+'critique.hint.edges': 'هل يوجد شيء عند الحافة يشتت الانتباه أو مقطوع بشكل غير موفق؟'
+'critique.hint.feeling': 'ما الشعور الذي تخلقه الصورة – وما الذي يسببه بالضبط؟'
+'critique.hint.light': 'من أين يأتي الضوء وماذا يُبرز؟'
+'critique.hint.subject': 'أين تقع عينك أولًا – وهل هذا هو الموضوع؟'
+'critique.hints_busy': 'المدرب ينظر…'
+'critique.hints_cta': 'عرض التلميحات'
+'critique.hints_help': 'يشير المدرب إلى مناطق تستحق التعليق. أنت من يكتب النقد – بكلماتك.'
+'critique.hints_title': 'إلامَ تنظر؟'
+'critique.hub_h1': 'قدّم نقدًا، احصل على نقد'
+'critique.hub_sub': 'كل نقد تقدمه يمنحك رصيدًا واحدًا. بـ%cost% أرصدة تحصل على نقدين لصورتك. النقد المفيد يحصل على مكافأة.'
+'critique.marked_helpful': 'وُسم كمفيد'
+'critique.min': '%n% حرفًا على الأقل إجمالًا.'
+'critique.my_requests': طلباتي
+'critique.need_more': 'تحتاج %n% أرصدة إضافية – قدّم نقدًا أولًا.'
+'critique.no_credits': 'الأرصدة غير كافية. قدّم نقدًا أولًا.'
+'critique.not_available': 'هذا الطلب لم يعد مفتوحًا.'
+'critique.notes': 'ملاحظاتك (النقاط تكفي)'
+'critique.notes_ph': 'مثلًا: ألوان قوية، أفق مائل، الشخص على اليسار يشتت…'
+'critique.on': على
+'critique.on_photo': النقد
+'critique.question': 'سؤالك للمجتمع'
+'critique.question_from': '%name% يسأل:'
+'critique.question_ph': 'مثلًا: هل السماء ساطعة جدًا؟ هل كنت ستقص أضيق؟'
+'critique.queue_empty': 'لا أحد ينتظر الآن. عد لاحقًا!'
+'critique.queue_sub': 'قدّم نقدًا، واكسب رصيدًا.'
+'critique.queue_title': 'هذه الصور بانتظارك'
+'critique.rated': 'تم التقييم'
+'critique.received': 'النقد الموجّه إليك'
+'critique.received_empty': 'لا نقد بعد. اطلبه – أو قدّم نقدًا أولًا!'
+'critique.request_btn': 'اطلب · %cost% أرصدة'
+'critique.request_short': 'اطلب نقدًا'
+'critique.request_title': 'اطلب نقدًا لصورة'
+'critique.requested': 'أُرسل الطلب! صورتك الآن في قائمة الانتظار.'
+'critique.send': 'أرسل النقد · +1 رصيد'
+'critique.sim.try': 'جرّب قصًّا أضيق.'
+'critique.sim.works': 'الموضوع واضح للقراءة.'
+'critique.status.DONE': مكتمل
+'critique.status.OPEN': مفتوح
+'critique.step.earn.d': '+1 لكل نقد، و+1 مكافأة عند وسمه كمفيد.'
+'critique.step.earn.t': 'اكسب أرصدة'
+'critique.step.give.d': 'اختر صورة من القائمة؛ يساعدك الذكاء الاصطناعي على الصياغة.'
+'critique.step.give.t': 'قدّم نقدًا'
+'critique.step.receive.d': 'مقابل %cost% أرصدة ينظر شخصان بعناية إلى صورتك.'
+'critique.step.receive.t': 'احصل على نقد'
+'critique.thanks': 'شكرًا! +1 رصيد لك.'
+'critique.too_short': 'أضف مزيدًا من التفاصيل: املأ الحقلين.'
+'critique.try': 'ما كنت سأجرّبه'
+'critique.waiting': 'بانتظار أول نقد.'
+'critique.was_helpful': 'هل كان هذا مفيدًا؟'
+'critique.which_photo': 'أي صورة؟'
+'critique.works': 'ما الذي ينجح'
+'critique.write_sub': 'كن محددًا ولطيفًا. تحدث عن الصورة، لا عن الشخص.'
+'critique.write_title': 'اكتب نقدًا'
+'email.cta.challenge': 'افتح التحدي'
+'email.cta.comment': 'عرض التعليق'
+'email.cta.critique': 'عرض النقد'
+'email.cta.friend_request': 'قبول أو رفض'
+'email.cta.photo': 'عرض الصورة'
+'email.cta.profile': 'عرض الملف الشخصي'
+'email.cta.request': 'عرض الطلب'
+'email.hi': 'مرحبًا %name%،'
+'email.settings': الإعدادات
+'email.unsubscribe': 'إلغاء الاشتراك'
+'email.why': 'تصلك هذه الرسالة لأنك فعّلت إشعارات البريد الإلكتروني في fotoshare.'
+'empty.photos': 'لا صور بعد.'
+'error.404': 'هذه الصفحة خارج التركيز.'
+'error.home': 'العودة إلى الرئيسية'
+'error.photo_not_found': 'لم يُعثر على الصورة.'
+'exif.bias': 'استخدمت تعويض تعريض %ev% – عن قصد؟ يأخذه المدرب في الحسبان.'
+'exif.diffraction': '%f%: الحيود يُضعف حدة الصورة. عادةً ما تكون f/8–f/11 أكثر حدة.'
+'exif.dof_open': '%f% فتحة واسعة للمناظر/العمارة: لن تكون المقدمة والخلفية حادتين معًا. جرّب f/8–f/11.'
+'exif.iso_high': 'ISO %iso% مرتفع جدًا: تشويش كبير وتفاصيل أقل. ابحث عن ضوء أكثر، أو ثبّت الكاميرا وخفّض ISO.'
+'exif.iso_mid': 'ISO %iso%: يصبح التشويش مرئيًا. افتح الفتحة أو استخدم غالقًا أبطأ إن كان الموضوع ثابتًا.'
+'exif.missing': 'لا توجد إعدادات كاميرا في الملف (مثل لقطة شاشة أو تصدير معدّل). ارفع ملف JPEG الأصلي وسيفحص المدرب الغالق والفتحة وISO أيضًا.'
+'exif.motion': '%shutter% لن تجمّد حركة المارة بشكل موثوق. في الشارع استخدم 1/250 ثانية أو أسرع.'
+'exif.ok': '%line%: الإعدادات تناسب المشهد.'
+'exif.portrait_dof': '%f%: تبقى الخلفية حادة وتنافس الوجه. افتح الفتحة (f/2.8 أو أوسع).'
+'exif.portrait_wide': '%focal% مم يشوّه الوجوه عن قرب. 50–85 مم أكثر إطراءً للبورتريه.'
+'exif.shake': '%shutter% عند %focal% مم باليد بطيئة جدًا: خطر الاهتزاز. استخدم %safe% على الأقل أو ثبّت الكاميرا.'
+'exif.title': 'إعدادات الكاميرا'
+'exif.tripod': '%shutter% ليلًا: من دون حامل ثلاثي تهتز الصورة غالبًا. مع الحامل هذا هو الاختيار الصحيح.'
+'explore.all': الكل
+'explore.categories': الفئات
+'explore.empty': 'لم يُعثر على شيء. جرّب مرشحًا آخر.'
+'explore.meta': 'صور من مجتمع Fotoshare: مناظر طبيعية، شارع، بورتريه، عمارة والمزيد.'
+'explore.new': جديد
+'explore.title': استكشف
+'explore.top': الأفضل
+'faq.cancel.a': 'نعم، بلا مدة دنيا. مهلة الإلغاء 15 يومًا قبل نهاية فترة الفوترة (شهر أو ربع سنة أو سنة). إذا ألغيت بعد ذلك يستمر الاشتراك فترة إضافية. ويبقى فعّالًا حتى نهايته.'
+'faq.cancel.q': 'هل يمكنني إلغاء الاشتراك؟'
+'faq.credits.a': 'كل نقد تقدمه يمنحك رصيدًا؛ الطلب يكلّف %cost% أرصدة ويمنحك نقدين. يبدأ الأعضاء الجدد برصيدين.'
+'faq.credits.q': 'كيف تعمل أرصدة النقد؟'
+'faq.delete.a': 'نعم، في أي وقت من الإعدادات – نهائيًا، مع كل الصور والبيانات. يمكنك تصدير كل شيء بصيغة JSON أولًا.'
+'faq.delete.q': 'هل يمكنني حذف حسابي؟'
+'faq.private.a': 'تقرر لكل صورة: في الخلاصة أو خاصة. الصور الخاصة لا يراها أحد غيرك.'
+'faq.private.q': 'من يرى صوري؟'
+'faq.scores.a': 'يجيب المدرب عن المعايير الثابتة نفسها بنعم أو لا لكل صورة (مثلًا «هل الأفق مستقيم؟»). ومنها نحسب المستوى – لذلك هو شفاف وثابت، رغم أن الجماليات تبقى ذاتية.'
+'faq.scores.q': 'ما مدى موثوقية التقييم؟'
+'faq.training.a': 'لا. تُرسل الصور إلى النموذج فقط لإعداد تحليلك. نزيل بيانات EXIF، بما فيها GPS، عند الرفع.'
+'faq.training.q': 'هل تُستخدم صوري لتدريب الذكاء الاصطناعي؟'
+'features.academy.d': 'دروس قصيرة عن التكوين والضوء والتقنية، مع مهمة لتجربتها في كل درس.'
+'features.academy.t': الأكاديمية
+'features.challenges.d': 'موضوع جديد كل أسبوع. قدّم صورة وشاهد كيف تناول الآخرون الموضوع.'
+'features.challenges.t': التحديات
+'features.chat.d': 'اطرح على المدرب أسئلة عن التحليل، مثل كيف تستفيد أكثر من ضوء معيّن.'
+'features.chat.t': 'أسئلة المتابعة'
+'features.coach.d': 'تحليل لصورتك من حيث التكوين والضوء والتأثير والتقنية، مع نقاط القوة وخطوة تالية واقتراحات للقصّ والتعديل. Free: %free% تحليلات شهريًا، Prime: %pro%.'
+'features.coach.t': 'مدرب الذكاء الاصطناعي'
+'features.critique.d': 'اطلب من المجتمع رأيًا معمّقًا في صورة. كتابة النقد بنفسك تمنحك أرصدة لطلباتك.'
+'features.critique.t': النقد
+'features.data.d': 'نزّل كل بياناتك كملف في أي وقت أو احذف حسابك بالكامل – كلاهما من الإعدادات.'
+'features.data.t': بياناتك
+'features.exercises.d': 'كل تحليل يتحول إلى تمارين محددة. تجدها في «صوري» وتضع عليها علامة عند الانتهاء.'
+'features.exercises.t': التمارين
+'features.explore.d': 'كل الصور العامة في المجتمع، مصفّاة حسب النوع ومرتبة حسب «جديد» أو «الأفضل».'
+'features.explore.t': استكشف
+'features.feed.d': 'صفحتك الرئيسية بثلاث طرق عرض: «لك» بصور من أنواعك المفضلة، و«متابَعون» بصور من تتابعهم، و«ترحيب» بصور جديدة لم تتلقَّ أي رأي بعد.'
+'features.feed.t': الخلاصة
+'features.follow.d': 'تابع المصورين الذين تعجبك أعمالهم. ستظهر صورهم الجديدة في «متابَعون»، وسيصلهم إشعار.'
+'features.follow.t': المتابعة
+'features.friends.d': 'الصداقة تتطلب موافقة الطرفين. أدر الطلبات المعلقة والمقبولة والمرفوضة في «الأصدقاء».'
+'features.friends.t': الأصدقاء
+'features.help': 'المساعدة والميزات'
+'features.licenses.d': 'حدد الترخيص لكل صورة. من يريد استخدام صورة يرسل لك طلبًا، تجيب عنه من إدارة الصورة.'
+'features.licenses.t': 'التراخيص والطلبات'
+'features.light.d': 'تكسب الضوء ✦ بالمشاركة الحقيقية: المهام اليومية والسلاسل والتعليقات المفيدة. كل 50 ✦ تتحول تلقائيًا إلى صورة إضافية فوق حدك الأسبوعي، صالحة 30 يومًا.'
+'features.light.t': الضوء
+'features.look.d': 'يتحدث Fotoshare الألمانية والإنجليزية والفرنسية والإسبانية والإيطالية والهولندية والبولندية والبرتغالية والعربية، مع مظهر فاتح أو داكن.'
+'features.look.t': 'اللغة والمظهر'
+'features.mail.d': 'إن رغبت، تصلك الإشعارات بالبريد بلغتك. ألغِ الاشتراك بنقرة من أي رسالة أو من الإعدادات.'
+'features.mail.t': 'البريد الإلكتروني'
+'features.map.d': 'صور على خريطة لتكتشف أماكن جميلة. يقرر المؤلفون إن كان المكان يظهر بدقة أو تقريبيًا فقط (حتى ~1 كم).'
+'features.map.t': 'خريطة أماكن التصوير'
+'features.memory.d': 'يلاحظ المدرب ما يتكرر في صورك ويضع خطة لأسبوعك.'
+'features.memory.t': 'ذاكرة المدرب والخطة الأسبوعية'
+'features.messages.d': 'راسل أصدقاءك ومن تتابعهم ومتابعيك. تفتح الطائرة الورقية في الأعلى الماسنجر؛ يمكنك تعديل رسائلك وحذفها.'
+'features.messages.t': الرسائل
+'features.meta': 'ما يمكنك فعله في Fotoshare: المشاركة، والتعلّم، والمجتمع، وأدوات المحترفين، وحسابك – بشرح بسيط.'
+'features.notifications.d': 'يعرض الجرس التفاعلات والتعليقات والمتابعين الجدد وطلبات الصداقة والصور الجديدة من شبكتك – مباشرة دون إعادة تحميل.'
+'features.notifications.t': الإشعارات
+'features.open': فتح
+'features.places.d': 'لكل صورة اختر: إظهار المكان بدقة، أو تقريبيًا، أو عدم إظهاره. تُقرَّب الأماكن التقريبية قبل حفظها.'
+'features.places.t': 'حماية الأماكن'
+'features.plan.d': 'تفتح Plus وPro صورًا أكثر أسبوعيًا، وتحليلات أكثر، وأسئلة للمدرب، وسلاسل ومحافظ أكبر، واقتراح الصور والتصويت؛ وتضيف Prime ذاكرة المدرب وفحص التمارين. يُعرف أعضاء Prime بحلقة ملونة حول صورتهم الشخصية.'
+'features.plan.t': الاشتراك
+'features.portfolio.d': 'صفحة خاصة بك للعملاء مع صور مختارة وتخطيط وعنوان وموقع ووسيلة تواصل. Plus: %plus% صورة، Prime: %pro%.'
+'features.portfolio.t': المحفظة
+'features.post.d': 'ارفع JPEG أو PNG أو WebP واختر النوع والظهور (عامة أو خاصة). تُقرأ بيانات EXIF؛ وGPS فقط إن أردت إظهار المكان.'
+'features.post.t': 'نشر الصور'
+'features.pro_tag': Prime
+'features.profile.d': 'الاسم والنبذة والمستوى والأنواع المفضلة في الإعدادات. تختار بنفسك قصّ صورتك الشخصية.'
+'features.profile.t': 'الملف والصورة'
+'features.react.d': 'نقرتان لـ ❤️، وضغطة مطولة لتفاعلات أكثر. للتعليقات ردود، والرأي الصادق والمحدد يمنحك الضوء.'
+'features.react.t': 'التفاعلات والتعليقات'
+'features.report.d': 'يمكنك الإبلاغ عن الصور والتعليقات المخالفة للقواعد. يراجع الفريق كل بلاغ.'
+'features.report.t': الإبلاغ
+'features.save.d': 'الإشارة المرجعية تحفظ الصور لوقت لاحق. تجدها في «المحفوظة» في قائمة صورتك الشخصية.'
+'features.save.t': الحفظ
+'features.search.d': 'يجد حقل البحث في الأعلى الأشخاص والصور من أي صفحة – أثناء الكتابة. اضغط Enter لرؤية كل النتائج.'
+'features.search.t': البحث
+'features.series.d': 'ارفع سلسلة كاملة وسيختار المدرب أقوى اللقطات ويشرح السبب. انقل أفضلها مباشرة إلى ملفك. بدءًا من Plus.'
+'features.series.t': 'فرز السلاسل'
+'features.sub': 'كل ما يقدّمه Fotoshare – بشرح موجز وعلى بُعد نقرة.'
+'features.tab.account': 'الحساب والبيانات'
+'features.tab.community': المجتمع
+'features.tab.learn': التعلّم
+'features.tab.pro': للمحترفين
+'features.tab.share': 'شارك واكتشف'
+'features.title': 'كل الميزات'
+'features.translate.d': 'تُترجم العناوين والأوصاف والتعليقات المكتوبة بلغات أخرى إلى لغتك بنقرة. بدءًا من Plus.'
+'features.translate.t': الترجمة
+'features.verify.d': 'ارفع صورة التمرين وسيتحقق المدرب إن كنت قد طبّقته فعلًا.'
+'features.verify.t': 'فحص التمارين'
+'features.voting.d': 'اقترح أفضل صورك كمرشحة. يصوّت أعضاء Plus وPro، ويُظهر الترتيب الصور الأكثر شعبية.'
+'features.voting.t': التصويت
+'features.watermark.d': 'إن أردت، يرى الآخرون صورك بعلامة مائية تحمل اسمك. أنت ترى الأصل دائمًا.'
+'features.watermark.t': 'العلامة المائية'
+'features.welcome.d': 'صور جديدة بلا أي تفاعل بعد. أول تعليق صادق يساعد الآخرين ويمنحك الضوء.'
+'features.welcome.t': ترحيب
+'features.wrapped.d': 'شهرك بالأرقام: الصور والتقدم وأبرز اللحظات – مع رابط للمشاركة.'
+'features.wrapped.t': 'ملخص الشهر'
+'feed.algo_note': '«لك» يمزج الصور الحديثة والتفاعلات وأنواعك المفضلة ومن تتابعهم. بلا إعلانات.'
+'feed.end': 'لقد اطّلعت على كل شيء'
+'feed.exercise': تمرينك
+'feed.exercise_go': عرض
+'feed.following': متابَعون
+'feed.following_empty': 'لا تتابع أحدًا بعد'
+'feed.following_empty_sub': 'تابع بعض الأشخاص – وستظهر صورهم الجديدة هنا.'
+'feed.foryou': لك
+'feed.loading': 'جارٍ التحميل…'
+'feed.suggestions': 'مقترحات لك'
+'feed.welcome': 'مرحبًا %name%! 👋'
+'feed.welcome_cta': 'انشر صورتك الأولى'
+'feed.welcome_sub': 'انشر صورتك الأولى: ستحصل فورًا على رأي مدرب الذكاء الاصطناعي ورصيدين لطلب النقد من المجتمع.'
+'flash.account_deleted': 'تم حذف حسابك وكل بياناتك.'
+'flash.comment_length': 'يجب أن يكون التعليق بين 2 و1000 حرف.'
+'flash.email_invalid': 'عنوان بريد إلكتروني غير صالح.'
+'flash.photo_deleted': 'تم حذف الصورة.'
+'flash.profile_saved': 'تم حفظ الملف الشخصي.'
+'flash.report_ok': 'شكرًا، أُرسل بلاغك إلى الإشراف.'
+'flash.report_reason': 'اختر سببًا.'
+'flash.waitlist_ok': 'شكرًا! سنبقيك على اطلاع.'
+'flash.wrong_password': 'كلمة المرور خاطئة.'
+'follow.follow': متابعة
+'follow.following': تتابعه
+'footer.ai_note': 'تقييمات الذكاء الاصطناعي ذاتية وإرشادية فقط.'
+'footer.claim': 'مجتمع التصوير لمن يريد أن يتحسّن. أشخاص حقيقيون، ومعهم مدرب ذكاء اصطناعي.'
+'footer.learn': تعلّم
+'footer.legal': قانوني
+'footer.product': المنتج
+'friends.accept': قبول
+'friends.accepted': 'أنتما صديقان الآن.'
+'friends.add': 'إضافة صديق'
+'friends.are_friends': أصدقاء
+'friends.cancel': سحب
+'friends.cancelled': 'تم سحب الطلب.'
+'friends.decline': رفض
+'friends.declined': 'تم رفض الطلب.'
+'friends.empty_friends': 'لا أصدقاء بعد. أرسل طلب صداقة لشخص من ملفه الشخصي.'
+'friends.empty_received': 'لم تتلقَّ أي طلبات صداقة بعد.'
+'friends.empty_sent': 'لم ترسل أي طلبات صداقة بعد.'
+'friends.error.exists': 'يوجد طلب بالفعل، أو أنكما صديقان.'
+'friends.error.invalid': 'هذا الطلب لم يعد صالحًا.'
+'friends.pending_sent': 'أُرسل الطلب'
+'friends.remove': 'إزالة الصديق'
+'friends.removed': 'لم تعد صديقًا لـ%name%.'
+'friends.sent_ok': 'أُرسل طلب صداقة إلى %name%.'
+'friends.since': 'أصدقاء منذ %d%'
+'friends.status.ACCEPTED': مقبول
+'friends.status.DECLINED': مرفوض
+'friends.status.PENDING': معلّق
+'friends.sub': 'تصبحان صديقين فقط عندما يوافق الطرفان. المتابعة لا تحتاج إذنًا.'
+'friends.tab.friends': الأصدقاء
+'friends.tab.received': المستلمة
+'friends.tab.sent': المرسلة
+'friends.title': الأصدقاء
+'friends.vs_follow': 'المتابعة: ترى صور شخص في خلاصتك دون موافقة. الأصدقاء: علاقة متبادلة، فقط بعد قبول الطلب.'
+'genre.landscape': 'مناظر طبيعية'
+'genre.nature': 'الطبيعة والماكرو'
+'genre.animals': الحيوانات
+'genre.people': الأشخاص
+'genre.nude': 'العري والإيروتيكية'
+'genre.street': الشارع
+'genre.reportage': الريبورتاج
+'genre.architecture': العمارة
+'genre.technique': 'التقنية والنقل'
+'genre.still-life': 'الطبيعة الصامتة والطعام'
+'genre.sport': الرياضة
+'genre.events': المناسبات
+'genre.travel': السفر
+'genre.night': الليل
+'genre.black-and-white': 'أبيض وأسود'
+'genre.creative': 'الإبداع والتجريد'
+'genre.ki': 'الذكاء الاصطناعي'
+'grade.advanced': قوي
+'grade.base': أساسي
+'grade.good': جيد
+'home.cta': 'ابدأ مجانًا'
+'home.cta2': 'تصفّح الخلاصة'
+'home.eyebrow': 'مجتمع تصوير · عصر الذكاء الاصطناعي · نسخة تجريبية'
+'home.f.coach.d': 'معايير واضحة بدل الحدس، وإعدادات كاميرتك الحقيقية، وقصّ على صورتك مباشرة – ومدرب يتذكر عاداتك.'
+'home.f.coach.t': 'مدرب ذكاء اصطناعي في ثوانٍ'
+'home.f.critique.d': 'قدّم نقدين، واحصل على واحد. يساعدك الذكاء الاصطناعي على الكتابة بوضوح ولطف – ليكون كل رأي مفيدًا.'
+'home.f.critique.t': 'نقد مقابل نقد'
+'home.f.feed.d': 'تابع المصورين، وتفاعل بأكثر من إعجاب، واكتشف لقطات بأسلوبك. بلا خوارزمية سرية: نُظهر لك لماذا ترى ما تراه.'
+'home.f.feed.t': 'خلاصة تجعلك أفضل'
+'home.final': 'مستعد للقطتك التالية؟'
+'home.final_sub': 'مجاني، بلا إعلانات، وبلغتك.'
+'home.float_coach': 'المدرب · التأثير'
+'home.float_tip': 'اقترب – المقدمة هي ما يحمل الصورة.'
+'home.h1a': 'صور حقيقية.'
+'home.h1b': 'آراء حقيقية.'
+'home.live': 'الأكثر رواجًا الآن'
+'home.note': '%n% تحليلات مجانية شهريًا · بلا بطاقة ائتمان'
+'home.people': 'أشخاص يستحقون المتابعة'
+'home.see_all': 'استكشف الكل'
+'home.sub': 'انشر صورك، واحصل على تفاعلات ونقد صادق من أشخاص يصوّرون مثلك – ومعهم مدرب ذكاء اصطناعي يخبرك بما تجرّبه بعد ذلك.'
+'home.waitlist': 'احصل على التحديثات'
+'home.waitlist_ph': you@email.com
+'issue.centered': 'الموضوع دائمًا في المنتصف'
+'issue.centered.drill_d': 'صوّر الموضوع نفسه على كل نقطة من نقاط تقاطع الأثلاث الأربع. ارفع النسخة التي تقول فيها المساحة الفارغة أكثر.'
+'issue.centered.drill_t': 'بعيدًا عن المنتصف'
+'issue.centered.fix': 'ضع الموضوع على خط ثلث واترك مساحة في الاتجاه الذي ينظر إليه.'
+'issue.clutter': 'خلفية مزدحمة'
+'issue.clutter.drill_d': 'صوّر موضوعًا واحدًا أمام ثلاث خلفيات: جدار، السماء، مساحة مفتوحة. تحرّك أنت، لا الموضوع.'
+'issue.clutter.drill_t': 'خلفية نظيفة'
+'issue.clutter.fix': 'غيّر موقعك حتى تظهر منطقة هادئة خلف الموضوع.'
+'issue.color_cast': 'انحراف لوني'
+'issue.color_cast.drill_d': 'صوّر المشهد نفسه بتوازن أبيض تلقائي ونهاري وظل وتنغستن. ارفع النسخة ذات الألوان الأكثر طبيعية.'
+'issue.color_cast.drill_t': 'توازن أبيض يدوي'
+'issue.color_cast.fix': 'اضبط توازن الأبيض حسب الضوء بدل الوضع التلقائي.'
+'issue.edges': 'حواف مشتِّتة'
+'issue.edges.drill_d': 'قبل كل لقطة، امسح الحافة مرة واحدة. التقط 10 صور دون شيء مقطوع بشكل سيئ أو مشتِّت عند الحدود.'
+'issue.edges.drill_t': 'فحص الحواف'
+'issue.edges.fix': 'قبل التصوير، مرّر عينك حول حافة الإطار وأزل ما لا يضيف شيئًا.'
+'issue.flat_light': 'ضوء مسطّح'
+'issue.flat_light.drill_d': 'الموضوع نفسه عند 9 صباحًا و1 ظهرًا و6 مساءً. ارفع اللقطة التي ينحته فيها الضوء الجانبي.'
+'issue.flat_light.drill_t': 'ضوء من الجانب'
+'issue.flat_light.fix': 'صوّر عندما يأتي الضوء من الجانب – في الصباح الباكر أو آخر العصر.'
+'issue.focus': 'تركيز خاطئ'
+'issue.focus.drill_d': 'اضبط التركيز التلقائي على نقطة واحدة. 10 لقطات بأوسع فتحة مع التركيز تمامًا على التفصيل الأهم. افحص عند تكبير 100%.'
+'issue.focus.drill_t': 'نقطة واحدة، عين واحدة'
+'issue.focus.fix': 'استخدم نقطة تركيز واحدة وضعها على الموضوع تمامًا (في البورتريه: العين الأقرب).'
+'issue.highlights': 'إضاءات محترقة'
+'issue.highlights.drill_d': 'فعّل تحذير الإضاءات العالية. صوّر مشهدًا ساطعًا عند 0 و−2/3 و−1 1/3 EV وارفع اللقطة الخالية من المناطق الوامضة.'
+'issue.highlights.drill_t': 'احمِ الإضاءات العالية'
+'issue.highlights.fix': 'اضبط التعريض على أسطع منطقة: −2/3 EV وارفع الظلال لاحقًا.'
+'issue.horizon': 'أفق مائل'
+'issue.horizon.drill_d': 'فعّل الشبكة وميزان التسوية. 10 لقطات بأفق أو جدران مبانٍ – كلها مستقيمة، بلا تعديل.'
+'issue.horizon.drill_t': 'خطوط مستقيمة'
+'issue.horizon.fix': 'فعّل شبكة محدد المنظر وسوِّ الأفق قبل التصوير.'
+'issue.no_subject': 'لا موضوع واضح'
+'issue.no_subject.drill_d': 'اختر موضوعًا واحدًا والتقط 10 إطارات يملأ فيها ثلث الإطار على الأقل كل مرة. ارفع الأقوى.'
+'issue.no_subject.drill_t': 'موضوع واحد، عشرة إطارات'
+'issue.no_subject.fix': 'حدّد ما هو الموضوع قبل التصوير، واقترب حتى يملك الإطار.'
+'issue.noise': 'تشويش كبير'
+'issue.noise.drill_d': 'في الإضاءة المنخفضة: افتح الفتحة بالكامل، وثبّت الكاميرا، وأبقِ ISO منخفضًا قدر الإمكان. قارن بلقطة بـ ISO تلقائي.'
+'issue.noise.drill_t': 'ISO أقل'
+'issue.noise.fix': 'خفّض ISO: ابحث عن ضوء أكثر، أو افتح الفتحة، أو استخدم حاملًا ثلاثيًا.'
+'issue.shadows': 'ظلال مطموسة'
+'issue.shadows.drill_d': 'ابحث عن مشهد عالي التباين. صوّر بتدرّج من +1/3 إلى +1 EV وتأكد أن المدرج التكراري غير مقطوع من اليسار.'
+'issue.shadows.drill_t': 'تفاصيل في الظلام'
+'issue.shadows.fix': 'أضف +2/3 EV أو ابحث عن موقع يصل فيه الضوء إلى الموضوع.'
+'issue.shake': 'اهتزاز الكاميرا'
+'issue.shake.drill_d': 'باليد: الموضوع نفسه عند 1/15 و1/60 و1/250 ثانية. اعثر على أبطأ سرعة آمنة لك عند 100% وارفع الأكثر حدة.'
+'issue.shake.drill_t': 'سرعة الغالق الآمنة لك'
+'issue.shake.fix': 'اجعل الغالق أسرع من 1/البعد البؤري، أو ثبّت الكاميرا.'
+'kpi.activation': التفعيل
+'kpi.activation_sub': '%n% مع تحليل واحد على الأقل'
+'kpi.chat': 'أسئلة المدرب'
+'kpi.chat_sub': 'أشخاص طرحوا أسئلة متابعة'
+'kpi.conversion': 'Free ← مدفوع'
+'kpi.conversion_sub': '%n% مستخدمين مدفوعين'
+'kpi.cost': 'تكلفة الذكاء الاصطناعي لكل تحليل'
+'kpi.cost_sub': 'التحليلات الحقيقية فقط'
+'kpi.critiques': 'نقد المجتمع'
+'kpi.critiques_sub': '%n% متابعات'
+'kpi.d30': 'العودة بعد 30 يومًا'
+'kpi.d7': 'العودة بعد 7 أيام'
+'kpi.exercises': 'تمارين مكتملة'
+'kpi.exercises_sub': '%n% تحليلات إجمالًا'
+'kpi.exif': 'صور ببيانات الكاميرا'
+'kpi.exif_sub': '%n% صور'
+'kpi.helpful': 'آراء مفيدة'
+'kpi.helpful_sub': '%n% تقييمات'
+'kpi.light_active': 'نشطون اليوم'
+'kpi.light_active_sub': 'متوسط السلسلة %s% أيام · %m% مهام منجزة'
+'kpi.note': 'هامش الربح الإجمالي ومعدل الإلغاء يحتاجان بيانات فوترة حقيقية من Stripe.'
+'kpi.plans': 'الخطط الأسبوعية'
+'kpi.plans_sub': 'أشخاص لديهم خطة · %n% Prime'
+'kpi.ratio_sub': '%a%/%b% مستخدمين'
+'kpi.series': 'مستخدمو السلاسل'
+'kpi.series_sub': 'فُرزت لهم سلسلة'
+'kpi.title': 'المؤشرات الرئيسية'
+'kpi.users': 'المستخدمون المسجلون'
+'kpi.users_sub': '%n% في قائمة الانتظار'
+'kpi.verified': 'تمارين ناجحة'
+'kpi.verified_sub': 'من أصل %n% مفحوصة'
+'kpi.vote_blocked': 'أرادوا التصويت (Free)'
+'kpi.vote_blocked_sub': 'مستخدمو Free الذين نقروا «صوّت مع Plus»'
+'kpi.votes': الأصوات
+'kpi.votes_sub': '%c% مرشحة · %v% مصوّتين'
+'kpi.wau': 'النشطون (7 أيام)'
+'kpi.wau_sub': WAU
+'kpi.welcomed': 'صور تلقت ردًا خلال 24 ساعة'
+'kpi.welcomed_sub': 'آخر 7 أيام · %n% إبرازات'
+'kpi.wrapped': 'مشاهدات ملخص الشهر'
+'kpi.wrapped_sub': 'تشمل الروابط المشتركة'
+'legal.draft': 'مسودة للنسخة التجريبية – تُراجَع قانونيًا قبل الإطلاق العام.'
+'legal.imprint.h_contact': التواصل
+'legal.imprint.h_provider': 'معلومات وفقًا للمادة 5 من DDG (ألمانيا)'
+'legal.imprint.h_responsible': 'المسؤول عن المحتوى'
+'legal.imprint.title': 'بيانات الناشر'
+'legal.privacy.ai.h': 'كيف نستخدم الذكاء الاصطناعي'
+'legal.privacy.ai.p': 'للتحليلات والمساعدة في النقد والترجمات نرسل صورة مصغّرة أو النص عبر API إلى مزوّد ذكاء اصطناعي (Anthropic). لا يُستخدم المحتوى لتدريب النماذج.'
+'legal.privacy.data.h': 'ما البيانات التي نعالجها'
+'legal.privacy.data.p': 'بيانات الحساب (الاسم، اسم المستخدم، البريد، كلمة المرور المشفّرة، التفضيلات)، وصورك مع العنوان والوصف (نزيل بيانات EXIF بما فيها GPS عند الرفع)، والتحليلات والتعليقات والتفاعلات والنقد والمتابعات وأحداث استخدام مستعارة لتحسين المنتج. الخطوط والسكربتات مستضافة لدينا؛ لا توجد أدوات تتبع إعلانية.'
+'legal.privacy.rights.h': حقوقك
+'legal.privacy.rights.p': 'يمكنك من الإعدادات تصدير كل بياناتك بصيغة JSON وحذف حسابك نهائيًا (اللائحة العامة لحماية البيانات، المواد 15–20). للطلبات الأخرى تواصل مع المسؤول المذكور في بيانات الناشر.'
+'legal.privacy.title': الخصوصية
+'legal.privacy.visibility.h': الظهور
+'legal.privacy.visibility.p': 'تقرر لكل صورة إن كانت تظهر في الخلاصة أو تبقى خاصة. طلب النقد يجعل الصورة عامة.'
+'legal.terms.ai.h': 'تقييمات الذكاء الاصطناعي'
+'legal.terms.ai.p': 'التحليلات والترجمات تُنشأ تلقائيًا، وهي إرشادية وقد تحتوي أخطاء. ليست حكمًا على القيمة الفنية للعمل.'
+'legal.terms.authentic.h': 'تصوير حقيقي'
+'legal.terms.authentic.p': 'Fotoshare مخصص للصور الملتقطة بكاميرا. الصور المولّدة بالكامل بالذكاء الاصطناعي غير مسموحة؛ يُرجى ذكر التعديلات الكبيرة في الوصف.'
+'legal.terms.feedback.h': 'رأي بنّاء'
+'legal.terms.feedback.p': 'علّق على الصورة لا على الشخص. لا رسائل مزعجة ولا إهانات ولا تحرش ولا محتوى صريح. احترم الأشخاص الظاهرين في الصور.'
+'legal.terms.moderation.h': الإشراف
+'legal.terms.moderation.p': 'يمكن الإبلاغ عن كل محتوى. يمكن للمشرفين إخفاء المحتوى وتعليق الحسابات المخالفة لهذه القواعد.'
+'legal.terms.own.h': 'صورك تبقى ملكك'
+'legal.terms.own.p': 'ارفع فقط صورًا التقطتها بنفسك وتملك حقوقها. تمنحنا ترخيصًا محدودًا لعرضها وفق إعداد الظهور الخاص بك ولإعداد التحليلات التي تطلبها.'
+'legal.terms.title': الشروط
+'lens.both': كلاهما
+'lens.crop': القصّ
+'lens.edit': التعديل
+'lens.edit_values': 'التعريض %ev% EV، التباين %c%، التشبع %s%'
+'lens.grid': الأثلاث
+'lens.hint': 'جرّب القصّ والتعديل المقترحين على صورتك مباشرة.'
+'lens.label': 'معاينة الاقتراحات'
+'lens.original': الأصل
+'level.amatoriale': هاوٍ
+'level.avanzato': متقدم
+'level.principiante': مبتدئ
+'license.ARR': 'جميع الحقوق محفوظة'
+'license.CC0': 'CC0 (ملكية عامة)'
+'license.CC_BY': 'CC BY 4.0 (نسب المصنف)'
+'license.CC_BY_NC': 'CC BY-NC 4.0 (غير تجاري)'
+'license.CC_BY_NC_ND': 'CC BY-NC-ND 4.0 (غير تجاري، بلا اشتقاق)'
+'license.CC_BY_SA': 'CC BY-SA 4.0 (المشاركة بالمثل)'
+'license.ask': 'اطلب ترخيصًا'
+'license.consent': 'سيرى المصوّر اسمك وبريدك ليرد عليك.'
+'license.d.ARR': 'أي استخدام يحتاج إذن المصوّر.'
+'license.d.CC0': 'استخدام حر بلا شروط.'
+'license.d.CC_BY': 'استخدام حر مع ذكر المؤلف، بما فيه التجاري.'
+'license.d.CC_BY_NC': 'استخدام غير تجاري مع ذكر المؤلف. التجاري بإذن فقط.'
+'license.d.CC_BY_NC_ND': 'مشاركة دون تغيير، غير تجارية، مع ذكر المؤلف.'
+'license.d.CC_BY_SA': 'استخدام حر مع ذكر المؤلف؛ التعديلات بالترخيص نفسه.'
+'license.done': 'ضع علامة كمنجز'
+'license.error.closed': 'لا يمكن تقديم طلب لهذه الصورة.'
+'license.error.limit': 'طلبات كثيرة اليوم. حاول غدًا.'
+'license.error.message': 'صف الاستخدام في 10 إلى 1500 حرف.'
+'license.error.usage': 'اختر الاستخدام المقصود.'
+'license.mail_subject': 'طلب ترخيص'
+'license.message': الرسالة
+'license.message_ph': 'لأي غرض، ولأي مدة، وبأي حجم وعدد نسخ؟'
+'license.none': 'لا طلبات بعد.'
+'license.reopen': 'إعادة فتح'
+'license.reply': 'الرد بالبريد'
+'license.requests': 'طلبات الترخيص'
+'license.send': 'إرسال الطلب'
+'license.sent': 'أُرسل الطلب. سيرد المصوّر بالبريد.'
+'license.usage': 'الاستخدام المقصود'
+'license.use.commercial': 'تجاري (إعلان، منتج)'
+'license.use.editorial': 'تحريري (صحافة، مدونة)'
+'license.use.other': أخرى
+'license.use.personal': 'شخصي (طباعة، هدية)'
+'light.earn': 'كيف تكسب الضوء'
+'light.error.active': 'لديك بالفعل صورة في دائرة الضوء.'
+'light.error.not_public': 'يمكن إبراز الصور العامة فقط.'
+'light.fair': 'لعب نظيف: كل إجراء يُحتسب مرة واحدة لكل صورة، وصورك لا تُحتسب، و«صورة جميلة!» لا تُحتسب، ويُبطَّأ تبادل الإعجابات.'
+'light.flash': 'ضوء مكتسب'
+'light.free_pro': 'مجانًا مع Prime'
+'light.freeze_pro': 'Prime: مرة في الأسبوع تحميك حماية السلسلة إن فاتك يوم.'
+'light.h.comment': تعليق
+'light.h.credit': 'رصيد نقد'
+'light.h.like': تفاعل
+'light.h.missions': 'مهام منجزة'
+'light.h.post': 'صورة منشورة'
+'light.h.pro_spotlight': 'إبراز (Prime، مجاني)'
+'light.h.spotlight': إبراز
+'light.h.streak': 'مكافأة السلسلة'
+'light.h.welcome': 'رحّبت بصورة جديدة'
+'light.hint_quality': 'نصيحة: التعليقات التي تحتوي جملة حقيقية (ما يعجبك، وما كنت ستجرّبه) تمنحك ضوءًا أكثر.'
+'light.history': السجل
+'light.m.comment': '{1} اكتب تعليقًا حقيقيًا واحدًا|]1,Inf[ اكتب %count% تعليقات حقيقية'
+'light.m.follow': 'تابع شخصًا جديدًا'
+'light.m.new_people': '{1} أعجب بشخص واحد لا تتابعه|]1,Inf[ أعجب بـ%count% أشخاص لا تتابعهم'
+'light.m.post': 'انشر صورة'
+'light.m.react': '{1} تفاعل مع صورة واحدة|]1,Inf[ تفاعل مع %count% صور'
+'light.m.reply': 'رد على تعليق'
+'light.m.welcome': 'رحّب بصورة جديدة (أول تعليق)'
+'light.missions': 'مهام اليوم'
+'light.missions_done': 'تم! مهام جديدة غدًا.'
+'light.missions_reward': 'الثلاث معًا = +15 ✦'
+'light.missions_sub': 'ثلاث مهام صغيرة، جديدة كل يوم. إنجازها كلها = مكافأة، وتطول سلسلتك.'
+'light.no_public': 'انشر صورة عامة أولًا.'
+'light.pill_label': '%n% ضوء، سلسلة %s% أيام'
+'light.r.comment': 'تعليق حقيقي على صورة شخص آخر (بحد أقصى %cap% يوميًا)'
+'light.r.like': 'إعجاب أو تفاعل (بحد أقصى %cap% يوميًا)'
+'light.r.missions': 'كل مهام اليوم'
+'light.r.post': 'انشر صورة عامة (مرة يوميًا)'
+'light.r.streak': 'كل 7 أيام من السلسلة'
+'light.r.welcome': 'أول تعليق على صورة جديدة بلا ردود بعد'
+'light.see': عرض
+'light.spotlight': 'دائرة الضوء'
+'light.spotlight_free_cta': 'إبراز مجاني (Prime، مرة شهريًا)'
+'light.spotlight_label': 'في دائرة الضوء'
+'light.spotlight_on': 'صورتك الآن في دائرة الضوء!'
+'light.spotlight_sub': 'تبقى صورتك في أعلى خلاصة «لك» لمدة 24 ساعة – مع وسم «في دائرة الضوء».'
+'light.spotlight_until': 'في دائرة الضوء حتى %time%'
+'light.streak': السلسلة
+'light.streak_best': '{1} الأفضل: يوم واحد|]1,Inf[ الأفضل: %count% أيام'
+'light.streak_next': '{1} +%bonus% ✦ غدًا|]1,Inf[ +%bonus% ✦ خلال %count% أيام'
+'light.sub': 'امنح الآخرين اهتمامك – واحصل على المزيد منه لنفسك.'
+'light.tab_welcome': ترحيب
+'light.title': الضوء
+'light.welcome_empty': 'كل صورة جديدة لديها رد بالفعل. مجتمع رائع!'
+'light.welcome_intro': 'هذه الصور جديدة وبلا تعليقات بعد. كن أول من يرد: +%n% ✦.'
+'light.welcome_label': 'لا تعليقات بعد · أول تعليق +%n%'
+'login.blocked': 'هذا الحساب محظور. تواصل مع الدعم إن كانت لديك أسئلة.'
+'login.error': 'بيانات الدخول غير صحيحة.'
+'login.h1': 'مرحبًا بعودتك'
+'login.id': 'البريد أو اسم المستخدم'
+'login.no_account': 'ليس لديك حساب بعد؟'
+'login.password': 'كلمة المرور'
+'login.sub': 'سجّل الدخول لتكمل من حيث توقفت.'
+'login.title': 'تسجيل الدخول'
+'map.by': بواسطة
+'map.empty': 'لا صور بموقع بعد.'
+'map.meta': 'اكتشف على الخريطة أين التُقطت صور المجتمع.'
+'map.open': 'على الخريطة'
+'map.privacy': 'فقط الصور العامة التي اختار مؤلفوها مشاركة المكان. تُقرَّب الأماكن التقريبية إلى ~1 كم.'
+'map.sub': 'أين التُقطت صور المجتمع، مع وقت التصوير لتخطط لجولتك القادمة.'
+'map.taken': 'التُقطت:'
+'map.title': 'أماكن التصوير'
+'me.chart_empty': 'أجرِ تحليلين على الأقل لترى تقدمك.'
+'me.done_count': '%n% منجزة'
+'me.empty': 'محفظتك فارغة. انشر صورتك الأولى!'
+'me.exercises': التمارين
+'me.portfolio': المحفظة
+'me.progress': تقدمك
+'me.stats.title': الإحصاءات
+'me.stats.uploads': 'إجمالي الصور المرفوعة'
+'me.stats.likes_received': 'الإعجابات والتفاعلات المستلمة'
+'me.stats.likes_given': 'الإعجابات والتفاعلات المرسلة'
+'me.stats.comments_received': 'التعليقات على صوري'
+'me.stats.comments_given': 'التعليقات التي كتبتها'
+'me.stats.following': يتابع
+'me.stats.exercises_done': 'التمارين المكتملة'
+'memory.eyebrow': 'مدربك يعرفك'
+'memory.improving': 'في تحسّن: فقط في %n% من آخر %total%'
+'memory.in_photos': 'في %n% من %total% صور'
+'memory.more_locked': '{1} + نمط آخر وتقدمك في كل مهارة مع Prime|]1,Inf[ + %count% أنماط أخرى وتقدمك في كل مهارة مع Prime'
+'memory.need_more': 'حلّل %n% صور على الأقل: عندها يلاحظ المدرب الأخطاء التي تتكرر لديك – وهذا ما لا يستطيعه أي روبوت محادثة.'
+'memory.no_patterns': 'لا مشكلات متكررة في صورك الـ%n%. رائع – تابع مع التحديات.'
+'memory.note_default': '%issue% يظهر في %count% من %total% صور. أصلحه هذا الأسبوع وستبدو كل لقطة تقريبًا أقوى.'
+'memory.sub': 'من آخر %n% صور حُلّلت.'
+'memory.title': أنماطك
+'messages.cancel': إلغاء
+'messages.close': إغلاق
+'messages.delete': حذف
+'messages.delete_confirm': 'هل تريد الحذف فعلًا؟'
+'messages.deleted': 'تم حذف الرسالة'
+'messages.edit': تعديل
+'messages.edited': معدّلة
+'messages.empty_thread': 'اكتب أول رسالة.'
+'messages.error': 'تعذّر الإرسال. حاول مجددًا.'
+'messages.error.length': 'الرسالة فارغة أو طويلة جدًا (بحد أقصى 2000 حرف).'
+'messages.error.not_allowed': 'يجب أن تكونا صديقين أو أن يتابع أحدكما الآخر.'
+'messages.inbox_empty': 'لا رسائل بعد.'
+'messages.new': 'رسالة جديدة'
+'messages.none': 'لا جهات اتصال مطابقة. يمكنك مراسلة أصدقائك ومن تتابعهم ومتابعيك.'
+'messages.not_allowed': 'لا يمكنك مراسلة %name%: يجب أن تكونا صديقين أو أن يتابع أحدكما الآخر.'
+'messages.older': 'تحميل رسائل أقدم'
+'messages.open_all': 'فتح كل الرسائل'
+'messages.options': خيارات
+'messages.pick': 'اختر محادثة'
+'messages.placeholder': 'اكتب رسالة…'
+'messages.rel.follower': '%name% يتابعك'
+'messages.rel.following': 'أنت تتابع %name%'
+'messages.rel.friends': 'أنتما صديقان على fotoshare'
+'messages.rel.mutual': 'تتابعان بعضكما'
+'messages.rule': 'يمكنك مراسلة أصدقائك ومن تتابعهم ومتابعيك.'
+'messages.save': حفظ
+'messages.search': 'اكتب اسمًا…'
+'messages.send': إرسال
+'messages.title': الرسائل
+'messages.to': 'إلى:'
+'messages.today': اليوم
+'messages.write': رسالة
+'messages.yesterday': أمس
+'messages.you': 'أنت:'
+'meta.description': 'شارك صورك، واحصل على آراء صادقة من المجتمع ومن مدرب الذكاء الاصطناعي، وشارك في التحديات وتحسّن كل أسبوع.'
+'meta.title': 'Fotoshare — مجتمع التصوير مع مدرب ذكاء اصطناعي'
+'nav.academy': الأكاديمية
+'nav.account': الحساب
+'nav.challenges': التحديات
+'nav.coach': 'مدرب AI'
+'nav.critique': النقد
+'nav.explore': استكشف
+'nav.feed': الخلاصة
+'nav.go_premium': 'اشترك في Premium'
+'nav.join': 'انضم مجانًا'
+'nav.join_short': انضم
+'nav.language': اللغة
+'nav.login': 'تسجيل الدخول'
+'nav.logout': 'تسجيل الخروج'
+'nav.main': 'التنقل الرئيسي'
+'nav.map': الخريطة
+'nav.me': 'الملف الشخصي'
+'nav.mine': مساحتي
+'nav.notifications': الإشعارات
+'nav.open_app': 'افتح التطبيق'
+'nav.pricing': الأسعار
+'nav.saved': المحفوظة
+'nav.series': السلاسل
+'nav.settings': الإعدادات
+'nav.upload': نشر
+'nav.voting': التصويت
+'notif.challenge': 'بدأ تحدٍّ جديد'
+'notif.comment': 'علّق على صورتك'
+'notif.critique': 'كتب لك نقدًا'
+'notif.critique_rated': 'وجد نقدك مفيدًا (+1 رصيد)'
+'notif.empty': 'لا شيء بعد. انشر صورة أو قدّم نقدًا!'
+'notif.follow': 'بدأ متابعتك'
+'notif.friend_accept': 'قبل طلب صداقتك'
+'notif.friend_request': 'أرسل لك طلب صداقة'
+'notif.license': 'يريد ترخيص صورتك'
+'notif.message': 'أرسل لك رسالة'
+'notif.post': 'نشر صورة جديدة'
+'notif.reaction': 'تفاعل مع صورتك'
+'notif.reply': 'رد عليك'
+'photo.analyses': التحليلات
+'photo.analyze': 'تحليل بالذكاء الاصطناعي'
+'photo.coach_btn': 'جرّبه مجانًا'
+'photo.coach_cta': 'تريد رأيًا كهذا في صورك؟'
+'photo.delete': 'حذف الصورة'
+'photo.delete_confirm': 'حذف نهائي'
+'photo.delete_d': 'ستُحذف الصورة والتحليلات والتعليقات والتفاعلات والنقد نهائيًا.'
+'photo.hidden': 'أُخفيت هذه الصورة من قبل الإشراف.'
+'photo.info': معلومات
+'photo.make_private': 'اجعلها خاصة'
+'photo.make_public': 'انشرها في الخلاصة'
+'photo.manage': 'إدارة الصورة'
+'photo.meta': 'صورة %genre% بعدسة %name% على Fotoshare.'
+'photo.more': 'المزيد من %genre%'
+'photo.more_by': 'صور أخرى لـ%name%'
+'photo.no_analyses': 'لا تحليلات بعد.'
+'photo.camera': الكاميرا
+'photo.lens': العدسة
+'photo.settings': الإعدادات
+'photo.flash': الفلاش
+'photo.taken': 'تاريخ الالتقاط'
+'photo.published': 'تاريخ النشر'
+'photo.reacted_by': 'تفاعلات من'
+'photo.view_post': 'عرض المنشور'
+'photo.previous': 'الصورة السابقة'
+'photo.next': 'الصورة التالية'
+'place.approx_note': 'موقع تقريبي (~1 كم)'
+'place.approx_short': تقريبًا
+'place.exact_note': 'مكان التصوير بدقة'
+'place.mode.approx': 'تقريبي (~1 كم)'
+'place.mode.exact': 'دقيق (مكان التصوير)'
+'place.mode.off': 'لا تُظهره'
+'place.name': 'اسم المكان'
+'place.name_ph': 'مثلًا: سيسيدا، الدولوميت'
+'place.no_gps': 'لا تحتوي الصورة على بيانات GPS. اختر الموقع على الخريطة أدناه.'
+'place.pick': 'اختر نقطة على الخريطة أولًا.'
+'place.pick_help': 'انقر على الخريطة أو اسحب العلامة إلى حيث التقطت الصورة.'
+'place.private_note': 'الصور الخاصة لا تظهر على الخريطة.'
+'place.saved': 'تم حفظ الموقع.'
+'place.show': 'إظهار على الخريطة'
+'place.title': الموقع
+'place.upload_help': 'لا تُقرأ بيانات GPS للصورة إلا إذا أظهرت الموقع. من دون GPS تختاره على الخريطة لاحقًا.'
+'plan.pitch': 'تركيز واحد كل أسبوع مختار من صورك: تمرين يفحصه المدرب، ودرس قصير، والتحدي المناسب.'
+'plan.start': 'أنشئ خطتي الأسبوعية'
+'plan.step_challenge': 'التحدي:'
+'plan.step_ex': 'التمرين:'
+'plan.step_lesson': 'الدرس:'
+'plan.this_week': 'خطتك هذا الأسبوع'
+'portfolio.city': المدينة
+'portfolio.community': 'الملف في المجتمع'
+'portfolio.contact': 'بريد التواصل'
+'portfolio.contact_btn': تواصل
+'portfolio.contact_help': 'يظهر في المحفظة. اتركه فارغًا لإخفاء زر التواصل.'
+'portfolio.edit': تعديل
+'portfolio.empty': 'لا أعمال هنا بعد.'
+'portfolio.empty_own': 'اختر في المحرر الصور التي تظهر هنا.'
+'portfolio.headline': العنوان
+'portfolio.headline_ph': 'مثلًا: مصوّر عمارة وتصميم داخلي'
+'portfolio.layout': التخطيط
+'portfolio.layout.columns': أعمدة
+'portfolio.layout.grid': شبكة
+'portfolio.layout.single': 'كبيرة، واحدة في كل صف'
+'portfolio.mail_subject': 'استفسار عبر محفظتك'
+'portfolio.meta': 'محفظة التصوير لـ%name%'
+'portfolio.no_public': 'ليست لديك صور عامة بعد.'
+'portfolio.open': 'فتح المحفظة'
+'portfolio.owner_draft': 'معاينة: أنت وحدك ترى هذه الصفحة.'
+'portfolio.owner_live': 'محفظتك منشورة.'
+'portfolio.photos': المختارات
+'portfolio.photos_help': 'اختر صورك العامة واسحبها، أو استخدم الأسهم، لترتيبها كما سيراها العملاء.'
+'portfolio.preview': معاينة
+'portfolio.publish': 'انشر المحفظة'
+'portfolio.publish_help': 'متاحة للجميع على'
+'portfolio.saved': 'تم حفظ المحفظة.'
+'portfolio.sub': 'بطاقتك التعريفية للعملاء: صفحة هادئة بأفضل أعمالك فقط.'
+'portfolio.title': المحفظة
+'portfolio.website': 'الموقع الإلكتروني'
+'post.save': حفظ
+'pricing.b2b': 'مدارس التصوير والنوادي وورش العمل: تراخيص جماعية قريبًا.'
+'pricing.current': 'خطتك الحالية'
+'pricing.f.analyses': '%n% تحليلًا بالذكاء الاصطناعي شهريًا'
+'pricing.f.analyses_full': '%n% تحليلات كاملة شهريًا: معايير، إعدادات الكاميرا، قصّ وقبل/بعد'
+'pricing.f.badge': 'شارة Prime ووصول مبكر إلى الميزات'
+'pricing.f.chat': '%n% أسئلة متابعة لكل صورة'
+'pricing.f.critique_free': 'نقد مقابل نقد (رصيدان لكل طلب)'
+'pricing.f.critique_pro': 'طلبات نقد برصيد واحد فقط'
+'pricing.f.feed': 'الخلاصة، المتابعة، التفاعلات، التعليقات، التحديات'
+'pricing.f.light_pro': 'حماية أسبوعية للسلسلة + إبراز مجاني شهريًا'
+'pricing.f.memory': 'مدرب بذاكرة: كل عاداتك المتكررة وتقدمك في كل مهارة'
+'pricing.f.memory_teaser': 'عادتك الأكثر تكرارًا'
+'pricing.f.paths': 'مسارات تعلّم شخصية'
+'pricing.f.plan': 'خطة أسبوعية شخصية مبنية على صورك'
+'pricing.f.portfolio': 'صفحة محفظة حتى %n% صورة'
+'pricing.f.progress': 'تقدم مفصّل'
+'pricing.f.series_pro': '%m% سلاسل شهريًا حتى %n% صورة لكل سلسلة'
+'pricing.f.translate': 'ترجمة تلقائية إلى 9 لغات'
+'pricing.f.verify': 'يفحص المدرب صور تمارينك'
+'pricing.f.wrapped': 'ملخص شهري قابل للمشاركة'
+'pricing.go_pro': 'اشترك في Prime'
+'pricing.h1': 'ابدأ مجانًا. انمُ مع Prime.'
+'pricing.meta': 'ابدأ مجانًا، وانمُ أسرع مع Prime.'
+'pricing.month': شهر
+'pricing.popular': 'الأكثر شيوعًا'
+'pricing.start': 'ابدأ مجانًا'
+'pricing.sub': 'أسعار النسخة التجريبية: قد تتغير قبل الإطلاق النهائي.'
+'pricing.title': الأسعار
+'pricing.try_pro': 'جرّب Prime'
+'pro.required': 'هذه ميزة Prime.'
+'pro.unlock': 'افتحها مع Prime'
+'profile.edit': 'تعديل الملف'
+'profile.empty': 'لا صور عامة بعد.'
+'profile.empty_own': 'ليست لديك صور عامة بعد. أرِ المجتمع صورتك الأولى.'
+'profile.followers': المتابِعون
+'profile.following': يتابع
+'profile.karma': '{1} نقد مفيد واحد|{2} نقدان مفيدان|]2,Inf[ %count% نقد مفيد'
+'profile.meta': 'صور %name% على Fotoshare.'
+'profile.photos': الصور
+'profile.photos_count': '{1} صورة واحدة|{2} صورتان|[3,10] %count% صور|]10,Inf[ %count% صورة'
+'profile.public': 'الملف العام'
+'profile.reactions': التفاعلات
+'profile.share': 'مشاركة الملف'
+'profile.since': 'عضو منذ %d%'
+'profile.tab.activity': النشاط
+'profile.tab.public_photos': 'الصور العامة'
+'profile.tab.private_photos': 'الصور الخاصة'
+'profile.tab.reactions': 'الإعجابات والتفاعلات'
+'profile.empty_private': 'ليس لديك صور خاصة بعد.'
+'profile.empty_reactions': 'لم تعجبك أي صور عامة أو تتفاعل معها بعد.'
+'profile.activity.comment': 'علّق على الصورة'
+'reaction.choose': 'اختر تفاعلًا'
+'reaction.compo': 'تكوين رائع'
+'reaction.count': '{1} تفاعل واحد|{2} تفاعلان|[3,10] %count% تفاعلات|]10,Inf[ %count% تفاعلًا'
+'reaction.fire': نار
+'reaction.light': 'ضوء رائع'
+'reaction.love': أحببتها
+'reaction.react': تفاعل
+'reaction.wow': مذهلة
+'register.creating': 'جارٍ إنشاء الحساب…'
+'register.error.email_taken': 'هذا البريد مسجّل بالفعل.'
+'register.error.name': 'أدخل اسمك (2–60 حرفًا).'
+'register.error.password': 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.'
+'register.error.terms': 'يُرجى قبول الشروط وسياسة الخصوصية.'
+'register.error.username': 'اسم المستخدم: 3–24 حرفًا، أحرف لاتينية وأرقام ونقطة وشرطة سفلية فقط.'
+'register.error.username_taken': 'اسم المستخدم هذا مستخدم.'
+'register.genres': 'ماذا تحب أن تصوّر؟'
+'register.h1': 'انضم إلى Fotoshare'
+'register.have_account': 'عضو بالفعل؟'
+'register.level': مستواك
+'register.meta': 'أنشئ حسابًا مجانيًا في Fotoshare.'
+'register.name': الاسم
+'register.password_help': '8 أحرف على الأقل.'
+'register.sub': 'مجاني. بلا بطاقة ائتمان. يستغرق 30 ثانية.'
+'register.submit': 'إنشاء حساب'
+'register.terms': 'أوافق على <a class="link" href="%terms%">الشروط</a> وقرأت <a class="link" href="%privacy%">سياسة الخصوصية</a>.'
+'register.title': التسجيل
+'register.username': 'اسم المستخدم'
+'report.r.ai_generated': 'مولّدة بالذكاء الاصطناعي دون إشارة'
+'report.r.harassment': 'تحرش أو إهانات'
+'report.r.inappropriate': 'محتوى غير لائق'
+'report.r.rights': 'ليست للمؤلف / انتهاك حقوق'
+'report.r.spam': 'رسائل مزعجة'
+'report.reason': السبب
+'report.send': إرسال
+'report.title': إبلاغ
+'rights.license': الترخيص
+'rights.license_help': 'يحدد ما يمكن للآخرين فعله بصورتك. يظهر في صفحة الصورة ولمحركات البحث.'
+'rights.manage': 'إدارة الحقوق'
+'rights.saved': 'تم حفظ الحقوق.'
+'rights.title': 'الحقوق والترخيص'
+'rights.watermark': 'العلامة المائية'
+'rights.watermark_help': 'يرى الآخرون النسخة الكبيرة مع © خفيفة واسمك. أنت ترى الأصل دائمًا.'
+'rubric.clean': 'التشويش والألوان تحت السيطرة'
+'rubric.edges': 'حواف إطار نظيفة'
+'rubric.exposure': 'تعريض صحيح بلا إضاءات محترقة'
+'rubric.focus': 'التركيز في النقطة الصحيحة'
+'rubric.lines': 'أفق مستقيم وخطوط تقود العين'
+'rubric.moment': 'لحظة أو زاوية مميزة'
+'rubric.on_subject': 'أسطع منطقة تقع على الموضوع'
+'rubric.placement': 'وضع مقصود للموضوع'
+'rubric.quality': 'جودة الضوء تناسب الموضوع'
+'rubric.simplicity': 'لا شيء يشتّت'
+'rubric.steady': 'بلا اهتزاز'
+'rubric.story': 'تنقل مزاجًا أو فكرة'
+'rubric.sub': 'المعايير نفسها لكل صورة'
+'rubric.subject': 'موضوع رئيسي واضح واحد'
+'rubric.title': المعايير
+'saved.empty': 'لا شيء محفوظ بعد. انقر الإشارة المرجعية في الخلاصة لتجمع الصور هنا.'
+'saved.sub': 'صور حفظتها. أنت وحدك ترى هذه القائمة.'
+'search.all': 'كل النتائج لـ«%q%»'
+'search.label': بحث
+'search.none': 'لا نتائج'
+'search.people': أشخاص
+'search.photos': صور
+'search.placeholder': 'ابحث عن أشخاص أو صور'
+'series.closed': 'تم فرز هذه السلسلة بالفعل.'
+'series.count': '{0} لا صور بعد|{1} رُفعت صورة واحدة|{2} رُفعت صورتان|[3,10] رُفعت %count% صور|]10,Inf[ رُفعت %count% صورة'
+'series.create': 'إنشاء سلسلة'
+'series.cull': 'اختر الأفضل'
+'series.cull_help': '3 صور على الأقل. تُستبعد الصور المهتزة والمكررة محليًا أولًا.'
+'series.culling': 'المدرب يفرز…'
+'series.delete': 'حذف السلسلة'
+'series.deleted': 'تم حذف السلسلة.'
+'series.discarded': مستبعدة
+'series.drop': 'اختر الصور'
+'series.drop_sub': 'عدة صور معًا، حتى %n% · يُصغَّر حجمها قبل الرفع'
+'series.in_portfolio': 'في المحفظة'
+'series.keep': 'أضف إلى المحفظة'
+'series.kept': 'حُفظت في محفظتك (خاصة). يمكنك الآن نشرها أو تحليلها.'
+'series.left_short': 'تبقّى %n%'
+'series.limit': 'استخدمت كل السلاسل الـ%n% لهذا الشهر.'
+'series.name': 'اسم السلسلة'
+'series.name_ph': 'مثلًا: لشبونة، أكتوبر'
+'series.need_more': 'ارفع 3 صور على الأقل.'
+'series.picks': 'اختياراتك بالترتيب'
+'series.quota': 'تبقّت %left% سلاسل هذا الشهر · حتى %max% صورة لكل سلسلة'
+'series.quota_pro': 'المزيد مع Prime'
+'series.reject.blur': مهتزة
+'series.reject.duplicate': مكررة
+'series.reject.exposure': التعريض
+'series.sim_note': 'اختيار تجريبي يعتمد فقط على الحدة والتعريض والتباين. مع مفتاح API يقيّم المدرب أيضًا المحتوى والتأثير والترتيب.'
+'series.sim_reason': 'حادة وجيدة التعريض (الحدة %sharp%).'
+'series.sim_sequence': 'مرتبة حسب الجودة التقنية.'
+'series.status_done': 'اختيرت %n% من %total%'
+'series.status_open': 'جارٍ الرفع'
+'series.sub': 'بعد رحلة أو مناسبة: ارفع كل اللقطات. تُستبعد المهتزة وسيئة التعريض، وتبقى الأحدّ من كل مجموعة مكررة، وتعود أفضل 5 بترتيب يروي قصة – مثالية لعرض دوّار.'
+'series.summary': '%total% صور: %rejects% مستبعدة لأسباب تقنية، و%dupes% مكررة، و%picks% مختارة.'
+'series.teaser': 'ارفع مجموعة كاملة، وسيختار المدرب أفضل 5.'
+'series.title': 'اختر أفضل اللقطات'
+'series.too_many': 'حتى %n% صورة لكل سلسلة.'
+'series.untitled': 'سلسلة جديدة'
+'series.yours': سلاسلك
+'settings.about': عنك
+'settings.bio_ph': 'جملة أو جملتان عنك وعن تصويرك.'
+'settings.data': بياناتك
+'settings.data_d': 'نزّل الملف الشخصي والصور (البيانات الوصفية) والتحليلات والتمارين والتعليقات بصيغة JSON.'
+'settings.delete': 'حذف الحساب'
+'settings.delete_confirm': 'حذف الحساب والبيانات'
+'settings.delete_d': 'سنحذف نهائيًا حسابك وصورك وتحليلاتك وتعليقاتك وتفاعلاتك ونقدك.'
+'settings.delete_pw': 'أكّد بكلمة المرور'
+'settings.display': 'اللغة والمظهر'
+'settings.email_notify': 'راسلني بالبريد عن النشاط الجديد'
+'settings.email_notify_d': 'التعليقات والردود والتفاعلات والمتابعون الجدد وطلبات الترخيص والصور الجديدة ممن ترتبط بهم. بلغتك، والتعليقات كما كُتبت.'
+'settings.export': 'تصدير بياناتي'
+'settings.level_help': 'يكيّف المدرب الأسلوب والعمق حسب مستواك.'
+'settings.notifications': الإشعارات
+'settings.photography': تصويرك
+'settings.plan': 'الخطة والاستخدام'
+'settings.plan_line': 'الخطة: %plan% · %used%/%limit% تحليلات هذا الشهر'
+'settings.pro_demo': 'تم تفعيل %plan% في الوضع التجريبي (Stripe غير مُعدّ).'
+'settings.pro_ok': 'مرحبًا بك في %plan%! شكرًا لدعمك.'
+'settings.profile': 'الملف الشخصي'
+'skill.composition': التكوين
+'skill.impact': التأثير
+'skill.light': الضوء
+'skill.technique': التقنية
+'skill_it.composizione': التكوين
+'skill_it.impatto': التأثير
+'skill_it.luce': الضوء
+'skill_it.tecnica': التقنية
+'theme.dark': داكن
+'theme.label': المظهر
+'theme.light': فاتح
+'theme.system': 'حسب النظام'
+'time.days': 'قبل %n% يوم'
+'time.hours': 'قبل %n% ساعة'
+'time.min': 'قبل %n% دقيقة'
+'time.now': الآن
+'translate.loading': 'جارٍ الترجمة…'
+'translate.original': 'عرض الأصل'
+'translate.show': ترجمة
+'translate.unavailable': 'الترجمة تحتاج مفتاح ذكاء اصطناعي (ANTHROPIC_API_KEY).'
+'unsub.confirm': 'إلغاء الاشتراك'
+'unsub.done': 'تم: لن تصلك رسائل الإشعارات بعد الآن. سترى كل شيء في التطبيق ويمكنك إعادة تفعيلها من الإعدادات في أي وقت.'
+'unsub.question': 'إيقاف إرسال إشعارات البريد إلى %email%؟'
+'unsub.title': 'إلغاء الاشتراك'
+'upload.analyze': 'حلّل فورًا مع مدرب الذكاء الاصطناعي (تبقّى %n% هذا الشهر)'
+'upload.busy': 'جارٍ الرفع والتحليل…'
+'upload.caption': الوصف
+'upload.caption_ph': 'أين ومتى وماذا أردت أن تُظهر؟'
+'upload.error.file': 'اختر صورة (بحد أقصى 12 ميغابايت).'
+'upload.error.genre': 'اختر فئة.'
+'upload.error.read': 'تعذّرت قراءة الصورة. جرّب JPEG أو PNG.'
+'upload.error.size': 'الملف كبير جدًا (بحد أقصى 12 ميغابايت).'
+'upload.error.title': 'أعطِ صورتك عنوانًا.'
+'upload.error.type': 'صيغة غير مدعومة (JPEG أو PNG أو WebP).'
+'upload.exif': 'تُزال بيانات GPS والبيانات الوصفية من الملف. تُحفظ إعدادات الكاميرا فقط (الغالق، الفتحة، ISO، البعد البؤري) بشكل خاص لمدربك.'
+'upload.formats': 'JPEG أو PNG أو WebP · بحد أقصى 12 ميغابايت'
+'upload.genre': الفئة
+'upload.h1': 'انشر صورة'
+'upload.pick': 'اختر صورة'
+'upload.remove_photo': 'إزالة الصورة'
+'upload.sub': 'رأي الذكاء الاصطناعي أولًا، ثم الخلاصة – أو كلاهما معًا.'
+'upload.submit': نشر
+'upload.title': العنوان
+'upload.title_ph': 'آخر شعاع ضوء'
+'upload.vis.PRIVATE': خاصة
+'upload.vis.PUBLIC': 'في الخلاصة'
+'upload.vis_d.PRIVATE': 'لا يراها غيرك – مثالية للتمرين.'
+'upload.vis_d.PUBLIC': 'يراها الجميع في الخلاصة وفي ملفك.'
+'upload.visibility': الظهور
+'verify.again': 'حاول مجددًا'
+'verify.applied': نجحت
+'verify.cta': 'تحقّق بصورة'
+'verify.cta_short': تحقّق
+'verify.not_yet': 'ليس تمامًا بعد'
+'verify.pro_pitch': 'مع Prime ترفع صورة تمرينك ويخبرك المدرب إن نجح – وما الذي تغيّره في المرة القادمة. هكذا تتحول قائمة المهام إلى تدريب حقيقي.'
+'verify.sim_ko': 'القياسات لا تزال تُظهر المشكلة. أعد قراءة التمرين وحاول مرة أخرى.'
+'verify.sim_note': 'فحص تجريبي: يمكن قياس التعريض والتباين والحدة فقط.'
+'verify.sim_ok': 'تُظهر القياسات أنك طبّقته. جرّبه الآن في مشهد أصعب.'
+'verify.sim_unknown': 'في الوضع التجريبي لا يستطيع المدرب تقييم محتوى الصورة. قارنها بالتمرين بنفسك – مع مفتاح API يتحقق عنك.'
+'verify.submit': تحقّق
+'verify.title': 'فحص التمرين'
+'verify.upload_sub': 'يتحقق المدرب إن كنت قد طبّقت التمرين فعلًا. إن فعلت، تُوضع عليه علامة تلقائيًا. تبقى الصورة خاصة.'
+'verify.upload_title': 'ارفع صورة تمرينك'
+'vote.candidates': 'الصور المرشحة'
+'vote.candidates_lead': 'يقترح أعضاء Plus وPro صورهم ويمنحون صوتًا واحدًا لكل صورة – وتصل الأكثر شعبية إلى «الأكثر تصويتًا».'
+'vote.candidates_meta': 'صور اقترحها المجتمع – يصوّت أعضاء Plus وPro.'
+'vote.consent': 'ستصبح الصورة عامة (الخلاصة، المرشحات، الترتيب).'
+'vote.count': '{0} لا أصوات|{1} صوت واحد|{2} صوتان|[3,10] %count% أصوات|]10,Inf[ %count% صوتًا'
+'vote.empty': 'لا مرشحات بعد. كن أول من يقترح صورة!'
+'vote.error.already': 'هذه الصورة مرشحة بالفعل.'
+'vote.error.closed': 'لم تعد هذه الصورة في التصويت.'
+'vote.error.consent': 'أكّد أن الصورة ستصبح عامة.'
+'vote.error.duplicate': 'لقد صوّتّ لهذه الصورة بالفعل.'
+'vote.error.hidden': 'أُخفيت هذه الصورة من قبل الإشراف.'
+'vote.error.not_voted': 'لم تصوّت لهذه الصورة.'
+'vote.error.not_yours': 'يمكنك اقتراح صورك فقط.'
+'vote.error.own': 'لا يمكنك التصويت لصورك.'
+'vote.error.pick': 'اختر صورة.'
+'vote.error.pro_only': 'التصويت متاح بدءًا من Plus.'
+'vote.error.series': 'انقل صور السلسلة إلى محفظتك أولًا.'
+'vote.is_candidate': 'هذه الصورة في التصويت'
+'vote.login_to_vote': 'تسجيل الدخول'
+'vote.mine': مرشحاتك
+'vote.newer': الأحدث
+'vote.no_eligible': 'ليست لديك صورة يمكنك اقتراحها بعد.'
+'vote.older': الأقدم
+'vote.own_hint': 'لا يمكنك التصويت لصورك.'
+'vote.pick': 'أي صورة؟'
+'vote.pricing_note': 'بدءًا من Plus يمكنك التصويت للصور المرشحة – صوت واحد لكل صورة.'
+'vote.pro_only_hint': 'التصويت متاح بدءًا من Plus.'
+'vote.pro_to_vote': 'صوّت مع Plus'
+'vote.propose_cta': 'اقترح صورة'
+'vote.propose_hint': 'اقترح هذه الصورة للتصويت: يمكن لأعضاء Plus وPro التصويت لها.'
+'vote.propose_sub': 'اختر إحدى صورك. ستظهر في الصور المرشحة ويمكن لأعضاء Plus وPro التصويت لها. يمكنك سحبها في أي وقت.'
+'vote.propose_submit': اقترح
+'vote.propose_title': 'اقترح صورة للتصويت'
+'vote.proposed': 'صورتك مرشحة الآن!'
+'vote.rank': 'المرتبة %n%'
+'vote.rules_free': 'المشاهدة متاحة للجميع – الاقتراح والتصويت بدءًا من Plus.'
+'vote.see_top': 'عرض الترتيب'
+'vote.top': 'الأكثر تصويتًا'
+'vote.top_empty': 'لا أصوات بعد. بمجرد أن يصوّت الأعضاء يظهر الترتيب هنا.'
+'vote.top_lead': 'مرتبة حسب مجموع الأصوات. عند التعادل تتقدم الصورة المقترحة أولًا.'
+'vote.top_meta': 'الصور الأكثر حصولًا على الأصوات في مجتمع Fotoshare.'
+'vote.vote': صوّت
+'vote.voted': 'تم التصويت'
+'vote.withdraw': سحب
+'vote.withdrawn': 'سُحب الترشيح وأُزيلت أصواته.'
+'vote.yours': صورتك
+'voter.close': 'إنهاء التصويت'
+'voter.comment': 'تعليق (اختياري)'
+'voter.done_sub': 'شاهدت كل المرشحات الحالية. اطّلع على الترتيب أو اقترح صورة بنفسك.'
+'voter.done_title': 'شاهدتها كلها!'
+'voter.error': 'لم ينجح ذلك. حاول مجددًا.'
+'voter.hint': 'نصيحة: ↑ أو V = صوّت، ← = تخطَّ. على الجوال: اسحب يمينًا = صوّت، يسارًا = تخطَّ.'
+'voter.hint_free': 'يمكنك مشاهدة كل المرشحات. التصويت متاح بدءًا من Plus.'
+'voter.loading': 'جارٍ تحميل الصور…'
+'voter.next': التالية
+'voter.no': لا
+'voter.remaining': متبقية
+'voter.session': 'تم التصويت'
+'voter.skip': تخطَّ
+'voter.start': 'ابدأ التصويت'
+'voter.start_free': 'تصفّح المرشحات'
+'voter.title': التصويت
+'voter.toast_undone': 'أُزيل الصوت'
+'voter.toast_voted': 'تم احتساب الصوت ✓'
+'voter.undo': تراجع
+'voter.yes': نعم
+'wrapped.analyses': 'صور محللة'
+'wrapped.best': 'أفضل صورة في الشهر'
+'wrapped.copied': 'تم نسخ الرابط'
+'wrapped.critiques': 'نقد مقدَّم'
+'wrapped.empty': 'لا شيء هذا الشهر بعد: ارفع صورة واحصل على أول رأي.'
+'wrapped.exercises': التمارين
+'wrapped.eyebrow': 'ملخص الشهر'
+'wrapped.fixed': 'عادة تكاد تُصحَّح'
+'wrapped.fixed_from_to': 'من %before%% إلى %now%% من صورك'
+'wrapped.headline': '%name% يرتقي بمستواه.'
+'wrapped.improved': 'الأكثر تحسنًا'
+'wrapped.join': 'تحسّن أنت أيضًا – مجانًا'
+'wrapped.og': '%name% على Fotoshare · %month%'
+'wrapped.photos': منشورة
+'wrapped.prev': 'الشهر السابق'
+'wrapped.privacy': 'يعرض الرابط أرقامًا وصورة عامة فقط – بلا صور أو تحليلات خاصة.'
+'wrapped.reactions': التفاعلات
+'wrapped.share': مشاركة
+'wrapped.teaser': 'تقدّمك كقصة للمشاركة.'
+'wrapped.title': شهرك
+'support.menu': 'المساعدة والدعم'
+'support.eyebrow': الدعم
+'support.title': 'كيف يمكننا المساعدة؟'
+'support.lead': 'اطّلع أولًا على الإجابات أدناه. إن لم تجد ما تحتاجه، راسلنا – سيرد عليك شخص حقيقي من الفريق، عادةً خلال يوم.'
+'support.mine': طلباتي
+'support.help.features': 'شرح كل الميزات'
+'support.help.features_d': 'ما المتوفر وأين تجده.'
+'support.help.faq': 'أسئلة الاشتراك والدفع'
+'support.help.faq_d': 'الأسعار، الإلغاء، الفواتير.'
+'support.help.privacy': 'الخصوصية وبياناتك'
+'support.help.privacy_d': 'التصدير، الحذف، الظهور.'
+'support.form_title': 'راسل الفريق'
+'support.category': 'ما الموضوع؟'
+'support.subject': الموضوع
+'support.message': رسالتك
+'support.message_ph': 'ماذا حدث؟ ماذا كنت تتوقع؟ ما الخطوات التي تؤدي إلى المشكلة؟'
+'support.screenshot': 'لقطة شاشة (اختياري)'
+'support.screenshot_help': 'JPG أو PNG أو WebP حتى 12 ميغابايت. الصورة تقول غالبًا أكثر من وصف طويل.'
+'support.context_note': 'لنساعدك أسرع، نرفق تفاصيل تقنية: المتصفح، وحجم الشاشة، والمنطقة الزمنية، والصفحة التي جئت منها. لا شيء غير ذلك.'
+'support.send': إرسال
+'support.sent': 'شكرًا! وصل طلبك رقم %n%.'
+'support.sent_title': 'وصل طلبك'
+'support.sent_guest': 'أرسلنا رسالة إلى %email%. الرابط فيها يعرض ردنا ويتيح لك الرد.'
+'support.view': 'عرض الطلب'
+'support.new': 'طلب جديد'
+'support.none': 'لم ترسل أي طلبات بعد.'
+'support.team': 'فريق Fotoshare'
+'support.note': 'ملاحظة داخلية'
+'support.reply': رد
+'support.reopen': 'سؤال آخر؟ اكتب فقط – وسيُعاد فتح الطلب.'
+'support.solved': 'حُلّت المشكلة – أغلق الطلب'
+'support.waiting_you': 'رددنا وننتظر جوابك.'
+'support.answered': 'أُرسلت الرسالة.'
+'support.closed': 'أُغلق الطلب. شكرًا!'
+'support.error.subject': 'أضف موضوعًا قصيرًا.'
+'support.error.body': 'صف طلبك بمزيد من التفاصيل.'
+'support.status': الحالة
+'support.status.OPEN': مفتوح
+'support.status.WAITING': 'بانتظار الرد'
+'support.status.CLOSED': مغلق
+'support.status.ALL': الكل
+'support.priority': الأولوية
+'support.priority.LOW': منخفضة
+'support.priority.NORMAL': عادية
+'support.priority.HIGH': عالية
+'support.priority.URGENT': عاجلة
+'support.cat.account': 'الحساب والملف'
+'support.cat.login': 'تسجيل الدخول وكلمة المرور'
+'support.cat.billing': 'الاشتراك والدفع والفاتورة'
+'support.cat.upload': 'رفع الصور'
+'support.cat.bug': 'الإبلاغ عن خطأ'
+'support.cat.content': 'المحتوى والبلاغات'
+'support.cat.privacy': 'الخصوصية والبيانات'
+'support.cat.feature': 'فكرة أو اقتراح'
+'support.cat.other': 'شيء آخر'
+'support.admin': الدعم
+'support.admin_sub': '%n% طلبات مفتوحة'
+'support.search_ph': '#الرقم، الموضوع، البريد، الاسم'
+'support.who.all': الكل
+'support.who.mine': 'المسندة إليّ'
+'support.who.none': 'غير مسندة'
+'support.guest': زائر
+'support.unassigned': 'لا أحد مسؤول'
+'support.queue_empty': 'لا طلبات في هذا العرض.'
+'support.answer_to': 'رد على %name%'
+'support.as_note': 'ملاحظة داخلية فقط'
+'support.and_close': 'أغلق مع هذا الرد'
+'support.reply_help_user': 'سيتلقى الشخص إشعارًا في التطبيق وبالبريد.'
+'support.reply_help_guest': 'زائر بلا حساب: يُرسل الرد بالبريد إلى %email%.'
+'support.ticket': الطلب
+'support.assignee': المسؤول
+'support.requester': 'من يسأل'
+'support.member_since': 'عضو منذ'
+'support.last_active': 'آخر نشاط'
+'support.reports_by': 'بلاغات قدّمها'
+'support.reported_photos': 'صور أبلغ عنها آخرون'
+'support.notify_mail': 'إشعارات البريد'
+'support.yes': مفعّلة
+'support.no': معطّلة
+'support.email_matches': 'هذا البريد يخص الحساب %u%، لكن الشخص لم يكن مسجّل الدخول. تحقق من الهوية قبل تعديل الحساب.'
+'support.context': 'السياق التقني'
+'support.ctx.page': الصفحة
+'support.ctx.browser': المتصفح
+'support.ctx.screen': الشاشة
+'support.ctx.timezone': 'المنطقة الزمنية'
+'support.ctx.language': اللغة
+'support.ctx.plan': 'الخطة عند الإرسال'
+'support.earlier': 'طلبات سابقة'
+'support.noted': 'حُفظت الملاحظة.'
+'support.replied': 'أُرسل الرد.'
+'support.saved': 'حُفظ الطلب.'
+'support.mail.opened': 'تلقّينا طلبك'
+'support.mail.opened_lead': 'شكرًا لرسالتك. سنرد عليك في أقرب وقت. يأخذك الزر إلى طلبك في أي وقت لتضيف شيئًا.'
+'support.mail.replied': 'رد جديد على طلبك'
+'support.mail.replied_lead': 'رد عليك فريق Fotoshare. افتح الطلب لقراءة الرد والإجابة.'
+'support.mail.keep': 'احتفظ بهذه الرسالة: الرابط هو وصولك الشخصي إلى هذا الطلب. لا تشاركه.'
+'email.cta.support': 'افتح الطلب'
+'email.cta.ticket': 'معالجة الطلب'
+'notif.support': 'رد على طلب الدعم الخاص بك'
+'notif.support_new': 'أرسل طلب دعم'
+'notif.support_reply': 'رد في طلب دعم'
+'settings.renews': '%plan% · %interval% · يتجدد في %date%'
+'settings.interval.month': شهري
+'settings.interval.year': سنوي
+'settings.period.month': 'شهر إضافي'
+'settings.period.year': 'سنة إضافية'
+'settings.notice_rule': 'مهلة الإلغاء: %n% يومًا قبل نهاية فترة الفوترة.'
+'settings.cancel': 'إلغاء الاشتراك'
+'settings.cancel_in_time': 'إذا ألغيت الآن ينتهي اشتراكك في %end%. حتى ذلك الحين يمكنك استخدام كل شيء ولن يُخصم أي مبلغ آخر. يمكنك ذلك حتى %deadline% ضمنًا.'
+'settings.cancel_late': 'انتهت مهلة الإلغاء بتاريخ %renews% في %missed%. إذا ألغيت الآن فسيُحتسب %period% في %renews% وينتهي اشتراكك في %end%.'
+'settings.cancel_confirm': 'ألغِ الآن (اعتبارًا من %date%)'
+'settings.cancelled': 'أُلغي في %date%. يبقى اشتراكك فعّالًا حتى %end%، ثم تنتقل تلقائيًا إلى Free.'
+'settings.last_charge': 'آخر خصم في %date%.'
+'settings.resume': 'التراجع عن الإلغاء'
+'settings.pro_manual': 'فعّل الفريق خطتك. لا يوجد اشتراك يحتاج إلى إلغاء.'
+'flash.pro_cancelled': 'تم استلام الإلغاء. ينتهي اشتراكك في %date%.'
+'flash.pro_resumed': 'يسعدنا بقاؤك! تم التراجع عن الإلغاء.'
+'pricing.billing': الفوترة
+'pricing.interval.month': شهري
+'pricing.interval.quarter': 'ربع سنوي'
+'pricing.interval.year': سنوي
+'pricing.billed.month': 'يُدفع شهريًا'
+'pricing.billed.quarter': '%total% كل 3 أشهر'
+'pricing.billed.year': '%total% سنويًا'
+'settings.interval.quarter': 'ربع سنوي'
+'settings.period.quarter': 'ربع سنة إضافي'
+'pricing.save_upto': 'حتى −%n% %'
+'pricing.go_plus': 'اشترك في Plus'
+'pricing.in_pro': 'مشمول في Prime'
+'pricing.upgrade': 'الترقية إلى Prime'
+'pricing.f.all_free': 'كل ما في Free، وأيضًا:'
+'settings.choose_plan': 'اختر خطة'
+'nav.plan_active': '%plan% فعّال · إدارة الخطة'
+'upgrade.cta': 'الترقية إلى %plan%'
+'upgrade.compare': 'قارن الخطط'
+'upgrade.propose': 'اقتراح الصور للتصويت والتصويت لصور الآخرين متاح بدءًا من Plus.'
+'upload.quota': 'هذا الأسبوع: %used% من %limit% صور'
+'upload.limit_title': 'بلغت حدك الأسبوعي'
+'upload.limit_text': 'مع %plan% يمكنك نشر %photos% أسبوعيًا. يمكنك نشر صورتك التالية في %date%.'
+'upload.limit_more': 'مع %plan% يصبح العدد %n% أسبوعيًا.'
+'pricing.f.uploads': 'انشر %n% صور أسبوعيًا'
+'pricing.f.uploads_one': 'انشر صورة واحدة أسبوعيًا'
+'pricing.f.categories': 'انشر في %n% فئات لكل صورة'
+'pricing.f.vote_propose': 'اقترح صورًا للتصويت وصوّت (صوت واحد لكل صورة)'
+'vote.error.plan_propose': 'اقتراح الصور متاح بدءًا من Plus.'
+'upload.one_photo': 'صورة واحدة'
+'upload.n_photos': '%n% صور'
+'translate.upgrade': 'ترجم مع %plan%'
+'upgrade.series': 'دع المدرب يختار أقوى اللقطات من سلاسلك: مع Plus %m% سلاسل شهريًا حتى %n% صورة.'
+'upgrade.portfolio': 'مع Plus تحصل على صفحة محفظة خاصة بك للعملاء حتى %n% صورة.'
+'light.extra.title': 'صور إضافية'
+'light.extra.rule': 'كل %n% ✦ تتحول تلقائيًا إلى صورة إضافية – فوق حدك الأسبوعي، أيًا كانت خطتك. ثم يبدأ العداد من الصفر. كل صورة إضافية صالحة %days% يومًا ثم تنتهي.'
+'light.extra.next': 'تبقّى %n% ✦ حتى الصورة الإضافية التالية'
+'light.extra.until': 'صالحة حتى %date%'
+'light.extra.one': 'صورة إضافية واحدة'
+'light.extra.none': 'لا صور إضافية بعد. اجمع الضوء بالتفاعلات والتعليقات الحقيقية والمهام.'
+'light.h.extra_post': 'فُتحت صورة إضافية'
+'light.error.pro_only': 'الإبراز متاح مع Prime: مجانًا مرة في الشهر.'
+'light.error.month_used': 'لقد استخدمت إبرازك المجاني لهذا الشهر.'
+'notif.extra_post': 'يمنحك صورة إضافية: جمعت 50 ✦، صالحة 30 يومًا'
+'upload.extras': '{1} +صورة إضافية حتى %date%|{2} +صورتان إضافيتان، الأولى حتى %date%|[3,10] +%count% صور إضافية، الأولى حتى %date%|]10,Inf[ +%count% صورة إضافية، الأولى حتى %date%'
+'upload.earn_extra': 'مقابل كل %n% ✦ من الضوء تحصل على صورة إضافية صالحة 30 يومًا.'
+'light.r.remark': 'تعليق على صورة شخص آخر (بحد أقصى %cap% يوميًا)'
+'light.h.remark': تعليق
+'notif.payment_failed': 'لم يتمكن من تحصيل دفعة اشتراكك. يُرجى التحقق من طريقة الدفع.'
+'email.cta.payment': 'تحقّق من طريقة الدفع'
+'settings.billing_portal': 'الدفع والفواتير'
+'settings.delete_paid': 'ينتهي اشتراكك فورًا ولن يُخصم أي مبلغ آخر.'
+'pay.title': المدفوعات
+'pay.sub': 'الاشتراكات والإيرادات والمدفوعات بنظرة واحدة.'
+'pay.mrr': 'الإيراد الشهري المتكرر (MRR)'
+'pay.mrr_sub': '%n% مشتركين يدفعون · %a% لكل مشترك'
+'pay.revenue_30': 'المحصَّل في آخر 30 يومًا'
+'pay.revenue_30_sub': 'منها ضريبة %t% · مبالغ مستردة %r%'
+'pay.revenue_all': 'المحصَّل إجمالًا'
+'pay.revenue_all_sub': '%n% دفعات ناجحة'
+'pay.active': 'الاشتراكات النشطة'
+'pay.active_sub': '%a% Plus · %b% Prime · منها %d% تجريبية'
+'pay.new': 'مشتركون جدد (30 يومًا)'
+'pay.new_sub': '%n% عمليات دفع بدأت'
+'pay.conversion': 'من Free إلى مدفوع'
+'pay.conversion_sub': '%n% من %t% مستخدمين'
+'pay.cancelled': 'الإلغاءات (30 يومًا)'
+'pay.cancelled_sub': '%n% اشتراكات قيد الانتهاء'
+'pay.churn': 'Churn (30 يومًا)'
+'pay.churn_sub': '%n% اشتراكات انتهت'
+'pay.failed': 'دفعات فاشلة (30 يومًا)'
+'pay.failed_sub': '%a% لم تُحصَّل'
+'pay.monthly': 'الإيراد شهريًا'
+'pay.no_payments': 'لا مدفوعات عبر Stripe بعد.'
+'pay.by_plan': 'حسب الخطة وفترة الفوترة'
+'pay.col.plan': الخطة
+'pay.col.subs': يدفعون
+'pay.demo': تجريبي
+'pay.col.share': الحصة
+'pay.none': 'لا مشتركين في هذا العرض.'
+'pay.subscribers': المشتركون
+'pay.search_ph': 'الاسم أو @username أو البريد أو cus_…'
+'pay.filter.all': الكل
+'pay.filter.plus': Plus
+'pay.filter.prime': Prime
+'pay.filter.ending': 'قيد الانتهاء'
+'pay.filter.failed': 'فشل الدفع'
+'pay.filter.demo': تجريبي
+'pay.filter.former': سابقون
+'pay.ends': 'ينتهي في %d%'
+'pay.renews': 'يتجدد في %d%'
+'pay.paid_total': 'دُفع %a%'
+'pay.note': 'يُحسب MRR بالأسعار الحالية ويشمل فقط الاشتراكات المدفوعة عبر Stripe؛ الخطط التجريبية لا تحقق إيرادًا. الإيرادات مأخوذة من الفواتير التي يسجلها Stripe (شاملة الضريبة، بعد خصم المبالغ المستردة).'
+'pay.subscription': الاشتراك
+'pay.mrr_short': 'القيمة الشهرية'
+'pay.renews_on': 'التجديد القادم'
+'pay.ends_on': 'ينتهي في'
+'pay.cancelled_on': 'أُلغي في'
+'pay.paid_all': 'المدفوع إجمالًا'
+'pay.stripe_customer': 'العميل في Stripe'
+'pay.stripe_subscription': 'الاشتراك في Stripe'
+'pay.no_stripe': 'لم يدفع عبر Stripe قط.'
+'pay.demo_note': 'تجريبي: فُعّلت الخطة دون Stripe، بلا إيراد.'
+'pay.history': السجل
+'pay.ev.checkout_started': 'بدأ الدفع'
+'pay.ev.upgrade_plus': 'اشترك في Plus'
+'pay.ev.upgrade_pro': 'اشترك في Prime'
+'pay.ev.pro_cancelled': أُلغي
+'pay.ev.pro_resumed': 'سُحب الإلغاء'
+'pay.ev.pro_ended': 'انتهى الاشتراك'
+'pay.no_history': 'لا تغييرات في الخطة بعد.'
+'pay.payments': المدفوعات
+'pay.col.date': التاريخ
+'pay.col.invoice': الفاتورة
+'pay.col.amount': المبلغ
+'pay.col.tax': الضريبة
+'pay.col.status': الحالة
+'pay.status.paid': مدفوعة
+'pay.status.failed': فشلت
+'pay.status.refunded': مستردة
+'pay.status.partly_refunded': 'مستردة جزئيًا'
+'pay.no_payments_user': 'لا مدفوعات بعد.'
+'pay.tab.overview': 'نظرة عامة'
+'pay.tab.invoices': الفواتير
+'pay.invoice_search_ph': 'رقم الفاتورة أو الاسم أو البريد أو cus_…'
+'pay.period': الفترة
+'pay.all_months': 'كل الأشهر'
+'pay.export_csv': 'تصدير CSV'
+'pay.ifilter.all': الكل
+'pay.ifilter.paid': مدفوعة
+'pay.ifilter.failed': فاشلة
+'pay.ifilter.refunded': مستردة
+'pay.sum.gross': الإجمالي
+'pay.sum.tax': الضريبة
+'pay.sum.net': الصافي
+'pay.sum.refunded': المسترد
+'pay.sum.collected': المحصَّل
+'pay.col.customer': العميل
+'pay.deleted_user': 'حساب محذوف'
+'pay.no_invoices': 'لا فواتير في هذا العرض.'
+'pay.invoice_note': 'ينشئ Stripe الفواتير ويرقّمها؛ يفتح الرابط الفاتورة الرسمية. تشمل المجاميع الفواتير المدفوعة فقط. يتضمن تصدير CSV الفلتر الحالي ويُفتح في Excel أو Numbers.'
+'pay.tab.revenue': الإيرادات
+'report.photo': 'الإبلاغ عن الصورة'
+'report.comment': 'الإبلاغ عن التعليق'
+'report.note': 'ما المشكلة؟ (اختياري)'
+'report.note_ph': 'بضع كلمات تساعد الفريق على القرار بشكل أسرع.'
+'error.generic': 'لم ينجح ذلك. حاول مجددًا.'
+'section.landscape.mountains': الجبال
+'section.landscape.coast': 'الساحل والبحر'
+'section.landscape.lakes-rivers': 'البحيرات والأنهار'
+'section.landscape.forests': الغابات
+'section.landscape.countryside': 'الريف والحقول'
+'section.landscape.desert': 'الصحاري والكثبان الرملية'
+'section.landscape.islands': الجزر
+'section.landscape.sky': 'السماء والطقس'
+'section.landscape.sky.sunrise-sunset': 'الشروق والغروب'
+'section.landscape.sky.clouds': 'الغيوم والعواصف'
+'section.landscape.sky.aurora': 'الشفق القطبي والأضواء الشمالية'
+'section.landscape.seasons': الفصول
+'section.landscape.seasons.spring': الربيع
+'section.landscape.seasons.summer': الصيف
+'section.landscape.seasons.autumn': الخريف
+'section.landscape.seasons.winter': الشتاء
+'section.nature.plants': النباتات
+'section.nature.plants.flowers': الزهور
+'section.nature.plants.trees': الأشجار
+'section.nature.plants.fungi': 'الفطريات والحزازيات'
+'section.nature.macro': الماكرو
+'section.nature.macro.insects': الحشرات
+'section.nature.macro.drops': 'القطرات والملامس'
+'section.nature.water': الماء
+'section.nature.water.waterfalls': الشلالات
+'section.nature.water.underwater': 'تحت الماء'
+'section.nature.water.ice': 'الجليد والصقيع'
+'section.nature.rocks': 'الصخور والمعادن'
+'section.animals.birds': الطيور
+'section.animals.wildlife': 'الحياة البرية'
+'section.animals.pets': 'الحيوانات الأليفة'
+'section.animals.pets.dogs': الكلاب
+'section.animals.pets.cats': القطط
+'section.animals.reptiles': 'الزواحف والبرمائيات'
+'section.animals.marine': 'الحياة البحرية'
+'section.animals.farm': 'المزارع وحدائق الحيوان'
+'section.people.portrait': البورتريه
+'section.people.portrait.studio': الاستوديو
+'section.people.portrait.environmental': البيئي
+'section.people.portrait.children': الأطفال
+'section.people.fashion': 'الأزياء والجمال'
+'section.people.family': 'العائلة والأزواج'
+'section.people.self-portrait': 'البورتريه الذاتي'
+'section.people.groups': 'المجموعات والحشود'
+'section.nude.art': 'العري الفني'
+'section.nude.studio': 'العري في الاستوديو'
+'section.nude.outdoor': 'العري في الهواء الطلق'
+'section.nude.erotic': الإيروتيكي
+'section.nude.body-art': 'فن الجسد'
+'section.nude.body-art.bodypainting': 'الرسم على الجسد'
+'section.nude.body-art.tattoos': الوشوم
+'section.nude.fetish': الفيتيش
+'section.nude.underwater': 'العري تحت الماء'
+'section.nude.light-shadow': 'الضوء والظل'
+'section.nude.backstage': 'الكواليس والعارضات'
+'section.street.life': 'حياة المدينة'
+'section.street.people': الأشخاص
+'section.street.light-shadow': 'الضوء والظل'
+'section.street.geometry': 'الهندسة والتقليلية'
+'section.street.markets': الأسواق
+'section.street.transport': النقل
+'section.street.night': 'الشارع ليلاً'
+'section.reportage.news': 'الأخبار والسياسة'
+'section.reportage.society': 'المجتمع والحياة اليومية'
+'section.reportage.work': 'العمل والصناعة'
+'section.reportage.culture': 'الثقافة والدين'
+'section.reportage.environment': 'البيئة والمناخ'
+'section.reportage.conflict': 'الصراعات والأزمات'
+'section.architecture.modern': الحديث
+'section.architecture.historic': التاريخي
+'section.architecture.historic.churches': 'الكنائس والمعابد'
+'section.architecture.historic.castles': 'القلاع والقصور'
+'section.architecture.interiors': 'التصوير الداخلي'
+'section.architecture.bridges': الجسور
+'section.architecture.skyline': 'خطوط الأفق'
+'section.architecture.industrial': 'الصناعي والمهجور'
+'section.architecture.details': 'التفاصيل والواجهات'
+'section.technique.vehicles': المركبات
+'section.technique.aviation': الطيران
+'section.technique.rail': 'السكك الحديدية'
+'section.technique.ships': 'السفن والقوارب'
+'section.technique.machines': 'الآلات والهندسة'
+'section.technique.macro': 'الماكرو التقني'
+'section.still-life.food': 'الطعام والشراب'
+'section.still-life.products': المنتجات
+'section.still-life.objects': 'الأشياء والتنسيقات'
+'section.still-life.tabletop': 'التصوير على الطاولة'
+'section.still-life.minimal': 'الطبيعة الصامتة التقليلية'
+'section.sport.ball': 'الرياضات الكروية'
+'section.sport.athletics': 'ألعاب القوى والجري'
+'section.sport.motorsport': 'رياضة السيارات'
+'section.sport.water': 'الرياضات المائية'
+'section.sport.winter': 'الرياضات الشتوية'
+'section.sport.outdoor': 'الأنشطة الخارجية والتسلق'
+'section.sport.cycling': 'ركوب الدراجات'
+'section.events.concerts': 'الحفلات والموسيقى'
+'section.events.weddings': 'حفلات الزفاف'
+'section.events.festivals': 'المهرجانات والتقاليد'
+'section.events.stage': 'المسرح والرقص'
+'section.events.parties': 'الحفلات والحياة الليلية'
+'section.travel.europe': أوروبا
+'section.travel.asia': آسيا
+'section.travel.africa': أفريقيا
+'section.travel.americas': الأمريكتان
+'section.travel.oceania': أوقيانوسيا
+'section.travel.cities': المدن
+'section.travel.people-culture': 'الشعوب والثقافة'
+'section.travel.reportage': 'ريبورتاج السفر'
+'section.night.city': 'المدينة ليلاً'
+'section.night.stars': 'النجوم والسماء'
+'section.night.stars.milky-way': 'درب التبانة'
+'section.night.stars.trails': 'مسارات النجوم'
+'section.night.stars.moon': القمر
+'section.night.light-painting': 'الرسم بالضوء'
+'section.night.fireworks': 'الألعاب النارية'
+'section.night.blue-hour': 'الساعة الزرقاء'
+'section.night.long-exposure': 'التعريض الطويل'
+'section.black-and-white.portrait': البورتريه
+'section.black-and-white.street': الشارع
+'section.black-and-white.landscape': 'مناظر طبيعية'
+'section.black-and-white.architecture': العمارة
+'section.black-and-white.fine-art': 'الفنون الجميلة'
+'section.black-and-white.still-life': 'الطبيعة الصامتة'
+'section.creative.abstract': التجريد
+'section.creative.motion': 'الحركة والتعريض الطويل'
+'section.creative.multiple': 'التعريض المتعدد'
+'section.creative.composites': 'التركيبات الرقمية'
+'section.creative.infrared': 'الأشعة تحت الحمراء'
+'section.creative.film': 'الفيلم والتصوير التناظري'
+'section.creative.minimal': التقليلية
+'section.creative.textures': 'الملامس والأنماط'
+'section.ki.generated': 'مُولّد بالذكاء الاصطناعي'
+'section.ki.generated.landscape': 'مناظر طبيعية'
+'section.ki.generated.portrait': البورتريهات
+'section.ki.generated.animals': 'الحيوانات والمخلوقات'
+'section.ki.generated.fantasy': 'الفانتازيا والخيال العلمي'
+'section.ki.surreal': 'السريالية والأحلام'
+'section.ki.montage': 'المونتاج والتركيب'
+'section.ki.illustration': 'الرسم التوضيحي واللوحات'
+'section.ki.rendering': 'الرسومات ثلاثية الأبعاد والتصيير'
+'section.ki.upscale': 'التحسين ورفع الدقة'
+'section.ki.experiments': 'التجارب وفن الأوامر'
+'upload.section': القسم
+'upload.subsection': 'القسم الفرعي'
+'upload.all_categories': 'جميع الفئات'
+'upload.choose': 'اختر …'
+'upload.no_subsection': 'بلا قسم فرعي (اختياري)'
+'upload.error.section': 'اختر قسمًا.'
+'photo.category_saved': 'حُفظت الفئة.'
