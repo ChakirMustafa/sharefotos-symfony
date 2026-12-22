@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../schema.json
+security:
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    password_hashers:
+        App\Entity\User: bcrypt
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            # Ensure dev tools and static assets are always allowed
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            user_checker: App\Security\UserChecker
+            user_checker_on_refresh: true
+
+            # Le chiamate API non autenticate ricevono un 401 JSON con l'URL di
+            # login; i browser vengono reindirizzati alla pagina di login.
+            entry_point: App\Security\ApiEntryPoint
+
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                # Riusa lo stesso token CSRF del resto dell'app (`meta[name=api-token]`),
+                # cosi' i form e i Web Component condividono un'unica convenzione.
+                csrf_parameter: _token
+                csrf_token_id: api
+                username_parameter: email
+                password_parameter: password
+                success_handler: App\Security\LoginSuccessHandler
+
+            logout:
+                path: app_logout
+                # `app_root` reindirizza alla home nella lingua predefinita.
+                target: app_root
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                path: /
+
+    # Note: Only the *first* matching rule is applied
+    access_control:
+        # Risorse statiche e media pubblici (la visibilita' e' controllata dall'app)
+        - { path: '^/(_profiler|_wdt|assets|build|media|avatar)/', roles: PUBLIC_ACCESS }
+        # Area riservata e API di scrittura richiedono l'accesso
+        - { path: '^/api/', roles: ROLE_USER }
+        - { path: '^/[a-z]{2}/app(/|$)', roles: ROLE_USER }
+        - { path: '^/app(/|$)', roles: ROLE_USER }
+        # Tutto il resto (vetrina, pagine legali, profili pubblici) e' aperto
+        - { path: '^/', roles: PUBLIC_ACCESS }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10
