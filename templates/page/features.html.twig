@@ -32,7 +32,7 @@
                 <div class="feat-grid">
                     {% for f in tab.features %}
                         <article class="card pad feat-card">
-                            <h3 class="feat-title">{{ ('features.' ~ f.key ~ '.t')|trans }}{% if f.pro %}<span class="pro-tag">{{ 'features.pro_tag'|trans }}</span>{% endif %}</h3>
+                            <h3 class="feat-title">{{ ('features.' ~ f.key ~ '.t')|trans }}{% if f.pro|default(false) %}<span class="pro-tag">{{ 'features.pro_tag'|trans }}</span>{% endif %}</h3>
                             <p class="small soft">{{ ('features.' ~ f.key ~ '.d')|trans(limits[f.key]|default({})) }}</p>
                             <a href="{{ u(f.route, f.params|default({})) }}" class="feat-link small">{{ 'features.open'|trans }} →</a>
                         </article>

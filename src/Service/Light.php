@@ -487,14 +487,14 @@ final class Light
         switch ($key) {
             case 'react':
                 return (int) $this->em->createQueryBuilder()
-                    ->select('COUNT(r.id)')->from(\App\Entity\Reaction::class, 'r')
+                    ->select('COUNT(r.user)')->from(\App\Entity\Reaction::class, 'r')
                     ->join('r.photo', 'p')
                     ->andWhere('r.user = :user')->andWhere('r.createdAt >= :since')->andWhere('p.user <> :user')
                     ->setParameter('user', $user)->setParameter('since', $since)
                     ->getQuery()->getSingleScalarResult();
             case 'new_people':
                 return (int) $this->em->createQueryBuilder()
-                    ->select('COUNT(r.id)')->from(\App\Entity\Reaction::class, 'r')
+                    ->select('COUNT(r.user)')->from(\App\Entity\Reaction::class, 'r')
                     ->join('r.photo', 'p')->join('p.user', 'pu')
                     ->andWhere('r.user = :user')->andWhere('r.createdAt >= :since')->andWhere('p.user <> :user')
                     ->andWhere('NOT EXISTS (SELECT 1 FROM App\Entity\Follow f WHERE f.followed = pu AND f.follower = :user)')
@@ -519,7 +519,7 @@ final class Light
                     ->getQuery()->getSingleScalarResult();
             case 'follow':
                 return (int) $this->em->createQueryBuilder()
-                    ->select('COUNT(f.id)')->from(\App\Entity\Follow::class, 'f')
+                    ->select('COUNT(f.follower)')->from(\App\Entity\Follow::class, 'f')
                     ->andWhere('f.follower = :user')->andWhere('f.createdAt >= :since')
                     ->setParameter('user', $user)->setParameter('since', $since)
                     ->getQuery()->getSingleScalarResult();

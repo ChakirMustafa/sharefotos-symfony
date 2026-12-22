@@ -9,7 +9,9 @@ doctrine:
         profiling_collect_backtrace: '%kernel.debug%'
 
         types:
-            uuid: Symfony\Bridge\Doctrine\Types\UuidType
+            # Su PostgreSQL resta il tipo nativo; su SQLite (anteprima locale)
+            # salva l'UUID come testo per far combaciare i parametri stringa.
+            uuid: App\Doctrine\UuidType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore

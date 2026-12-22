@@ -13,6 +13,7 @@ use IntlDateFormatter;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extension\AbstractExtension;
+use Twig\Extension\GlobalsInterface;
 use Twig\TwigFunction;
 
 /**
@@ -20,7 +21,7 @@ use Twig\TwigFunction;
  * URL dei media, cataloghi di dominio (generi, reazioni, piani) e helper di
  * formattazione. E' l'equivalente Twig di src/views/ui.ts e src/lib/*.ts.
  */
-final class AppExtension extends AbstractExtension
+final class AppExtension extends AbstractExtension implements GlobalsInterface
 {
     /** Path SVG (viewBox 0 0 24 24) delle icone dell'interfaccia. */
     public const ICONS = [
@@ -317,16 +318,36 @@ final class AppExtension extends AbstractExtension
 
     public function dateLong(\DateTimeInterface $date, bool $year = false): string
     {
-        $formatter = new IntlDateFormatter(
-            $this->translator->getLocale(),
-            IntlDateFormatter::LONG,
-            IntlDateFormatter::NONE,
-            null,
-            null,
-            $year ? 'd MMMM y' : 'd MMMM',
-        );
+        return $this->intlDate($date, $year ? 'd MMMM y' : 'd MMMM');
+    }
 
-        return (string) $formatter->format($date);
+    /**
+     * Formatta una data in forma lunga localizzata. Se l'estensione `intl`
+     * non e' installata, il polyfill di Symfony supporta solo la locale "en":
+     * in quel caso si ripiega sull'inglese e, in ultima istanza, su un formato
+     * numerico, senza mai interrompere il rendering.
+     */
+    private function intlDate(\DateTimeInterface $date, string $pattern): string
+    {
+        foreach (array_unique([$this->translator->getLocale(), 'en']) as $locale) {
+            try {
+                $formatter = new IntlDateFormatter(
+                    $locale,
+                    IntlDateFormatter::LONG,
+                    IntlDateFormatter::NONE,
+                    null,
+                    null,
+                    $pattern,
+                );
+                $out = $formatter->format($date);
+
+                return false === $out ? $date->format('Y-m-d') : (string) $out;
+            } catch (\Throwable) {
+                // Locale non supportata dal polyfill: provo la successiva.
+            }
+        }
+
+        return $date->format('Y-m-d');
     }
 
     /**
@@ -347,16 +368,7 @@ final class AppExtension extends AbstractExtension
     /** Mese e anno per esteso, per la riga "membro da ..." del profilo. */
     public function monthLong(\DateTimeInterface $date): string
     {
-        $formatter = new IntlDateFormatter(
-            $this->translator->getLocale(),
-            IntlDateFormatter::LONG,
-            IntlDateFormatter::NONE,
-            null,
-            null,
-            'MMMM y',
-        );
-
-        return (string) $formatter->format($date);
+        return $this->intlDate($date, 'MMMM y');
     }
 
     /** Stato di una sfida rispetto all'istante corrente: open, upcoming o closed. */

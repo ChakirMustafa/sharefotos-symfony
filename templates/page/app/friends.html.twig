@@ -12,7 +12,7 @@
 {% block content %}
 {% set pending_in = received|filter(r => r.status == 'PENDING')|length %}
 {% set pending_out = sent|filter(r => r.status == 'PENDING')|length %}
-{% set tabs = [['friends', friends|length], ['received', pending_in], ['sent', pending_out]] %}
+{% set tabs = {'friends': friends|length, 'received': pending_in, 'sent': pending_out} %}
 
 <div class="stack" style="max-width:760px;--gap:20px">
     <div>

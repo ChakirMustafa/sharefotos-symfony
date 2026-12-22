@@ -10,7 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
-use Symfony\Component\Security\Http\EntryPoint\LoginUrlAuthenticationEntryPoint;
+use Symfony\Component\Security\Http\EntryPoint\RedirectAuthenticationEntryPoint;
+use Symfony\Component\Security\Http\HttpUtils;
 
 /**
  * Entry point del firewall `main`: le chiamate API non autenticate ricevono un
@@ -19,11 +20,11 @@ use Symfony\Component\Security\Http\EntryPoint\LoginUrlAuthenticationEntryPoint;
  */
 final class ApiEntryPoint implements AuthenticationEntryPointInterface
 {
-    private readonly LoginUrlAuthenticationEntryPoint $login;
+    private readonly RedirectAuthenticationEntryPoint $login;
 
     public function __construct(private readonly UrlGeneratorInterface $urlGenerator)
     {
-        $this->login = new LoginUrlAuthenticationEntryPoint('app_login', $urlGenerator);
+        $this->login = new RedirectAuthenticationEntryPoint(new HttpUtils($urlGenerator), 'app_login');
     }
 
     public function start(Request $request, ?AuthenticationException $authException = null): Response

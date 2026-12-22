@@ -566,7 +566,7 @@ final class Coach
     private function countReactions(User $user, \DateTimeImmutable $from, \DateTimeImmutable $to): int
     {
         return (int) $this->em->createQueryBuilder()
-            ->select('COUNT(r.id)')->from(Reaction::class, 'r')
+            ->select('COUNT(r.user)')->from(Reaction::class, 'r')
             ->join('r.photo', 'p')
             ->andWhere('p.user = :user')->andWhere('r.createdAt >= :from')->andWhere('r.createdAt < :to')
             ->setParameter('user', $user)->setParameter('from', $from)->setParameter('to', $to)

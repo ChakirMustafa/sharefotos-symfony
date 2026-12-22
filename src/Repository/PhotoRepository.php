@@ -66,7 +66,7 @@ final class PhotoRepository extends ServiceEntityRepository
         }
 
         if ('popular' === $order) {
-            $qb->addSelect('(SELECT COUNT(r.id) FROM App\Entity\Reaction r WHERE r.photo = p) AS HIDDEN likes')
+            $qb->addSelect('(SELECT COUNT(r.user) FROM App\Entity\Reaction r WHERE r.photo = p) AS HIDDEN likes')
                 ->orderBy('likes', 'DESC')
                 ->addOrderBy('p.createdAt', 'DESC');
         } else {

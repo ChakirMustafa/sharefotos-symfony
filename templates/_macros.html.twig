@@ -196,7 +196,7 @@
 
 {% macro report_dialog() %}
 <dialog class="report-dialog" aria-labelledby="report-h">
-  <form method="post" action="{{ u('app_report') }}" class="stack" style="--gap:14px" data-report>
+  <form method="post" action="{{ u('api_report') }}" class="stack" style="--gap:14px" data-report>
     <input type="hidden" name="_token" value="{{ ctx.csrf }}"><input type="hidden" name="photo" value=""><input type="hidden" name="comment" value="">
     <h2 class="h3 row nowrap" style="--gap:8px" id="report-h" data-photo-title="{{ 'report.photo'|trans }}" data-comment-title="{{ 'report.comment'|trans }}">{{ _self.icon('flag') }}<span>{{ 'report.photo'|trans }}</span></h2>
     <fieldset class="stack" style="--gap:6px"><legend class="label">{{ 'report.reason'|trans }}</legend>

@@ -23,7 +23,7 @@
 {% block body %}
     {% set user = ctx.user %}
     {% set counts = ctx.counts %}
-    {% set mine = [
+    {% set me_menu = [
         {'route': 'app_me',          'key': 'nav.me',         'icon': 'me',       'match': ['/app/me', '/app/photo'], 'params': {}},
         {'route': 'app_friends',     'key': 'friends.title',  'icon': 'friends',  'match': ['/app/friends'], 'params': {}},
         {'route': 'app_portfolio',   'key': 'portfolio.title','icon': 'folio',    'match': ['/app/portfolio'], 'params': {}},
@@ -72,7 +72,7 @@
                         <summary aria-label="{{ 'nav.account'|trans }}" title="{{ 'nav.account'|trans }}">{{ ui.avatar(user, 'xs') }}{% if counts.friends %}<span class="dot" aria-hidden="true"></span>{% endif %}</summary>
                         <div class="menu-pop">
                             <a href="{{ u('app_profile', {username: user.username}) }}" class="um-head">{{ ui.avatar(user, 'sm') }}<span style="min-width:0"><b class="truncate" style="display:block">{{ user.name }}</b><span class="xs muted truncate" style="display:block">@{{ user.username }} · {{ plan_label(user) }}</span></span></a>
-                            {% for item in mine %}
+                            {% for item in me_menu %}
                                 <a href="{{ u(item.route, item.params) }}"{% if item.match is not empty and ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.key|trans }}</span>{% if item.route == 'app_friends' and counts.friends %}<span class="badge badge-pink">{{ counts.friends }}</span>{% endif %}</a>
                             {% endfor %}
                             {% if is_admin(user) %}
