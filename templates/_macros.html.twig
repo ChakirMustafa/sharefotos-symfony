@@ -1,0 +1,435 @@
+{#
+ # Design system dell'interfaccia: icone, avatar, card foto, riquadri,
+ # selettori di tema/lingua e dialoghi. E' il porting Twig di src/views/ui.ts.
+ #}
+
+{% macro icon(name, size = 0) %}
+{%- set d = icons[name]|default('') -%}
+{%- if size -%}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}"/></svg>
+{%- else -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg>
+{%- endif -%}
+{% endmacro %}
+
+{% macro logo(href) %}
+<a href="{{ href }}" class="logo" aria-label="Fotoshare">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8ff3d"/><path d="M7 12.5V7h5.5M19.5 7H25v5.5M25 19.5V25h-5.5M12.5 25H7v-5.5" fill="none" stroke="#0b0d10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="13" r="3" fill="#0b0d10"/></svg>
+  <span class="logo-word">fotoshare</span>
+</a>
+{% endmacro %}
+
+{% macro avatar(u, size = 'sm', ring = false) %}
+{%- if u -%}
+<span class="avatar av-{{ size }} av-c{{ (u.username|length % 5) + 1 }}{{ u.plan == 'PRO' ? ' ring is-pro' : (ring ? ' ring' : '') }}" aria-hidden="true">{% if u.avatarKey %}<img src="{{ avatar_url(u) }}" alt="" loading="lazy" decoding="async">{% else %}{{ initial(u) }}{% endif %}</span>
+{%- endif -%}
+{% endmacro %}
+
+{% macro pro_tag(u) %}
+{%- if u and u.plan == 'PRO' -%}<span class="pro-tag" title="Prime">PRIME</span>{%- endif -%}
+{% endmacro %}
+
+{% macro hidden() %}<input type="hidden" name="_token" value="{{ ctx.csrf }}">{% endmacro %}
+
+{% macro avatar_edit(size = 'lg', aside = '') %}
+{%- set u = ctx.user -%}
+{%- set cam -%}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{%- endset -%}
+<si-avatar-crop{% if aside %} class="row" style="--gap:20px"{% endif %}>
+  <button type="button" class="avatar-edit" data-open title="{{ 'avatar.change'|trans }}" aria-label="{{ 'avatar.change'|trans }}">{{ _self.avatar(u, size, true) }}<span class="avatar-cam">{{ cam|raw }}</span></button>
+  {{ aside }}
+  <dialog class="modal" data-ref="dialog" aria-label="{{ 'avatar.title'|trans }}">
+    <div class="row between"><h2 class="h3">{{ 'avatar.title'|trans }}</h2><button type="button" class="icon-btn" data-ref="close" aria-label="{{ 'avatar.cancel'|trans }}">✕</button></div>
+    <form method="post" enctype="multipart/form-data" action="{{ u('app_settings_avatar') }}" class="stack mt-4" style="--gap:16px" data-busy>
+      {{ _self.hidden() }}
+      <input type="hidden" name="cx" data-ref="cx"><input type="hidden" name="cy" data-ref="cy"><input type="hidden" name="cs" data-ref="cs"><input type="hidden" name="back" value="{{ ctx.here }}">
+      <input id="avatar-file" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" data-ref="file">
+      <label for="avatar-file" class="crop-pick" data-ref="pick">{{ cam|raw }}<b>{{ 'avatar.choose'|trans }}</b><span class="xs muted">{{ 'avatar.help'|trans }}</span></label>
+      <div class="stack" style="--gap:14px" data-ref="editor" hidden>
+        <div class="crop" data-ref="stage" tabindex="0" aria-label="{{ 'avatar.crop_hint'|trans }}"><img alt="" draggable="false" data-ref="img"></div>
+        <label class="crop-zoom"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"/></svg><input type="range" min="1" max="5" step="0.01" value="1" data-ref="zoom" aria-label="{{ 'avatar.zoom'|trans }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"/></svg></label>
+        <p class="xs muted center">{{ 'avatar.crop_hint'|trans }}</p>
+      </div>
+      <div class="row between crop-foot">
+        <span>
+          <label for="avatar-file" class="btn btn-ghost btn-sm" data-ref="other" hidden>{{ 'avatar.other'|trans }}</label>
+          {% if u.avatarKey %}<button class="link-btn small muted" form="avatar-remove" data-ref="remove">{{ 'avatar.remove'|trans }}</button>{% endif %}
+        </span>
+        <span class="row" style="--gap:8px"><button type="button" class="btn btn-ghost" data-ref="cancel">{{ 'avatar.cancel'|trans }}</button><button class="btn btn-lime" data-ref="save" disabled data-busy-text="…">{{ 'avatar.save'|trans }}</button></span>
+      </div>
+    </form>
+    {% if u.avatarKey %}<form method="post" action="{{ u('app_settings_avatar') }}" id="avatar-remove" hidden>{{ _self.hidden() }}<input type="hidden" name="remove" value="on"><input type="hidden" name="back" value="{{ ctx.here }}"></form>{% endif %}
+  </dialog>
+</si-avatar-crop>
+{% endmacro %}
+
+{% macro img(photo, variant = 'thumb', cls = '', eager = false, zoom = false) %}
+<img src="{{ media_url(photo, variant) }}" alt="{{ photo.title }}" class="ph {{ cls }}"{% if photo.width and photo.height %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %}{% if zoom %} data-zoom="{{ media_url(photo, 'full') }}"{% endif %} loading="{{ eager ? 'eager' : 'lazy' }}" decoding="async">
+{% endmacro %}
+
+{% macro follow(user, following, small = true) %}
+{%- if ctx.user and ctx.user.username != user.username -%}
+<si-follow url="{{ u('api_follow', {username: user.username}) }}" user="{{ user.username }}" on="{{ 'follow.following'|trans }}" off="{{ 'follow.follow'|trans }}">
+  <button type="button" class="btn {{ following ? 'btn-ghost' : 'btn-lime' }}{{ small ? ' follow-btn' : '' }}" aria-pressed="{{ following ? 'true' : 'false' }}">{{ (following ? 'follow.following' : 'follow.follow')|trans }}</button>
+</si-follow>
+{%- endif -%}
+{% endmacro %}
+
+{% macro post(item, zoom = false, eager = false, view = false) %}
+{%- set p = item.photo -%}
+{%- set me = ctx.user -%}
+<si-post class="post" id="post-{{ p.id }}" href="{{ u('app_photo', {id: p.id}) }}" url="{{ u('api_react', {id: p.id}) }}" save-url="{{ u('api_save', {id: p.id}) }}" back-label="{{ 'action.back'|trans }}" author-plan="{{ p.user.plan }}" mine="{{ item.mine|default('') }}"{{ view ? ' open-view' : '' }}>
+  <header class="post-head">
+    <a href="{{ u('app_profile', {username: p.user.username}) }}">{{ _self.avatar(p.user, 'sm', true) }}</a>
+    <div class="who">
+      <span class="name-row"><a href="{{ u('app_profile', {username: p.user.username}) }}" class="name">{{ p.user.name }}</a>{{ _self.pro_tag(p.user) }}</span>
+      <p class="meta">@{{ p.user.username }} · {{ ('genre.' ~ p.genre)|trans }} · {{ time_ago(p.createdAt) }}{% if p.place %} · {% if p.lat is not null %}<a href="{{ u('app_explore') }}?photo={{ p.id }}">📍 {{ p.place }}</a>{% else %}📍 {{ p.place }}{% endif %}{% endif %}</p>
+    </div>
+    {% if me and me.username != p.user.username and not item.following %}{{ _self.follow(p.user, false) }}{% endif %}
+  </header>
+  {% if item.spotlight %}<p class="post-flag"><span aria-hidden="true">✦</span> {{ 'light.spotlight_label'|trans }}</p>{% endif %}
+  {% if item.welcome %}<p class="post-flag welcome"><span aria-hidden="true">✦</span> {{ 'light.welcome_label'|trans({'%n%': 8}) }}</p>{% endif %}
+  <div class="post-media" data-ref="media">
+    {{ _self.img(p, 'full', '', eager, zoom) }}
+    <span class="tags">{% if item.critiqueOpen %}<span class="badge badge-solid">{{ 'critique.badge'|trans }}</span>{% endif %}</span>
+    <span class="burst" data-ref="burst" aria-hidden="true">❤️</span>
+  </div>
+  <div class="post-actions">
+    <div style="position:relative">
+      <button type="button" class="react-btn" aria-pressed="{{ item.mine ? 'true' : 'false' }}" aria-label="{{ 'reaction.react'|trans }}" data-ref="button">
+        <span class="em" data-ref="emoji">{{ item.mine ? reaction_emoji(item.mine) : '🤍' }}</span>
+        <span data-ref="total" class="tabular">{{ item.likes }}</span>
+      </button>
+      <div class="picker" data-ref="picker" hidden>
+        {% for kind, em in reactions %}<button type="button" data-kind="{{ kind }}" title="{{ ('reaction.' ~ kind)|trans }}">{{ em }}</button>{% endfor %}
+      </div>
+    </div>
+    <button type="button" class="icon-btn" data-ref="open" aria-label="{{ 'reaction.choose'|trans }}" title="{{ 'reaction.choose'|trans }}">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01M19 3v4M17 5h4"/></svg>
+    </button>
+    <a href="{{ u('app_photo', {id: p.id}) }}#comments" class="icon-btn" aria-label="{{ 'comments.title'|trans }}">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg><span class="small semi">{{ item.comments }}</span>
+    </a>
+    <span class="grow"></span>
+    {% if me %}<button type="button" class="icon-btn save-btn" data-ref="save" aria-pressed="{{ item.saved ? 'true' : 'false' }}" aria-label="{{ 'post.save'|trans }}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>{% endif %}
+  </div>
+  <div class="post-body">
+    <p class="reactions-line"><span class="ems" data-ref="top">{% for k in item.top %}{{ reaction_emoji(k) }}{% endfor %}</span>{% if item.likes > 0 %}<span class="muted">{{ 'reaction.count'|trans({'%count%': item.likes}) }}</span>{% endif %}</p>
+    <a href="{{ u('app_photo', {id: p.id}) }}" class="post-title" style="display:block">{{ p.title }}</a>
+    {% if p.description %}{{ _self.translatable('photo', p.id, p.description, p.lang, 'post-caption clamp-3') }}{% endif %}
+    {% if item.comments > 0 %}<a href="{{ u('app_photo', {id: p.id}) }}#comments" class="small muted" style="display:block;margin-top:8px">{{ 'comments.view_all'|trans({'%count%': item.comments}) }}</a>{% endif %}
+    {% if me %}
+    <form method="post" action="{{ u('app_photo_comment', {id: p.id}) }}" class="quick-comment">
+      <input type="hidden" name="_token" value="{{ ctx.csrf }}">
+      <input type="hidden" name="back" value="{{ ctx.here }}#post-{{ p.id }}">
+      {{ _self.avatar(me, 'xs') }}
+      <label class="sr-only" for="qc-{{ p.id }}">{{ 'comments.add'|trans }}</label>
+      <input id="qc-{{ p.id }}" name="body" placeholder="{{ 'comments.placeholder_short'|trans }}" minlength="2" maxlength="1000" required autocomplete="off">
+      <button>{{ 'comments.post'|trans }}</button>
+    </form>
+    {% endif %}
+  </div>
+</si-post>
+{% endmacro %}
+
+{% macro comment(k) %}
+{%- set me = ctx.user -%}
+<div class="comment" id="c-{{ k.id }}">
+  <a href="{{ u('app_profile', {username: k.user.username}) }}">{{ _self.avatar(k.user, 'sm') }}</a>
+  <div class="bubble">
+    <p style="margin:0;color:var(--text)"><a href="{{ u('app_profile', {username: k.user.username}) }}" class="semi small">{{ k.user.name }}</a>{{ _self.pro_tag(k.user) }} <span class="xs muted">· {{ time_ago(k.createdAt) }}</span></p>
+    {{ _self.translatable('comment', k.id, k.body, k.lang, '') }}
+    {% if me %}
+    <div class="row mt-1" style="--gap:14px">
+      {% if k.parent is null %}<a href="?reply={{ k.id }}#reply-{{ k.id }}" class="link-btn">{{ 'comments.reply'|trans }}</a>{% endif %}
+      {% if me.id.toRfc4122 != k.user.id.toRfc4122 %}{{ _self.report_button(null, k.id) }}{% endif %}
+      {% if me.id.toRfc4122 == k.user.id.toRfc4122 or is_admin(me) %}<form method="post" action="{{ u('app_comment_delete', {id: k.id}) }}">{{ _self.hidden() }}<button class="link-btn">{{ 'action.delete'|trans }}</button></form>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro tile(item, showAuthor = true, gallery = false) %}
+{%- set p = item.photo -%}
+<a href="{{ u('app_photo', {id: p.id}) }}" class="tile"{{ gallery ? ' data-gallery-photo' : '' }}>
+  {{ _self.img(p, 'thumb') }}
+  {% if item.critiqueOpen %}<span class="flag badge badge-solid">{{ 'critique.badge'|trans }}</span>{% endif %}
+  <span class="ov"><span style="min-width:0"><span class="ttl truncate" style="display:block">{{ p.title }}</span>{% if showAuthor %}<span class="by truncate" style="display:block">{{ p.user.name }}</span>{% endif %}</span>
+  <span class="stat">{% for k in item.top|slice(0, 2) %}{{ reaction_emoji(k) }}{% endfor %} {{ item.likes }}</span></span>
+</a>
+{% endmacro %}
+
+{% macro masonry(items, empty = 'empty.photos', showAuthor = true, gallery = false) %}
+{%- if items|length -%}
+<div class="masonry"{{ gallery ? ' data-gallery'|raw : '' }}{% if gallery %} data-gallery-previous="{{ 'photo.previous'|trans }}" data-gallery-next="{{ 'photo.next'|trans }}"{% endif %}>
+  {% for item in items %}{{ _self.tile(item, showAuthor, gallery) }}{% endfor %}
+</div>
+{%- else -%}
+<div class="empty">{{ empty|trans }}</div>
+{%- endif -%}
+{% endmacro %}
+
+{% macro translatable(type, id, text, lang, cls = '') %}
+{%- if lang != ctx.locale and not (ctx.user and plan_feature(ctx.user, 'translate')) -%}
+<p class="{{ cls }} pre">{{ text }}</p><a class="link-btn translate" href="{{ u('app_home') }}#pricing">{{ 'translate.upgrade'|trans({'%plan%': plan_names[first_plan_with('translate')]}) }} · {{ lang|upper }}</a>
+{%- elseif lang != ctx.locale -%}
+<si-translate url="{{ u('api_translate', {type: type, id: id}) }}?lang={{ ctx.locale }}" show="{{ 'translate.show'|trans }}" original="{{ 'translate.original'|trans }}" loading="{{ 'translate.loading'|trans }}">
+  <p class="{{ cls }} pre" data-ref="text">{{ text }}</p>
+  <button type="button" class="link-btn translate" data-ref="button">{{ 'translate.show'|trans }} · {{ lang|upper }}</button>
+</si-translate>
+{%- else -%}
+<p class="{{ cls }} pre">{{ text }}</p>
+{%- endif -%}
+{% endmacro %}
+
+{% macro category_trail(paths) %}
+<span class="crumbs">{% for path in paths %}{% set parts = path|split('.') %}{% set genre = parts[0] %}{% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ u('app_explore', {genre: genre}) }}">{{ ('genre.' ~ genre)|trans }}</a>{% for i in 1..(parts|length - 1) %}{% set sub = parts|slice(0, i + 1)|join('.') %}<span aria-hidden="true"> › </span><a href="{{ u('app_explore', {genre: genre, section: sub}) }}">{{ ('section.' ~ genre ~ '.' ~ sub)|trans }}</a>{% endfor %}{% endfor %}</span>
+{% endmacro %}
+
+{% macro report_button(photoId = null, commentId = null) %}
+{%- if photoId -%}
+<button type="button" class="report-btn" data-report-open data-photo="{{ photoId }}">{{ _self.icon('flag') }}{{ 'report.photo'|trans }}</button>
+{%- else -%}
+<button type="button" class="link-btn" data-report-open data-comment="{{ commentId }}">{{ 'report.title'|trans }}</button>
+{%- endif -%}
+{% endmacro %}
+
+{% macro report_dialog() %}
+<dialog class="report-dialog" aria-labelledby="report-h">
+  <form method="post" action="{{ u('app_report') }}" class="stack" style="--gap:14px" data-report>
+    <input type="hidden" name="_token" value="{{ ctx.csrf }}"><input type="hidden" name="photo" value=""><input type="hidden" name="comment" value="">
+    <h2 class="h3 row nowrap" style="--gap:8px" id="report-h" data-photo-title="{{ 'report.photo'|trans }}" data-comment-title="{{ 'report.comment'|trans }}">{{ _self.icon('flag') }}<span>{{ 'report.photo'|trans }}</span></h2>
+    <fieldset class="stack" style="--gap:6px"><legend class="label">{{ 'report.reason'|trans }}</legend>
+      {% for reason in report_reasons %}<label class="report-reason"><input type="radio" name="reason" value="{{ reason }}" required> <span>{{ ('report.r.' ~ reason)|trans }}</span></label>{% endfor %}
+    </fieldset>
+    <div><div class="row between"><label class="label" for="report-note">{{ 'report.note'|trans }}</label><span class="xs muted" data-count-for="report-note"></span></div>
+      <textarea class="input" id="report-note" name="note" rows="3" maxlength="500" placeholder="{{ 'report.note_ph'|trans }}"></textarea></div>
+    <p class="alert alert-error small" data-ref="error" hidden></p>
+    <div class="row" style="--gap:8px;justify-content:flex-end"><button type="button" class="btn btn-ghost" data-report-cancel>{{ 'messages.cancel'|trans }}</button><button class="btn btn-danger">{{ 'report.send'|trans }}</button></div>
+  </form>
+  <div class="stack center" style="--gap:12px" data-ref="done" hidden><p class="h3">✓</p><p data-ref="done-text"></p><div><button type="button" class="btn btn-ghost" data-report-cancel>{{ 'messages.close'|trans }}</button></div></div>
+</dialog>
+{% endmacro %}
+
+{% macro flashes() %}
+{%- set items = ctx.flashes -%}
+{%- if items|length -%}
+<div class="flashes">
+  {% for f in items %}
+  {% if f.type == 'light' %}
+  <p class="alert alert-ok light-flash" role="status"><b>+{{ f.msg }} ✦</b> {{ 'light.flash'|trans }} · <a class="link" href="{{ u('app_home') }}#light">{{ 'light.see'|trans }}</a></p>
+  {% else %}
+  <p class="alert {{ f.type == 'error' ? 'alert-error' : (f.type == 'light_hint' ? 'alert-warn' : 'alert-ok') }}" role="{{ f.type == 'error' ? 'alert' : 'status' }}">{{ f.msg|trans(f.params) }}</p>
+  {% endif %}
+  {% endfor %}
+</div>
+{%- endif -%}
+{% endmacro %}
+
+{% macro friend_button(other, rel) %}
+{%- set me = ctx.user -%}
+{%- if not me -%}
+<a class="btn btn-ghost" href="{{ u('app_login', {next: ctx.here}) }}">{{ 'friends.add'|trans }}</a>
+{%- elseif me.id != other.id -%}
+{%- set back = ctx.here -%}
+{%- set req = u('app_friend_request', {username: other.username}) -%}
+{%- set accept = rel.id ? u('app_friend_accept', {id: rel.id}) : '' -%}
+{%- set decline = rel.id ? u('app_friend_decline', {id: rel.id}) : '' -%}
+{%- set cancel = rel.id ? u('app_friend_cancel', {id: rel.id}) : '' -%}
+{%- if rel.status == 'friends' -%}
+<details class="menu"><summary class="btn btn-ghost">✓ {{ 'friends.are_friends'|trans }}</summary><div class="menu-pop">
+  <form method="post" action="{{ u('app_friend_remove', {username: other.username}) }}">{{ _self.hidden() }}<input type="hidden" name="back" value="{{ back }}"><button class="btn btn-danger btn-sm">{{ 'friends.remove'|trans }}</button></form>
+</div></details>
+{%- elseif rel.status == 'received' -%}
+<form method="post" action="{{ accept }}">{{ _self.hidden() }}<input type="hidden" name="back" value="{{ back }}"><button class="btn btn-lime">{{ 'friends.accept'|trans }}</button></form>
+<form method="post" action="{{ decline }}">{{ _self.hidden() }}<input type="hidden" name="back" value="{{ back }}"><button class="btn btn-ghost">{{ 'friends.decline'|trans }}</button></form>
+{%- elseif rel.status == 'sent' -%}
+<details class="menu"><summary class="btn btn-ghost">⏳ {{ 'friends.pending_sent'|trans }}</summary><div class="menu-pop">
+  <form method="post" action="{{ cancel }}">{{ _self.hidden() }}<input type="hidden" name="back" value="{{ back }}"><button class="btn btn-ghost btn-sm">{{ 'friends.cancel'|trans }}</button></form>
+</div></details>
+{%- elseif rel.status == 'declined' -%}
+<button class="btn btn-ghost" disabled>{{ 'friends.status.DECLINED'|trans }}</button>
+{%- else -%}
+<form method="post" action="{{ req }}">{{ _self.hidden() }}<input type="hidden" name="back" value="{{ back }}"><button class="btn btn-ghost">＋ {{ 'friends.add'|trans }}</button></form>
+{%- endif -%}
+{%- endif -%}
+{% endmacro %}
+
+{% macro vote_button(k, voted, next = '') %}
+{%- set me = ctx.user -%}
+{%- set star -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>{%- endset -%}
+{%- if me and me.id.toRfc4122 == k.photo.user.id.toRfc4122 -%}
+<span class="vote-btn is-own" title="{{ 'vote.own_hint'|trans }}">{{ star|raw }}<b class="tabular">{{ k.votes }}</b><span class="sr-only">{{ 'vote.count'|trans({'%count%': k.votes}) }}</span><span class="vote-lbl">{{ 'vote.yours'|trans }}</span></span>
+{%- elseif plan_feature(me, 'vote') -%}
+<si-vote url="{{ u('api_candidate_vote', {id: k.id}) }}?lang={{ ctx.locale }}" on="{{ 'vote.voted'|trans }}" off="{{ 'vote.vote'|trans }}" next="{{ next }}">
+  <button type="button" class="vote-btn" aria-pressed="{{ voted ? 'true' : 'false' }}">{{ star|raw }}<b class="tabular" data-ref="count">{{ k.votes }}</b><span class="vote-lbl" data-ref="label">{{ (voted ? 'vote.voted' : 'vote.vote')|trans }}</span></button>
+</si-vote>
+{%- else -%}
+<a class="vote-btn is-locked" href="{{ me ? u('app_pricing', {from: 'vote'}) : u('app_login', {next: ctx.here}) }}" title="{{ 'vote.pro_only_hint'|trans }}">{{ star|raw }}<b class="tabular">{{ k.votes }}</b><span class="sr-only">{{ 'vote.count'|trans({'%count%': k.votes}) }} ·</span><span class="vote-lbl">{{ (me ? 'vote.pro_to_vote' : 'vote.login_to_vote')|trans }}</span></a>
+{%- endif -%}
+{% endmacro %}
+
+{% macro theme_switch() %}
+{%- set theme_icons = {light: '☀️', dark: '🌙', system: '💻'} -%}
+<si-theme>
+  <details class="lang theme">
+    <summary aria-label="{{ 'theme.label'|trans }}" title="{{ 'theme.label'|trans }}"><span data-ref="icon">{{ theme_icons[ctx.theme] }}</span></summary>
+    <ul>{% for t in ['light', 'dark', 'system'] %}<li><button type="button" data-theme-choice="{{ t }}" data-icon="{{ theme_icons[t] }}" aria-pressed="{{ t == ctx.theme ? 'true' : 'false' }}"><span>{{ theme_icons[t] }} {{ ('theme.' ~ t)|trans }}</span></button></li>{% endfor %}</ul>
+  </details>
+</si-theme>
+{% endmacro %}
+
+{% macro lang_switch() %}
+<details class="lang">
+  <summary aria-label="{{ 'nav.language'|trans }}">🌐 {{ ctx.locale }}</summary>
+  <ul>{% for code, label in locales %}<li><a href="{{ path('app_lang', {locale: code, to: ctx.here}) }}" aria-current="{{ code == ctx.locale ? 'true' : 'false' }}"><span>{{ label }}</span><span class="muted">{{ code|upper }}</span></a></li>{% endfor %}</ul>
+</details>
+{% endmacro %}
+
+{#
+ # Riquadro mostrato dove si ferma il piano corrente: cosa manca e quale piano
+ # lo sblocca. Porting di upgradeBox() di src/views/ui.ts.
+ #}
+{% macro upgrade_box(plan, title, text) %}
+<section class="card pad upgrade-box"><span class="badge badge-solid">✦ {{ plan }}</span><h2 class="h3 mt-3">{{ title }}</h2><p class="soft mt-2">{{ text }}</p>
+  <div class="row mt-4" style="--gap:8px"><a class="btn btn-lime" href="{{ u('app_pricing') }}">{{ 'upgrade.cta'|trans({'%plan%': plan}) }}</a><a class="btn btn-ghost" href="{{ u('app_pricing') }}#faq">{{ 'upgrade.compare'|trans }}</a></div>
+</section>
+{% endmacro %}
+
+{#
+ # Firma JSON di un ramo dell'albero delle categorie: [chiave, etichetta,
+ # figli]. E' una macro ricorsiva perche' l'albero serve come stringa JSON
+ # nell'attributo `tree` dell'elemento <si-category>.
+ #}
+{% macro cat_json(genre, nodes, prefix) -%}
+{%- set out = [] -%}
+{%- for node in nodes -%}
+{%- set path = prefix ~ node.key -%}
+{%- set out = out|merge(['[' ~ (node.key|json_encode) ~ ',' ~ ((('section.' ~ genre ~ '.' ~ path)|trans)|json_encode) ~ ',' ~ _self.cat_json(genre, node.children|default([]), path ~ '.') ~ ']']) -%}
+{%- endfor -%}
+{{- ('[' ~ out|join(',') ~ ']') -}}
+{%- endmacro %}
+
+{#
+ # Selettore gerarchico delle categorie: il primo livello sono i generi, le
+ # sottosezioni i loro figli. Le voci scelte diventano campi "categories"
+ # nascosti (un percorso puntato ciascuno) piu' le etichette rimovibili.
+ # Porting di categoryPicker() di src/views/ui.ts.
+ #}
+{% macro category_picker(categories = [], reset_on_return = false) %}
+{%- set tree = [] -%}
+{%- for g in genres -%}
+{%- set tree = tree|merge(['[' ~ (g|json_encode) ~ ',' ~ ((('genre.' ~ g)|trans)|json_encode) ~ ',' ~ _self.cat_json(g, attribute(sections, g), '') ~ ']']) -%}
+{%- endfor -%}
+{%- set max = plan_feature(ctx.user, 'categories') -%}
+<si-category class="si-cat" tree="{{ '[' ~ tree|join(',') ~ ']' }}" choose="{{ 'upload.choose'|trans }}" root-label="{{ 'upload.all_categories'|trans }}" max="{{ max }}"{% if reset_on_return %} reset-on-return{% endif %} remove="{{ 'action.delete'|trans }}">
+  <label class="label" for="si-cat-trigger">{{ 'upload.genre'|trans }} <span class="muted" data-ref="count"></span></label>
+  <button type="button" id="si-cat-trigger" class="si-cat-trigger" data-ref="trigger" aria-haspopup="listbox" aria-expanded="false"><span class="si-cat-trigger-text" data-ref="text"></span><span class="si-cat-chevron" aria-hidden="true">▾</span></button>
+  <div class="si-cat-panel" data-ref="panel" hidden role="listbox"><div class="si-cat-head"><button type="button" class="si-cat-back" data-ref="back" aria-label="Back">‹</button><div class="si-cat-crumb" data-ref="crumb"></div></div><div class="si-cat-list" data-ref="list"></div></div>
+  <div class="si-cat-chips" data-ref="chips"></div>
+  <span data-ref="inputs">{% for p in categories %}<input type="hidden" name="categories" value="{{ p }}">{% endfor %}</span>
+</si-category>
+{% endmacro %}
+
+{#
+ # Diario di un profilo: foto pubblicate e commenti su foto pubbliche fusi in
+ # una sola linea temporale. Porting di profileActivity() di src/views/ui.ts.
+ # Voci attese (gia' ordinate dal piu' recente): {at, kind, id, item}.
+ #}
+{% macro profile_activity(entries) %}
+<div class="stack profile-activity" style="--gap:18px">
+  {% for e in entries %}
+  <div id="activity-{{ e.kind }}-{{ e.id }}">
+    {% if e.kind == 'photo' %}{{ _self.post(e.item, true) }}
+    {% else %}
+    <article class="card pad-sm">
+      <div class="row nowrap">
+        <a href="{{ u('app_profile', {username: e.item.user.username}) }}">{{ _self.avatar(e.item.user, 'sm', true) }}</a>
+        <div class="grow">
+          <p class="small"><a class="semi" href="{{ u('app_profile', {username: e.item.user.username}) }}">{{ e.item.user.name }}</a> · {{ time_ago(e.item.createdAt) }}</p>
+          <p class="small soft mt-1">{{ _self.translatable('comment', e.item.id, e.item.body, e.item.lang, 'pre') }}</p>
+          <a class="row nowrap small muted mt-2" href="{{ u('app_photo', {id: e.item.photo.id}) }}#comments">{{ _self.img(e.item.photo, 'thumb', 'r-1 activity-thumb') }}<span>{{ 'profile.activity.comment'|trans }} · {{ e.item.photo.title }} →</span></a>
+        </div>
+      </div>
+    </article>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#
+ # Riquadro "traduci" di una critica: compare solo quando la critica e' stata
+ # scritta in una lingua diversa da quella dell'interfaccia. Porting di
+ # translateBox() di src/views/critique.ts.
+ #}
+{% macro critique_translate(k) %}
+{%- if k.lang != ctx.locale -%}
+<si-translate class="mt-2" url="{{ u('api_translate', {type: 'critique', id: k.id}) }}?lang={{ ctx.locale }}" show="{{ 'translate.show'|trans }}" original="{{ 'translate.original'|trans }}" loading="{{ 'translate.loading'|trans }}">
+  <p class="small soft pre" data-ref="text"></p><button type="button" class="link-btn" data-ref="button">{{ 'translate.show'|trans }} · {{ k.lang|upper }}</button>
+</si-translate>
+{%- endif -%}
+{% endmacro %}
+
+{#
+ # Una singola critica: "cosa funziona" e "cosa proverei". `head` sostituisce
+ # la riga dell'autore, `foot` aggiunge azioni. Porting di critiqueCard() di
+ # src/views/critique.ts.
+ #}
+{% macro critique_card(k, head = '', foot = '') %}
+<article class="critique">
+  {% if head %}{{ head|raw }}{% else %}
+  <div class="row nowrap">{{ _self.avatar(k.author, 'sm') }}<div class="grow"><b class="small">{{ k.author.name }}</b><p class="xs muted">{{ time_ago(k.createdAt) }}{% if k.aiAssisted %} · {{ 'critique.ai_assisted'|trans }}{% endif %}{% if k.helpful %} · <span class="delta-up">{{ 'critique.marked_helpful'|trans }}</span>{% endif %}</p></div></div>
+  {% endif %}
+  <h4>{{ 'critique.works'|trans }}</h4><p class="pre">{{ k.works }}</p>
+  <h4>{{ 'critique.try'|trans }}</h4><p class="pre">{{ k.tryNext }}</p>
+  {{ _self.critique_translate(k) }}{{ foot|raw }}
+</article>
+{% endmacro %}
+
+{#
+ # Sezione delle critiche di una foto pubblica, con l'eventuale domanda del
+ # richiedente e il pulsante per darne una. Porting di photoSection() di
+ # src/views/critique.ts.
+ #}
+{% macro critique_section(critiques, open, is_owner, owner) %}
+{% if open and open.question %}<p class="alert alert-warn">💬 {{ 'critique.question_from'|trans({'%name%': owner}) }} „{{ open.question }}“</p>{% endif %}
+<section id="critiques">
+  <div class="row between"><h2 class="h3">{{ 'critique.on_photo'|trans }} <span class="muted">({{ critiques|length }})</span></h2>
+    {% if open and not is_owner %}{% if ctx.user %}<a href="{{ u('app_critique_write', {id: open.id}) }}" class="btn btn-lime btn-sm">{{ 'critique.give'|trans }}</a>{% else %}<a href="{{ u('app_login', {next: ctx.here}) }}" class="btn btn-lime btn-sm">{{ 'critique.give'|trans }}</a>{% endif %}{% endif %}
+  </div>
+  <div class="stack mt-4" style="--gap:12px">{% if critiques|length %}{% for k in critiques %}{{ _self.critique_card(k) }}{% endfor %}{% else %}<p class="empty small">{{ 'critique.waiting'|trans }}</p>{% endif %}</div>
+</section>
+{% endmacro %}
+
+{#
+ # Riquadro laterale con le foto in attesa di una critica. Porting di
+ # queueCard() di src/views/critique.ts.
+ #}
+{% macro critique_queue_card(queue) %}
+{%- if queue|length -%}
+<div class="card pad-sm"><div class="row between"><p class="semi">{{ 'critique.queue_title'|trans }}</p><span class="badge badge-lime">+1 ✦</span></div>
+  <p class="xs muted mt-1">{{ 'critique.queue_sub'|trans }}</p>
+  <div class="thumbs mt-3">{% for q in queue %}<a href="{{ u('app_critique_write', {id: q.request.id}) }}">{{ _self.img(q.request.photo, 'thumb', 'r-1') }}</a>{% endfor %}</div>
+  <a href="{{ u('app_critique') }}" class="link small mt-3" style="display:inline-block">{{ 'critique.credits'|trans({'%count%': ctx.user.critiqueCredits}) }} →</a></div>
+{%- endif -%}
+{% endmacro %}
+
+{#
+ # Messenger agganciato in basso a destra su desktop: si apre in un elenco di
+ # conversazioni con ricerca e chat. Porting di dock() di src/views/messages.ts.
+ # `chats` e' la base della pagina messaggi, `base` quella dei profili.
+ #}
+{% macro chat_dock(chats, base) %}
+<si-chat-dock i18n="{{ chat_i18n() }}" chats="{{ chats }}" base="{{ base }}">
+  <div class="chat-bar">
+    <button type="button" class="chat-bar-main" data-chat-toggle aria-expanded="false">
+      <span class="chat-bar-av">{{ _self.avatar(ctx.user, 'xs') }}<i class="chat-online" aria-hidden="true"></i></span>
+      <b>{{ 'messages.title'|trans }}</b><span class="badge badge-pink" data-msg-badge hidden></span>
+    </button>
+    <a href="{{ u('app_messages') }}" class="icon-btn chat-bar-btn chat-bar-more" aria-label="{{ 'messages.open_all'|trans }}" title="{{ 'messages.open_all'|trans }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></a>
+    <button type="button" class="icon-btn chat-bar-btn" data-chat-new aria-label="{{ 'messages.new'|trans }}" title="{{ 'messages.new'|trans }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+    <button type="button" class="icon-btn chat-bar-btn chat-bar-chev" data-chat-toggle aria-label="{{ 'messages.title'|trans }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  </div>
+</si-chat-dock>
+{% endmacro %}
