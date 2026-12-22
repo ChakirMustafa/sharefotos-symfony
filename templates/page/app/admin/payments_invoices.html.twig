@@ -1,0 +1,89 @@
+{#
+ # Elenco fatture nell'area admin: ricerca, filtro di periodo, filtri di stato,
+ # totali, tabella delle fatture, esportazione CSV e paginazione. Porting di
+ # paymentsInvoices() di src/views/payments.ts.
+ # Variabili attese: data, months, filters, filter, q, month, page.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pay.title'|trans }} · {{ 'pay.tab.invoices'|trans }}{% endblock %}
+
+{% macro money(amount, currency = 'EUR') %}{{ currency|upper == 'EUR' ? '€' : currency|upper ~ ' ' }}{{ amount|number_format(2, '.', ',') }}{% endmacro %}
+{% macro cents(amount, currency = 'EUR') %}{{ _self.money(amount / 100, currency) }}{% endmacro %}
+
+{% macro head(active, total = 0) %}
+<div><h1 class="h2">{{ 'pay.title'|trans }}</h1><p class="small muted mt-1">{{ 'pay.sub'|trans }}</p></div>
+<nav class="tabs" aria-label="{{ 'pay.title'|trans }}" style="max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap">
+    <a href="{{ u('app_admin_payments') }}"{% if active == 'overview' %} aria-current="page"{% endif %}>{{ 'pay.tab.overview'|trans }}</a>
+    <a href="{{ u('app_admin_payments_revenue') }}"{% if active == 'revenue' %} aria-current="page"{% endif %}>{{ 'pay.tab.revenue'|trans }}</a>
+    <a href="{{ u('app_admin_payments_subscribers') }}"{% if active == 'subscribers' %} aria-current="page"{% endif %}>{{ 'pay.subscribers'|trans }}{% if active == 'subscribers' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+    <a href="{{ u('app_admin_payments_invoices') }}"{% if active == 'invoices' %} aria-current="page"{% endif %}>{{ 'pay.tab.invoices'|trans }}{% if active == 'invoices' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+</nav>
+{% endmacro %}
+
+{# Collegamento esterno a una risorsa Stripe. #}
+{% macro ext(href, label) %}<a class="link" href="{{ href }}" target="_blank" rel="noopener">{{ label }} ↗</a>{% endmacro %}
+
+{# Badge di stato di una fattura, con distinzione dei rimborsi parziali. #}
+{% macro status_badge(p) %}
+{%- set st = p.refunded ? (p.refunded >= p.amount ? 'refunded' : 'partly_refunded') : p.status -%}
+<span class="badge {{ (p.status == 'failed' or p.refunded) ? 'badge-pink' : 'badge-lime' }}">{{ ('pay.status.' ~ st)|trans }}</span>
+{% endmacro %}
+
+{# Riquadro di un totale: etichetta e importo. #}
+{% macro sum(label, amount) %}
+<div><dt class="xs muted">{{ label|trans }}</dt><dd class="semi tabular" style="margin:2px 0 0">{{ _self.cents(amount) }}</dd></div>
+{% endmacro %}
+
+{% block content %}
+{% set fbase = {} %}
+{% if q %}{% set fbase = fbase|merge({q: q}) %}{% endif %}
+{% if month %}{% set fbase = fbase|merge({month: month}) %}{% endif %}
+{% set cbase = fbase %}
+{% if filter != 'all' %}{% set cbase = cbase|merge({filter: filter}) %}{% endif %}
+<div class="stack" style="--gap:20px">
+    {{ _self.head('invoices', data.counts.all) }}
+    <form action="{{ u('app_admin_payments_invoices') }}" class="row" role="search" style="--gap:8px">
+        {% if filter != 'all' %}<input type="hidden" name="filter" value="{{ filter }}">{% endif %}
+        <label class="sr-only" for="iq">{{ 'search.label'|trans }}</label><input id="iq" name="q" value="{{ q }}" class="input" style="flex:1 1 240px;max-width:360px" placeholder="{{ 'pay.invoice_search_ph'|trans }}">
+        <label class="sr-only" for="im">{{ 'pay.period'|trans }}</label><select id="im" name="month" class="input" style="width:auto"><option value="">{{ 'pay.all_months'|trans }}</option>{% for mo in months %}<option value="{{ mo }}"{% if month == mo %} selected{% endif %}>{{ (mo ~ '-01')|date('F Y') }}</option>{% endfor %}</select>
+        <button class="btn btn-white">{{ 'search.label'|trans }}</button>
+        <a href="{{ u('app_admin_payments_invoices_csv', cbase) }}" class="btn btn-ghost" download>{{ 'pay.export_csv'|trans }}</a>
+    </form>
+    <nav class="chips scroll" aria-label="{{ 'pay.tab.invoices'|trans }}">
+        {% for x in filters %}
+            {% set cp = fbase %}
+            {% if x != 'all' %}{% set cp = cp|merge({filter: x}) %}{% endif %}
+            <a href="{{ u('app_admin_payments_invoices', cp) }}" class="chip{% if filter == x %} active{% endif %}"{% if filter == x %} aria-current="page"{% endif %}>{{ ('pay.ifilter.' ~ x)|trans }} <span class="{{ filter == x ? '' : 'muted' }}">{{ data.counts[x] }}</span></a>
+        {% endfor %}
+    </nav>
+    <dl class="card pad-sm row" style="--gap:28px">{{ _self.sum('pay.sum.gross', data.sums.gross) }}{{ _self.sum('pay.sum.tax', data.sums.tax) }}{{ _self.sum('pay.sum.net', data.sums.net) }}{{ _self.sum('pay.sum.refunded', data.sums.refunded) }}{{ _self.sum('pay.sum.collected', data.sums.collected) }}</dl>
+    {% if data.rows|length %}
+        <section class="card pad-sm table-scroll"><table class="data-table"><thead><tr><th>{{ 'pay.col.date'|trans }}</th><th>{{ 'pay.col.invoice'|trans }}</th><th>{{ 'pay.col.customer'|trans }}</th><th>{{ 'pay.col.plan'|trans }}</th><th class="num">{{ 'pay.col.amount'|trans }}</th><th class="num">{{ 'pay.col.tax'|trans }}</th><th>{{ 'pay.col.status'|trans }}</th></tr></thead>
+            <tbody>
+                {% for p in data.rows %}
+                    <tr><td style="white-space:nowrap">{{ date_long(p.createdAt, true) }}</td>
+                    <td>{% if p.url %}{{ _self.ext(p.url, p.number ?? p.stripeInvoiceId) }}{% else %}{{ p.number ?? p.stripeInvoiceId }}{% endif %}</td>
+                    <td>{% if p.user %}<a class="link" href="{{ u('app_admin_payments_customer', {id: p.user.id}) }}">{{ p.user.name }}</a><span class="xs muted" style="display:block">{{ p.user.email }}</span>{% else %}<span class="muted">{{ 'pay.deleted_user'|trans }}</span>{% if p.stripeCustomerId %}<span class="xs muted" style="display:block">{{ p.stripeCustomerId }}</span>{% endif %}{% endif %}</td>
+                    <td>{% if p.plan %}{{ plan_label(p.plan) }}{% else %}—{% endif %}{% if p.interval %} · {{ ('pricing.interval.' ~ p.interval)|trans }}{% endif %}</td>
+                    <td class="num">{{ _self.cents(p.amount, p.currency) }}{% if p.refunded %}<span class="xs muted" style="display:block">−{{ _self.cents(p.refunded, p.currency) }}</span>{% endif %}</td>
+                    <td class="num">{{ _self.cents(p.tax, p.currency) }}</td><td>{{ _self.status_badge(p) }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table></section>
+    {% else %}
+        <p class="empty">{{ 'pay.no_invoices'|trans }}</p>
+    {% endif %}
+    {% if data.pages > 1 %}
+        <div class="row between small">
+            <span class="muted">{{ 'admin.page'|trans({'%a%': page, '%b%': data.pages}) }}</span>
+            <span class="row" style="--gap:8px">
+                {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_payments_invoices', cbase|merge({page: page - 1})) }}">←</a>{% endif %}
+                {% if page < data.pages %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_payments_invoices', cbase|merge({page: page + 1})) }}">→</a>{% endif %}
+            </span>
+        </div>
+    {% endif %}
+    <p class="xs muted">{{ 'pay.invoice_note'|trans }}</p>
+</div>
+{% endblock %}

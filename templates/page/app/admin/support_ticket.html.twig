@@ -1,0 +1,115 @@
+{#
+ # Scheda di una richiesta per il team: conversazione completa con le note
+ # interne, modulo di risposta, dati del ticket, chi sta scrivendo e il
+ # contesto tecnico raccolto al momento dell'invio.
+ # Porting di adminTicket() di src/views/support.ts.
+ # Variabili attese: ticket, messages, admins, facts, me.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}#{{ ticket.number }} {{ ticket.subject }}{% endblock %}
+
+{% block content %}
+{% set requestUser = ticket.user %}
+{% set cx = ticket.context %}
+<div class="support-admin">
+    <div class="stack" style="--gap:18px;min-width:0">
+        <a href="{{ u('app_admin_support') }}" class="small muted">← {{ 'support.admin'|trans }}</a>
+        <div>
+            <p class="xs muted">#{{ ticket.number }} · {{ ('support.cat.' ~ ticket.category)|trans }} · {{ date_long(ticket.createdAt, true) }} {{ ticket.createdAt|date('H:i') }}</p>
+            <div class="row mt-1" style="--gap:8px">
+                <h1 class="h2">{{ ticket.subject }}</h1>
+                <span class="badge{% if ticket.status == 'OPEN' %} badge-lime{% endif %}">{{ ('support.status.' ~ ticket.status)|trans }}</span>
+                {% if ticket.priority == 'HIGH' or ticket.priority == 'URGENT' %}<span class="badge badge-pink">{{ ('support.priority.' ~ ticket.priority)|trans }}</span>{% endif %}
+            </div>
+        </div>
+
+        <ol class="support-thread">
+            {% for m in messages %}
+                <li class="support-msg{{ m.staff ? ' is-staff' : '' }}{{ m.internal ? ' is-note' : '' }}">
+                    <p class="xs muted"><b class="semi">{{ m.staff ? (m.author ? m.author.name : 'support.team'|trans) : (m.author ? m.author.name : ticket.name) }}</b>{% if m.internal %} · {{ 'support.note'|trans }}{% endif %} · <time datetime="{{ m.createdAt|date('c') }}" title="{{ date_long(m.createdAt, true) }}">{{ time_ago(m.createdAt) }}</time></p>
+                    <div class="support-body">{{ m.body }}</div>
+                    {% if m.attachment %}<a href="{{ u('app_support_file', {id: m.id}) }}" target="_blank" rel="noopener" class="support-shot"><img src="{{ u('app_support_file', {id: m.id}) }}" alt="{{ 'support.screenshot'|trans }}" loading="lazy"></a>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+
+        <form method="post" action="{{ u('app_admin_support_reply', {id: ticket.id}) }}" class="card pad support-reply">
+            {{ ui.hidden() }}
+            <label class="label" for="a-body">{{ 'support.answer_to'|trans({'%name%': ticket.name}) }}</label>
+            <textarea class="input" id="a-body" name="body" rows="6" required minlength="2" maxlength="5000"></textarea>
+            <div class="row between mt-3" style="--gap:12px">
+                <div class="row" style="--gap:14px"><label class="check small"><input type="checkbox" name="internal"> {{ 'support.as_note'|trans }}</label><label class="check small"><input type="checkbox" name="close"> {{ 'support.and_close'|trans }}</label></div>
+                <button class="btn btn-lime">{{ 'support.send'|trans }}</button>
+            </div>
+            <p class="help">{{ (requestUser ? 'support.reply_help_user' : 'support.reply_help_guest')|trans({'%email%': ticket.email}) }}</p>
+        </form>
+    </div>
+
+    <aside class="stack" style="--gap:16px">
+        <form method="post" action="{{ u('app_admin_support_status', {id: ticket.id}) }}" class="card pad stack" style="--gap:12px">
+            {{ ui.hidden() }}
+            <h2 class="semi">{{ 'support.ticket'|trans }}</h2>
+            <div><label class="label" for="a-status">{{ 'support.status'|trans }}</label><select class="input" id="a-status" name="status">
+                {% for s in ['OPEN', 'WAITING', 'CLOSED'] %}<option value="{{ s }}"{% if s == ticket.status %} selected{% endif %}>{{ ('support.status.' ~ s)|trans }}</option>{% endfor %}
+            </select></div>
+            <div><label class="label" for="a-priority">{{ 'support.priority'|trans }}</label><select class="input" id="a-priority" name="priority">
+                {% for p in ['LOW', 'NORMAL', 'HIGH', 'URGENT'] %}<option value="{{ p }}"{% if p == ticket.priority %} selected{% endif %}>{{ ('support.priority.' ~ p)|trans }}</option>{% endfor %}
+            </select></div>
+            <div><label class="label" for="a-category">{{ 'support.category'|trans }}</label><select class="input" id="a-category" name="category">
+                {% for c in ['account', 'login', 'billing', 'upload', 'bug', 'content', 'privacy', 'feature', 'other'] %}<option value="{{ c }}"{% if c == ticket.category %} selected{% endif %}>{{ ('support.cat.' ~ c)|trans }}</option>{% endfor %}
+            </select></div>
+            <div><label class="label" for="a-assignee">{{ 'support.assignee'|trans }}</label><select class="input" id="a-assignee" name="assignee">
+                <option value="">{{ 'support.unassigned'|trans }}</option>
+                {% for a in admins %}<option value="{{ a.id }}"{% if ticket.assignee and a.id.toRfc4122 == ticket.assignee.id.toRfc4122 %} selected{% endif %}>{{ a.name }}{% if a.id.toRfc4122 == me.id.toRfc4122 %} ({{ 'admin.you'|trans }}){% endif %}</option>{% endfor %}
+            </select></div>
+            <button class="btn btn-ghost btn-sm">{{ 'action.save'|trans }}</button>
+        </form>
+
+        <section class="card pad">
+            <h2 class="semi">{{ 'support.requester'|trans }}</h2>
+            {% if requestUser %}
+                <div class="row nowrap mt-3" style="--gap:12px">{{ ui.avatar(requestUser, 'sm') }}<span style="min-width:0"><b class="truncate" style="display:block">{{ requestUser.name }}</b><span class="xs muted">@{{ requestUser.username }}</span></span></div>
+                <dl class="support-facts mt-3">
+                    <dt>E-Mail</dt><dd><a class="link" href="mailto:{{ requestUser.email }}">{{ requestUser.email }}</a></dd>
+                    <dt>{{ 'admin.plan'|trans }}</dt><dd>{{ plan_label(requestUser) }}{% if requestUser.role == 'ADMIN' %} · Admin{% endif %}</dd>
+                    <dt>{{ 'support.member_since'|trans }}</dt><dd>{{ date_long(requestUser.createdAt, true) }}</dd>
+                    <dt>{{ 'support.last_active'|trans }}</dt><dd>{{ requestUser.lastActiveDay ?: '—' }}</dd>
+                    <dt>{{ 'profile.photos'|trans }}</dt><dd>{{ facts.photos }}</dd>
+                    <dt>{{ 'comments.title'|trans }}</dt><dd>{{ facts.comments }}</dd>
+                    <dt>{{ 'support.reports_by'|trans }}</dt><dd>{{ facts.reportsBy }}</dd>
+                    <dt>{{ 'support.reported_photos'|trans }}</dt><dd>{{ facts.reportedPhotos }}</dd>
+                    <dt>{{ 'support.notify_mail'|trans }}</dt><dd>{{ (requestUser.emailNotify ? 'support.yes' : 'support.no')|trans }}</dd>
+                    {% if requestUser.blockedAt %}<dt>{{ 'admin.blocked_badge'|trans }}</dt><dd class="support-late">{{ date_long(requestUser.blockedAt, true) }}</dd>{% endif %}
+                </dl>
+                <div class="row mt-4" style="--gap:8px"><a class="btn btn-ghost btn-sm" href="{{ u('app_admin_user', {id: requestUser.id}) }}">{{ 'admin.edit'|trans }}</a><a class="btn btn-ghost btn-sm" href="{{ u('app_profile', {username: requestUser.username}) }}" target="_blank" rel="noopener">{{ 'profile.public'|trans }} ↗</a></div>
+            {% else %}
+                <p class="mt-2"><b>{{ ticket.name }}</b> <span class="badge">{{ 'support.guest'|trans }}</span></p><p class="small mt-1"><a class="link" href="mailto:{{ ticket.email }}">{{ ticket.email }}</a></p>
+                {% if facts.match %}<p class="alert alert-warn xs mt-3">{{ 'support.email_matches'|trans({'%u%': '@' ~ facts.match.username}) }} <a class="link" href="{{ u('app_admin_user', {id: facts.match.id}) }}">{{ 'admin.edit'|trans }}</a></p>{% endif %}
+            {% endif %}
+        </section>
+
+        <section class="card pad">
+            <h2 class="semi">{{ 'support.context'|trans }}</h2>
+            <dl class="support-facts mt-3">
+                {% if (cx.page ?? null) %}<dt>{{ 'support.ctx.page'|trans }}</dt><dd><a class="link" href="{{ cx.page }}" target="_blank" rel="noopener">{{ cx.page }}</a></dd>{% endif %}
+                {% if (cx.browser ?? null) %}<dt>{{ 'support.ctx.browser'|trans }}</dt><dd><span title="{{ cx.agent|default('') }}">{{ cx.browser }}</span></dd>{% endif %}
+                {% if (cx.screen ?? null) %}<dt>{{ 'support.ctx.screen'|trans }}</dt><dd>{{ cx.screen }}</dd>{% endif %}
+                {% if (cx.timezone ?? null) %}<dt>{{ 'support.ctx.timezone'|trans }}</dt><dd>{{ cx.timezone }}</dd>{% endif %}
+                <dt>{{ 'support.ctx.language'|trans }}</dt><dd>{{ [ticket.locale|upper, cx.language|default('')]|filter(v => v)|join(' · ') }}</dd>
+                {% if (cx.plan ?? null) %}<dt>{{ 'support.ctx.plan'|trans }}</dt><dd>{{ cx.plan }}</dd>{% endif %}
+            </dl>
+        </section>
+
+        {% if facts.tickets|length %}
+            <section class="card pad">
+                <h2 class="semi">{{ 'support.earlier'|trans }}</h2>
+                <ul class="stack mt-3" style="--gap:8px">
+                    {% for o in facts.tickets %}<li class="small"><a class="link" href="{{ u('app_admin_support_ticket', {id: o.id}) }}">#{{ o.number }} {{ o.subject }}</a> <span class="xs muted">· {{ ('support.status.' ~ o.status)|trans }} · {{ date_long(o.createdAt, true) }}</span></li>{% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}

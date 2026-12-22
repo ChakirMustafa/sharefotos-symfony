@@ -1,0 +1,62 @@
+{#
+ # Coda delle richieste di assistenza per il team: ricerca, schede di stato,
+ # filtro per assegnazione ed elenco ordinato per urgenza o attesa.
+ # Porting di queue() di src/views/support.ts.
+ # Variabili attese: tickets, counts, status, who, q, tabs, chips, message_counts.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'support.admin'|trans }}{% endblock %}
+
+{% block content %}
+<div class="stack" style="--gap:20px">
+    <div class="row between">
+        <div>
+            <h1 class="h2">{{ 'support.admin'|trans }}</h1>
+            <p class="small muted mt-1">{{ 'support.admin_sub'|trans({'%n%': counts.OPEN}) }}</p>
+        </div>
+        <form action="{{ u('app_admin_support') }}" class="row nowrap" role="search" style="--gap:8px;min-width:min(100%,360px)">
+            <input type="hidden" name="status" value="{{ status }}">
+            <label class="sr-only" for="sq">{{ 'search.label'|trans }}</label>
+            <input id="sq" name="q" value="{{ q }}" class="input" placeholder="{{ 'support.search_ph'|trans }}">
+            <button class="btn btn-white">{{ 'search.label'|trans }}</button>
+        </form>
+    </div>
+
+    <div class="row between" style="--gap:10px">
+        <nav class="tabs" aria-label="{{ 'support.status'|trans }}">
+            {% for s in ['OPEN', 'WAITING', 'CLOSED', 'ALL'] %}
+                <a href="{{ u('app_admin_support', tabs[s]) }}"{% if status == s %} aria-current="page"{% endif %}>{{ ('support.status.' ~ s)|trans }} <span class="muted">{{ counts[s] }}</span></a>
+            {% endfor %}
+        </nav>
+        <div class="chips">
+            {% for w in ['all', 'mine', 'none'] %}
+                <a href="{{ u('app_admin_support', chips[w]) }}" class="chip{{ who == w ? ' active' : '' }}">{{ ('support.who.' ~ w)|trans }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if tickets|length %}
+        <ul class="card row-list">
+            {% for t in tickets %}
+                {% set hours = (date().timestamp - t.lastUserAt.timestamp) / 3600 %}
+                <li class="list-row"><a href="{{ u('app_admin_support_ticket', {id: t.id}) }}" class="row nowrap grow" style="--gap:12px;min-width:0">
+                    {% if t.user %}{{ ui.avatar(t.user, 'sm') }}{% else %}<span class="avatar av-sm av-c1" aria-hidden="true">?</span>{% endif %}
+                    <span class="grow" style="min-width:0">
+                        <span class="row" style="--gap:6px"><b class="truncate">{{ t.subject }}</b>
+                            {% if t.priority == 'HIGH' or t.priority == 'URGENT' %}<span class="badge badge-pink">{{ ('support.priority.' ~ t.priority)|trans }}</span>{% endif %}
+                            {% if status == 'ALL' %}<span class="badge{% if t.status == 'OPEN' %} badge-lime{% endif %}">{{ ('support.status.' ~ t.status)|trans }}</span>{% endif %}
+                            {% if t.user and t.user.plan == 'PRO' %}<span class="badge badge-solid">Prime</span>{% endif %}
+                        </span>
+                        <span class="xs muted truncate" style="display:block">#{{ t.number }} · {% if t.user %}@{{ t.user.username }}{% else %}{{ t.name }} · {{ 'support.guest'|trans }}{% endif %} · {{ ('support.cat.' ~ t.category)|trans }} · {{ message_counts[t.id.toRfc4122]|default(0) }} ✉ · {{ t.assignee ? t.assignee.name : 'support.unassigned'|trans }}</span>
+                    </span>
+                    <span class="xs nowrap"><span class="{{ t.status == 'OPEN' and hours > 24 ? 'support-late' : 'muted' }}">{{ time_ago(t.lastUserAt) }}</span></span>
+                </a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">{{ 'support.queue_empty'|trans }}</p>
+    {% endif %}
+</div>
+{% endblock %}

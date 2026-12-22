@@ -1,0 +1,74 @@
+{#
+ # Elenco utenti dell'area admin: ricerca, filtri con conteggi, righe con avatar
+ # e badge, azioni di modifica/blocco/eliminazione e paginazione. Porting di
+ # users() di src/views/admin.ts.
+ # Variabili attese: users, total, q, filter, page, pages, counts, photo_counts.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'admin.users'|trans }}{% endblock %}
+
+{% block content %}
+<div class="stack" style="--gap:20px">
+    <div class="row between">
+        <div>
+            <h1 class="h2">{{ 'admin.users'|trans }}</h1>
+            <p class="small muted mt-1">{{ 'admin.users_count'|trans({'%count%': total}) }}</p>
+        </div>
+        <form action="{{ u('app_admin_users') }}" class="row nowrap" role="search" style="--gap:8px;min-width:min(100%,360px)">
+            {% if filter != 'all' %}<input type="hidden" name="filter" value="{{ filter }}">{% endif %}
+            <label class="sr-only" for="uq">{{ 'search.label'|trans }}</label>
+            <input id="uq" name="q" value="{{ q }}" class="input" placeholder="{{ 'admin.search_ph'|trans }}">
+            <button class="btn btn-white">{{ 'search.label'|trans }}</button>
+        </form>
+    </div>
+
+    <nav class="tabs" aria-label="{{ 'admin.users'|trans }}">
+        {% for f in ['all', 'admins', 'pro', 'blocked'] %}
+            {% set tp = q ? {q: q} : {} %}
+            {% if f != 'all' %}{% set tp = tp|merge({filter: f}) %}{% endif %}
+            <a href="{{ u('app_admin_users', tp) }}"{% if filter == f %} aria-current="page"{% endif %}>{{ ('admin.filter.' ~ f)|trans }} <span class="muted">{{ counts[f] }}</span></a>
+        {% endfor %}
+    </nav>
+
+    {% if users|length %}
+        <ul class="card row-list">
+            {% for user in users %}
+                {% set self = user.id.toRfc4122 == ctx.user.id.toRfc4122 %}
+                <li class="list-row{{ user.blockedAt ? ' is-blocked' : '' }}">
+                    <a href="{{ u('app_admin_user', {id: user.id}) }}" class="row nowrap grow" style="--gap:12px;min-width:0">{{ ui.avatar(user, 'sm', true) }}
+                        <span style="min-width:0">
+                            <span class="row" style="--gap:6px"><b class="truncate">{{ user.name }}</b>{% if user.role == 'ADMIN' %}<span class="badge badge-lime">Admin</span>{% endif %}{% if user.plan != 'FREE' %}<span class="badge badge-solid">{{ plan_label(user) }}</span>{% endif %}{% if user.blockedAt %}<span class="badge badge-pink">{{ 'admin.blocked_badge'|trans }}</span>{% endif %}{% if self %}<span class="badge">{{ 'admin.you'|trans }}</span>{% endif %}</span>
+                            <span class="xs muted truncate" style="display:block">@{{ user.username }} · {{ user.email }} · {{ date_long(user.createdAt, true) }} · {{ 'profile.photos'|trans }}: {{ photo_counts[user.id.toRfc4122]|default(0) }}</span>
+                        </span>
+                    </a>
+                    <div class="row nowrap" style="--gap:6px">
+                        <a href="{{ u('app_admin_user', {id: user.id}) }}" class="btn btn-ghost btn-sm">{{ 'admin.edit'|trans }}</a>
+                        {% if not self %}
+                            <form method="post" action="{{ u('app_admin_user_block', {id: user.id}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ ctx.here }}"><button class="btn btn-ghost btn-sm">{{ (user.blockedAt ? 'admin.unblock' : 'admin.block')|trans }}</button></form>
+                            <a href="{{ u('app_admin_user', {id: user.id}) }}#delete" class="btn btn-ghost btn-sm" title="{{ 'admin.delete'|trans }}" aria-label="{{ 'admin.delete'|trans }}">🗑</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">{{ 'admin.no_users'|trans }}</p>
+    {% endif %}
+
+    {% if pages > 1 %}
+        {% set pp = {page: page - 1} %}
+        {% set np = {page: page + 1} %}
+        {% if q %}{% set pp = pp|merge({q: q}) %}{% set np = np|merge({q: q}) %}{% endif %}
+        {% if filter != 'all' %}{% set pp = pp|merge({filter: filter}) %}{% set np = np|merge({filter: filter}) %}{% endif %}
+        <div class="row between small">
+            <span class="muted">{{ 'admin.page'|trans({'%a%': page, '%b%': pages}) }}</span>
+            <span class="row" style="--gap:8px">
+                {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_users', pp) }}">←</a>{% endif %}
+                {% if page < pages %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_users', np) }}">→</a>{% endif %}
+            </span>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

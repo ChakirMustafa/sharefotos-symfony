@@ -1,0 +1,88 @@
+{#
+ # Scheda di un utente nell'area admin: intestazione con avatar e badge,
+ # statistiche, collegamento al profilo pubblico, modulo di modifica e sezione
+ # di eliminazione. Porting di userEdit() di src/views/admin.ts.
+ # Variabili attese: user (entita' target), form (valori del modulo), error, stats.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ form.name }}{% endblock %}
+
+{% block content %}
+{% set self = user.id.toRfc4122 == ctx.user.id.toRfc4122 %}
+{% set stat_items = [
+    ['profile.photos', stats.photos],
+    ['profile.followers', stats.followers],
+    ['comments.title', stats.comments],
+    ['coach.analyses', stats.analyses],
+] %}
+
+<div class="stack" style="max-width:760px;--gap:20px">
+    <a href="{{ u('app_admin_users') }}" class="small muted">← {{ 'admin.users'|trans }}</a>
+
+    <section class="card pad">
+        <div class="row" style="--gap:18px">{{ ui.avatar(user, 'lg', true) }}
+            <div class="grow" style="min-width:0">
+                <div class="row" style="--gap:8px"><h1 class="h2 truncate">{{ form.name }}</h1>{% if form.role == 'ADMIN' %}<span class="badge badge-lime">Admin</span>{% endif %}{% if form.plan != 'FREE' %}<span class="badge badge-solid">{{ plan_label(form.plan) }}</span>{% endif %}{% if user.blockedAt %}<span class="badge badge-pink">{{ 'admin.blocked_badge'|trans }}</span>{% endif %}</div>
+                <p class="small muted mt-1">@{{ form.username }} · {{ 'profile.since'|trans({'%d%': date_long(user.createdAt, true)}) }}{% if user.blockedAt %} · {{ 'admin.blocked_since'|trans({'%d%': date_long(user.blockedAt, true)}) }}{% endif %}</p>
+                <div class="row mt-3" style="--gap:8px">
+                    <a class="btn btn-ghost btn-sm" href="{{ u('app_profile', {username: user.username}) }}">{{ 'profile.public'|trans }} ↗</a>
+                    {% if not self %}<form method="post" action="{{ u('app_admin_user_block', {id: user.id}) }}">{{ ui.hidden() }}<input type="hidden" name="back" value="{{ u('app_admin_user', {id: user.id}) }}"><button class="btn btn-ghost btn-sm">{{ (user.blockedAt ? 'admin.unblock' : 'admin.block')|trans }}</button></form>{% endif %}
+                </div>
+            </div>
+        </div>
+        <dl class="cols mt-6" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">
+            {% for k, n in stat_items %}
+                <div class="card pad-sm stat"><dt>{{ k|trans }}</dt><dd class="big-num" style="font-size:24px">{{ n }}</dd></div>
+            {% endfor %}
+        </dl>
+    </section>
+
+    <form method="post" action="{{ u('app_admin_user', {id: user.id}) }}" class="card pad">{{ ui.hidden() }}
+        <h2 class="h3">{{ 'admin.edit'|trans }}</h2>
+        {% if error %}<p class="alert alert-error mt-4" role="alert">{{ error|trans }}</p>{% endif %}
+        <div class="cols cols-2 mt-4" style="gap:14px">
+            <div><label class="label" for="name">{{ 'register.name'|trans }}</label><input class="input" id="name" name="name" value="{{ form.name }}" required></div>
+            <div><label class="label" for="username">{{ 'admin.username'|trans }}</label><input class="input" id="username" name="username" value="{{ form.username }}" required pattern="[a-z0-9_.]{3,24}"></div>
+            <div><label class="label" for="email">E-Mail</label><input class="input" id="email" name="email" type="email" value="{{ form.email }}" required></div>
+            <div><label class="label" for="credits">{{ 'critique.credits_short'|trans }}</label><input class="input" id="credits" name="credits" type="number" min="0" max="999" value="{{ form.credits }}"></div>
+            <div>
+                <label class="label" for="role">{{ 'admin.role'|trans }}</label>
+                <select class="input" id="role" name="role"{% if self %} disabled{% endif %}>
+                    <option value="USER"{% if form.role == 'USER' %} selected{% endif %}>{{ 'admin.role.USER'|trans }}</option>
+                    <option value="ADMIN"{% if form.role == 'ADMIN' %} selected{% endif %}>Admin</option>
+                </select>
+                {% if self %}<p class="help">{{ 'admin.own_role'|trans }}</p>{% endif %}
+            </div>
+            <div>
+                <label class="label" for="plan">{{ 'admin.plan'|trans }}</label>
+                <select class="input" id="plan" name="plan">
+                    <option value="FREE"{% if form.plan == 'FREE' %} selected{% endif %}>Free</option>
+                    <option value="PLUS"{% if form.plan == 'PLUS' %} selected{% endif %}>Plus</option>
+                    <option value="PRO"{% if form.plan == 'PRO' %} selected{% endif %}>Prime</option>
+                </select>
+            </div>
+            <div>
+                <label class="label" for="level">{{ 'register.level'|trans }}</label>
+                <select class="input" id="level" name="level">
+                    {% for l in levels %}<option value="{{ l }}"{% if form.level == l %} selected{% endif %}>{{ ('level.' ~ l)|trans }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="mt-4"><label class="label" for="bio">Bio</label><textarea class="input" id="bio" name="bio" rows="3" maxlength="400">{{ form.bio|default('') }}</textarea></div>
+        <div class="set-foot"><button class="btn btn-lime">{{ 'action.save'|trans }}</button></div>
+    </form>
+
+    {% if not self %}
+        <details class="danger" id="delete">
+            <summary>{{ 'admin.delete'|trans }}</summary>
+            <p class="small soft mt-3">{{ 'admin.delete_d'|trans({'%name%': user.name}) }}</p>
+            <form method="post" action="{{ u('app_admin_user_delete', {id: user.id}) }}" class="stack mt-3" style="--gap:12px">{{ ui.hidden() }}
+                <div><label class="label" for="confirm">{{ 'admin.confirm'|trans({'%u%': user.username}) }}</label><input class="input" id="confirm" name="confirm" required autocomplete="off" placeholder="{{ user.username }}"></div>
+                <div><button class="btn btn-danger">{{ 'admin.delete_confirm'|trans }}</button></div>
+            </form>
+        </details>
+    {% endif %}
+</div>
+{% endblock %}

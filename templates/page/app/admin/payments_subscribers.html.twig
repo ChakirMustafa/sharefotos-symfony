@@ -1,0 +1,79 @@
+{#
+ # Elenco abbonati nell'area admin: ricerca, filtri con conteggi, righe con
+ # avatar, stato dell'abbonamento e totale pagato, paginazione. Porting di
+ # paymentsSubscribers() di src/views/payments.ts.
+ # Variabili attese: list, filters, filter, q, page.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pay.title'|trans }} · {{ 'pay.subscribers'|trans }}{% endblock %}
+
+{% macro money(amount, currency = 'EUR') %}{{ currency|upper == 'EUR' ? '€' : currency|upper ~ ' ' }}{{ amount|number_format(2, '.', ',') }}{% endmacro %}
+{% macro cents(amount, currency = 'EUR') %}{{ _self.money(amount / 100, currency) }}{% endmacro %}
+
+{% macro head(active, total = 0) %}
+<div><h1 class="h2">{{ 'pay.title'|trans }}</h1><p class="small muted mt-1">{{ 'pay.sub'|trans }}</p></div>
+<nav class="tabs" aria-label="{{ 'pay.title'|trans }}" style="max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap">
+    <a href="{{ u('app_admin_payments') }}"{% if active == 'overview' %} aria-current="page"{% endif %}>{{ 'pay.tab.overview'|trans }}</a>
+    <a href="{{ u('app_admin_payments_revenue') }}"{% if active == 'revenue' %} aria-current="page"{% endif %}>{{ 'pay.tab.revenue'|trans }}</a>
+    <a href="{{ u('app_admin_payments_subscribers') }}"{% if active == 'subscribers' %} aria-current="page"{% endif %}>{{ 'pay.subscribers'|trans }}{% if active == 'subscribers' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+    <a href="{{ u('app_admin_payments_invoices') }}"{% if active == 'invoices' %} aria-current="page"{% endif %}>{{ 'pay.tab.invoices'|trans }}{% if active == 'invoices' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+</nav>
+{% endmacro %}
+
+{# Badge di stato di un abbonato: ex abbonato, demo, in scadenza, pagamento fallito. #}
+{% macro state(u, failing) %}
+{%- if u.plan == 'FREE' -%}<span class="badge">{{ 'pay.filter.former'|trans }}</span>
+{%- elseif not u.stripeSubscriptionId -%}<span class="badge">{{ 'pay.demo'|trans }}</span>{%- endif -%}
+{%- if u.proEndsAt -%}<span class="badge badge-pink">{{ 'pay.filter.ending'|trans }}</span>{%- endif -%}
+{%- if failing -%}<span class="badge badge-pink">{{ 'pay.filter.failed'|trans }}</span>{%- endif -%}
+{% endmacro %}
+
+{% block content %}
+{% set base = {} %}
+{% if q %}{% set base = base|merge({q: q}) %}{% endif %}
+{% if filter != 'all' %}{% set base = base|merge({filter: filter}) %}{% endif %}
+<div class="stack" style="--gap:20px">
+    {{ _self.head('subscribers', list.counts.all) }}
+    <div class="row">
+        <form action="{{ u('app_admin_payments_subscribers') }}" class="row nowrap grow" role="search" style="--gap:8px;max-width:480px">
+            {% if filter != 'all' %}<input type="hidden" name="filter" value="{{ filter }}">{% endif %}
+            <label class="sr-only" for="pq">{{ 'search.label'|trans }}</label><input id="pq" name="q" value="{{ q }}" class="input" placeholder="{{ 'pay.search_ph'|trans }}"><button class="btn btn-white">{{ 'search.label'|trans }}</button>
+        </form>
+    </div>
+    <nav class="chips scroll" aria-label="{{ 'pay.subscribers'|trans }}">
+        {% for x in filters %}
+            {% set cp = {} %}
+            {% if q %}{% set cp = cp|merge({q: q}) %}{% endif %}
+            {% if x != 'all' %}{% set cp = cp|merge({filter: x}) %}{% endif %}
+            <a href="{{ u('app_admin_payments_subscribers', cp) }}" class="chip{% if filter == x %} active{% endif %}"{% if filter == x %} aria-current="page"{% endif %}>{{ ('pay.filter.' ~ x)|trans }} <span class="{{ filter == x ? '' : 'muted' }}">{{ list.counts[x] }}</span></a>
+        {% endfor %}
+    </nav>
+    {% if list.rows|length %}
+        <ul class="card row-list">
+            {% for row in list.rows %}
+                {% set member = row.user %}
+                <li class="list-row"><a href="{{ u('app_admin_payments_customer', {id: member.id}) }}" class="row nowrap grow" style="--gap:12px;min-width:0">{{ ui.avatar(member, 'sm') }}
+                    <span class="grow" style="min-width:0">
+                        <span class="row" style="--gap:6px"><b class="truncate">{{ member.name }}</b>{% if member.plan != 'FREE' %}<span class="badge badge-solid">{{ plan_label(member) }} · {{ ('pricing.interval.' ~ row.interval)|trans }}</span>{% endif %}{{ _self.state(member, row.failing) }}</span>
+                        <span class="xs muted truncate" style="display:block">@{{ member.username }} · {{ member.email }}{% if member.proEndsAt %} · {{ 'pay.ends'|trans({'%d%': date_long(member.proEndsAt, true)}) }}{% elseif member.proRenewsAt %} · {{ 'pay.renews'|trans({'%d%': date_long(member.proRenewsAt, true)}) }}{% endif %}</span>
+                    </span>
+                    <span class="small tabular" style="text-align:end;flex-shrink:0"><b>{% if member.stripeSubscriptionId %}{{ _self.money(row.mrr) }}/{{ 'pricing.month'|trans }}{% else %}—{% endif %}</b><span class="xs muted" style="display:block">{{ 'pay.paid_total'|trans({'%a%': _self.cents(row.paid)}) }}</span></span>
+                </a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">{{ 'pay.none'|trans }}</p>
+    {% endif %}
+    {% if list.pages > 1 %}
+        <div class="row between small">
+            <span class="muted">{{ 'admin.page'|trans({'%a%': page, '%b%': list.pages}) }}</span>
+            <span class="row" style="--gap:8px">
+                {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_payments_subscribers', base|merge({page: page - 1})) }}">←</a>{% endif %}
+                {% if page < list.pages %}<a class="btn btn-ghost btn-sm" href="{{ u('app_admin_payments_subscribers', base|merge({page: page + 1})) }}">→</a>{% endif %}
+            </span>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

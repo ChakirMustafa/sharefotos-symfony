@@ -1,0 +1,53 @@
+{#
+ # Panoramica dei pagamenti nell'area admin: MRR, ricavi, abbonamenti attivi,
+ # conversione, disdette e pagamenti falliti. Porting di paymentsOverview() di
+ # src/views/payments.ts.
+ # Variabile attesa: overview.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pay.title'|trans }}{% endblock %}
+
+{# Importo in euro (o nella valuta indicata) a partire da un valore in unita'. #}
+{% macro money(amount, currency = 'EUR') %}{{ currency|upper == 'EUR' ? '€' : currency|upper ~ ' ' }}{{ amount|number_format(2, '.', ',') }}{% endmacro %}
+
+{# Stesso importo a partire da centesimi. #}
+{% macro cents(amount, currency = 'EUR') %}{{ _self.money(amount / 100, currency) }}{% endmacro %}
+
+{# Percentuale con una cifra decimale al massimo. #}
+{% macro pct(x) %}{{ (x * 100)|round(1) }}%{% endmacro %}
+
+{# Intestazione comune alle pagine dei pagamenti: titolo e schede di navigazione. #}
+{% macro head(active, total = 0) %}
+<div><h1 class="h2">{{ 'pay.title'|trans }}</h1><p class="small muted mt-1">{{ 'pay.sub'|trans }}</p></div>
+<nav class="tabs" aria-label="{{ 'pay.title'|trans }}" style="max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap">
+    <a href="{{ u('app_admin_payments') }}"{% if active == 'overview' %} aria-current="page"{% endif %}>{{ 'pay.tab.overview'|trans }}</a>
+    <a href="{{ u('app_admin_payments_revenue') }}"{% if active == 'revenue' %} aria-current="page"{% endif %}>{{ 'pay.tab.revenue'|trans }}</a>
+    <a href="{{ u('app_admin_payments_subscribers') }}"{% if active == 'subscribers' %} aria-current="page"{% endif %}>{{ 'pay.subscribers'|trans }}{% if active == 'subscribers' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+    <a href="{{ u('app_admin_payments_invoices') }}"{% if active == 'invoices' %} aria-current="page"{% endif %}>{{ 'pay.tab.invoices'|trans }}{% if active == 'invoices' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+</nav>
+{% endmacro %}
+
+{# Riquadro con etichetta, valore e sottotitolo con i parametri sostituiti. #}
+{% macro tile(label, value, sub, params = {}) %}
+<div class="card pad stat"><dt class="small">{{ label|trans }}</dt><dd class="big-num mt-2">{{ value }}</dd><dd class="xs muted">{{ sub|trans(params) }}</dd></div>
+{% endmacro %}
+
+{% block content %}
+<div class="stack" style="--gap:20px">
+    {{ _self.head('overview') }}
+    <dl class="cols cols-3">
+        {{ _self.tile('pay.mrr', _self.money(overview.mrr), 'pay.mrr_sub', {'%n%': overview.paying, '%a%': _self.money(overview.arpu)}) }}
+        {{ _self.tile('pay.revenue_30', _self.cents(overview.revenue30), 'pay.revenue_30_sub', {'%t%': _self.cents(overview.tax30), '%r%': _self.cents(overview.refunds30)}) }}
+        {{ _self.tile('pay.revenue_all', _self.cents(overview.revenueAll), 'pay.revenue_all_sub', {'%n%': overview.payments}) }}
+        {{ _self.tile('pay.active', overview.plus + overview.prime, 'pay.active_sub', {'%a%': overview.plus, '%b%': overview.prime, '%d%': overview.demo}) }}
+        {{ _self.tile('pay.new', overview.news, 'pay.new_sub', {'%n%': overview.starts}) }}
+        {{ _self.tile('pay.conversion', overview.users ? _self.pct((overview.plus + overview.prime) / overview.users) : '—', 'pay.conversion_sub', {'%n%': overview.plus + overview.prime, '%t%': overview.users}) }}
+        {{ _self.tile('pay.cancelled', overview.cancels, 'pay.cancelled_sub', {'%n%': overview.ending}) }}
+        {{ _self.tile('pay.churn', _self.pct(overview.churn), 'pay.churn_sub', {'%n%': overview.ended}) }}
+        {{ _self.tile('pay.failed', overview.failed30, 'pay.failed_sub', {'%a%': _self.cents(overview.failedAmount)}) }}
+    </dl>
+    <p class="xs muted">{{ 'pay.note'|trans }}</p>
+</div>
+{% endblock %}

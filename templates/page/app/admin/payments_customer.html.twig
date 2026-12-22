@@ -1,0 +1,83 @@
+{#
+ # Scheda cliente nell'area admin: anagrafica, abbonamento, collegamenti a
+ # Stripe, cronologia dei cambi di piano e pagamenti. Porting di
+ # paymentCustomer() di src/views/payments.ts.
+ # Variabili attese: user, payments, history, paid, interval, mrr, stripe.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pay.title'|trans }} · {{ user.name }}{% endblock %}
+
+{% macro money(amount, currency = 'EUR') %}{{ currency|upper == 'EUR' ? '€' : currency|upper ~ ' ' }}{{ amount|number_format(2, '.', ',') }}{% endmacro %}
+{% macro cents(amount, currency = 'EUR') %}{{ _self.money(amount / 100, currency) }}{% endmacro %}
+
+{# Collegamento esterno a una risorsa Stripe. #}
+{% macro ext(href, label) %}<a class="link" href="{{ href }}" target="_blank" rel="noopener">{{ label }} ↗</a>{% endmacro %}
+
+{# Badge di stato di un abbonato: ex abbonato, demo, in scadenza, pagamento fallito. #}
+{% macro state(u, failing) %}
+{%- if u.plan == 'FREE' -%}<span class="badge">{{ 'pay.filter.former'|trans }}</span>
+{%- elseif not u.stripeSubscriptionId -%}<span class="badge">{{ 'pay.demo'|trans }}</span>{%- endif -%}
+{%- if u.proEndsAt -%}<span class="badge badge-pink">{{ 'pay.filter.ending'|trans }}</span>{%- endif -%}
+{%- if failing -%}<span class="badge badge-pink">{{ 'pay.filter.failed'|trans }}</span>{%- endif -%}
+{% endmacro %}
+
+{# Badge di stato di una fattura, con distinzione dei rimborsi parziali. #}
+{% macro status_badge(p) %}
+{%- set st = p.refunded ? (p.refunded >= p.amount ? 'refunded' : 'partly_refunded') : p.status -%}
+<span class="badge {{ (p.status == 'failed' or p.refunded) ? 'badge-pink' : 'badge-lime' }}">{{ ('pay.status.' ~ st)|trans }}</span>
+{% endmacro %}
+
+{% block content %}
+<div class="stack" style="--gap:20px;max-width:900px">
+    <a href="{{ u('app_admin_payments_subscribers') }}" class="small link">← {{ 'pay.subscribers'|trans }}</a>
+    <div class="row between"><div class="row nowrap" style="--gap:14px;min-width:0">{{ ui.avatar(user, 'md') }}<div style="min-width:0"><h1 class="h2 truncate">{{ user.name }}</h1><p class="small muted truncate">@{{ user.username }} · {{ user.email }}</p></div></div>
+        <a href="{{ u('app_admin_user', {id: user.id}) }}" class="btn btn-ghost btn-sm">{{ 'admin.edit'|trans }}</a></div>
+    <div class="cols cols-2" style="align-items:start">
+        <section class="card pad"><h2 class="h3">{{ 'pay.subscription'|trans }}</h2>
+            <dl class="support-facts mt-3">
+                <dt>{{ 'pay.col.plan'|trans }}</dt><dd>{{ plan_label(user) }}{% if user.plan != 'FREE' %} · {{ ('pricing.interval.' ~ interval)|trans }}{% endif %} {{ _self.state(user, false) }}</dd>
+                {% if user.plan != 'FREE' %}<dt>{{ 'pay.mrr_short'|trans }}</dt><dd>{% if user.stripeSubscriptionId %}{{ _self.money(mrr) }}{% else %}—{% endif %}</dd>{% endif %}
+                {% if user.proRenewsAt %}<dt>{{ 'pay.renews_on'|trans }}</dt><dd>{{ date_long(user.proRenewsAt, true) }}</dd>{% endif %}
+                {% if user.proEndsAt %}<dt>{{ 'pay.ends_on'|trans }}</dt><dd>{{ date_long(user.proEndsAt, true) }}</dd>{% endif %}
+                {% if user.proCanceledAt %}<dt>{{ 'pay.cancelled_on'|trans }}</dt><dd>{{ date_long(user.proCanceledAt, true) }}</dd>{% endif %}
+                <dt>{{ 'pay.paid_all'|trans }}</dt><dd>{{ _self.cents(paid) }}</dd>
+                <dt>{{ 'support.member_since'|trans }}</dt><dd>{{ date_long(user.createdAt, true) }}</dd>
+            </dl>
+            {% if user.stripeCustomerId or user.stripeSubscriptionId %}
+                <p class="small mt-4 row" style="--gap:14px">{% if stripe.customer %}{{ _self.ext(stripe.customer, 'pay.stripe_customer'|trans) }}{% endif %}{% if stripe.subscription %}{{ _self.ext(stripe.subscription, 'pay.stripe_subscription'|trans) }}{% endif %}</p>
+            {% else %}
+                <p class="xs muted mt-4">{{ (user.plan == 'FREE' ? 'pay.no_stripe' : 'pay.demo_note')|trans }}</p>
+            {% endif %}
+        </section>
+        <section class="card pad"><h2 class="h3">{{ 'pay.history'|trans }}</h2>
+            {% if history|length %}
+                <ul class="stack mt-3" style="--gap:8px">
+                    {% for e in history %}
+                        {% set pr = e.props|default({}) %}
+                        <li class="row between small nowrap"><span>{{ ('pay.ev.' ~ e.name)|trans }}{% if pr.plan is defined and pr.plan %} · {{ plan_label(pr.plan) }}{% endif %}{% if pr.interval is defined and pr.interval %} · {{ ('pricing.interval.' ~ pr.interval)|trans }}{% endif %}{% if pr.demo is defined and pr.demo %} <span class="badge">{{ 'pay.demo'|trans }}</span>{% endif %}</span><span class="xs muted">{{ date_long(e.createdAt, true) }}</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty mt-3">{{ 'pay.no_history'|trans }}</p>
+            {% endif %}
+        </section>
+    </div>
+    <section class="card pad"><h2 class="h3">{{ 'pay.payments'|trans }}</h2>
+        {% if payments|length %}
+            <div class="table-scroll"><table class="data-table mt-3"><thead><tr><th>{{ 'pay.col.date'|trans }}</th><th>{{ 'pay.col.invoice'|trans }}</th><th>{{ 'pay.col.plan'|trans }}</th><th class="num">{{ 'pay.col.amount'|trans }}</th><th class="num">{{ 'pay.col.tax'|trans }}</th><th>{{ 'pay.col.status'|trans }}</th></tr></thead>
+                <tbody>
+                    {% for p in payments %}
+                        <tr><td>{{ date_long(p.createdAt, true) }}</td><td>{% if p.url %}{{ _self.ext(p.url, p.number ?? p.stripeInvoiceId) }}{% else %}{{ p.number ?? p.stripeInvoiceId }}{% endif %}</td><td>{% if p.plan %}{{ plan_label(p.plan) }}{% else %}—{% endif %}{% if p.interval %} · {{ ('pricing.interval.' ~ p.interval)|trans }}{% endif %}</td>
+                        <td class="num">{{ _self.cents(p.amount, p.currency) }}{% if p.refunded %}<span class="xs muted" style="display:block">−{{ _self.cents(p.refunded, p.currency) }}</span>{% endif %}</td><td class="num">{{ _self.cents(p.tax, p.currency) }}</td>
+                        <td>{{ _self.status_badge(p) }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table></div>
+        {% else %}
+            <p class="empty mt-3">{{ 'pay.no_payments_user'|trans }}</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

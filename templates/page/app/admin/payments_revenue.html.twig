@@ -1,0 +1,58 @@
+{#
+ # Ricavi nell'area admin: istogramma degli ultimi dodici mesi e ripartizione
+ # degli abbonamenti per piano e periodo di fatturazione. Porting di
+ # paymentsRevenue() di src/views/payments.ts.
+ # Variabile attesa: overview.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pay.title'|trans }} · {{ 'pay.tab.revenue'|trans }}{% endblock %}
+
+{% macro money(amount, currency = 'EUR') %}{{ currency|upper == 'EUR' ? '€' : currency|upper ~ ' ' }}{{ amount|number_format(2, '.', ',') }}{% endmacro %}
+{% macro cents(amount, currency = 'EUR') %}{{ _self.money(amount / 100, currency) }}{% endmacro %}
+{% macro pct(x) %}{{ (x * 100)|round(1) }}%{% endmacro %}
+
+{% macro head(active, total = 0) %}
+<div><h1 class="h2">{{ 'pay.title'|trans }}</h1><p class="small muted mt-1">{{ 'pay.sub'|trans }}</p></div>
+<nav class="tabs" aria-label="{{ 'pay.title'|trans }}" style="max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap">
+    <a href="{{ u('app_admin_payments') }}"{% if active == 'overview' %} aria-current="page"{% endif %}>{{ 'pay.tab.overview'|trans }}</a>
+    <a href="{{ u('app_admin_payments_revenue') }}"{% if active == 'revenue' %} aria-current="page"{% endif %}>{{ 'pay.tab.revenue'|trans }}</a>
+    <a href="{{ u('app_admin_payments_subscribers') }}"{% if active == 'subscribers' %} aria-current="page"{% endif %}>{{ 'pay.subscribers'|trans }}{% if active == 'subscribers' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+    <a href="{{ u('app_admin_payments_invoices') }}"{% if active == 'invoices' %} aria-current="page"{% endif %}>{{ 'pay.tab.invoices'|trans }}{% if active == 'invoices' %} <span class="muted">{{ total }}</span>{% endif %}</a>
+</nav>
+{% endmacro %}
+
+{% block content %}
+{% set top = max([1]|merge(overview.monthly|map(m => m.cents))) %}
+<div class="stack" style="--gap:20px">
+    {{ _self.head('revenue') }}
+    <div class="cols cols-2" style="align-items:start">
+        <section class="card pad"><h2 class="h3">{{ 'pay.monthly'|trans }}</h2>
+            {% if overview.payments %}
+                <div class="mbars mt-4" role="img" aria-label="{{ 'pay.monthly'|trans }}">
+                    {% for m in overview.monthly %}
+                        <div class="mbar" title="{{ m.month|date('M') }}: {{ _self.cents(m.cents) }} · {{ m.n }}"><span class="mbar-v">{{ m.cents ? (m.cents / 100)|round : '' }}</span><i style="height:{{ (m.cents / top * 100)|round }}%"></i><span class="mbar-l">{{ m.month|date('M') }}</span></div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty mt-4">{{ 'pay.no_payments'|trans }}</p>
+            {% endif %}
+        </section>
+        <section class="card pad"><h2 class="h3">{{ 'pay.by_plan'|trans }}</h2>
+            {% if overview.groups|length %}
+                <table class="data-table mt-3"><thead><tr><th>{{ 'pay.col.plan'|trans }}</th><th class="num">{{ 'pay.col.subs'|trans }}</th><th class="num">{{ 'pay.demo'|trans }}</th><th class="num">MRR</th><th class="num">{{ 'pay.col.share'|trans }}</th></tr></thead>
+                    <tbody>
+                        {% for g in overview.groups %}
+                            <tr><td>{{ plan_label(g.plan) }} · {{ ('pricing.interval.' ~ g.interval)|trans }}</td><td class="num">{{ g.subs }}</td><td class="num muted">{{ g.demo }}</td><td class="num">{{ _self.money(g.mrr) }}</td><td class="num">{{ overview.mrr ? _self.pct(g.mrr / overview.mrr) : '—' }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty mt-4">{{ 'pay.none'|trans }}</p>
+            {% endif %}
+        </section>
+    </div>
+    <p class="xs muted">{{ 'pay.note'|trans }}</p>
+</div>
+{% endblock %}

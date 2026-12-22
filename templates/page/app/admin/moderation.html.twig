@@ -1,0 +1,35 @@
+{#
+ # Moderazione: elenco delle segnalazioni aperte con miniatura, motivo, nota,
+ # eventuale commento citato, autore e azioni nascondi/archivia. Porting di
+ # moderation() di src/views/admin.ts.
+ # Variabili attese: reports.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'admin.moderation'|trans }}{% endblock %}
+
+{% block content %}
+<h1 class="h2">{{ 'admin.moderation'|trans }}</h1>
+<p class="small muted mt-1">{{ 'admin.open_reports'|trans({'%count%': reports|length}) }}</p>
+
+<ul class="stack mt-6" style="--gap:12px">
+    {% for r in reports %}
+        <li class="card pad-sm row">
+            {% if r.photo %}<a href="/media/{{ r.photo.id }}" class="rounded-sm" style="width:64px">{{ ui.img(r.photo, 'thumb', 'r-1') }}</a>{% endif %}
+            <div class="grow small">
+                <p class="semi">{{ (r.photo ? 'admin.photo' : 'admin.comment')|trans }}: {{ ('report.r.' ~ r.reason)|trans }}</p>
+                {% if r.note %}<p class="soft mt-1">{{ r.note }}</p>{% endif %}
+                {% if r.comment %}<p class="soft mt-1 clamp-2">„{{ r.comment.body }}“</p>{% endif %}
+                <p class="xs muted">@{{ r.user.username }} · {{ time_ago(r.createdAt) }}</p>
+            </div>
+            <form method="post" action="{{ u('app_admin_moderation_update', {id: r.id}) }}" class="row" style="--gap:8px">{{ ui.hidden() }}
+                <button name="action" value="hide" class="btn btn-danger btn-sm">{{ 'admin.hide'|trans }}</button>
+                <button name="action" value="dismiss" class="btn btn-ghost btn-sm">{{ 'admin.dismiss'|trans }}</button>
+            </form>
+        </li>
+    {% else %}
+        <li class="empty">{{ 'admin.no_reports'|trans }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
