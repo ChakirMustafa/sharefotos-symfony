@@ -210,6 +210,11 @@ input:checked + .option { border-color: var(--accent); box-shadow: 0 0 0 1px var
 .upload-form .input, .upload-form .si-cat-trigger { padding: 10px 12px; }
 .upload-form .option { padding: 10px 12px; }
 .upload-form .card.pad-sm { padding: 12px; }
+/* Photo box on the right, fields on the left (mobile keeps the box first) */
+@media (min-width: 640px) {
+  .upload-form > .upload-media { order: 2; }
+  .upload-form > .stack { order: 1; }
+}
 
 /* Hierarchical category picker (single drill-down tree) */
 /* display:block e' necessario: un custom element inline rende il pannello
