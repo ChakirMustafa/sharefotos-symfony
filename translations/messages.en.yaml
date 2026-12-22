@@ -11,6 +11,7 @@
 'action.optional': optional
 'action.save': Save
 'action.yes': 'Yes'
+'admin.area': Admin area
 'admin.block': Block
 'admin.blocked': '%name% is now blocked: signed out, cannot log in, content hidden.'
 'admin.blocked_badge': Blocked

@@ -11,6 +11,7 @@
 'action.optional': opcional
 'action.save': Guardar
 'action.yes': Sí
+'admin.area': Área de administración
 'admin.block': Bloquear
 'admin.blocked': '%name% está bloqueado: sesión cerrada, no puede entrar y su contenido está oculto.'
 'admin.blocked_badge': Bloqueado

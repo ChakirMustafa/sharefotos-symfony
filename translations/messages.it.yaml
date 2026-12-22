@@ -11,6 +11,7 @@
 'action.optional': facoltativo
 'action.save': Salva
 'action.yes': Sì
+'admin.area': Area admin
 'admin.block': Blocca
 'admin.blocked': '%name% ora è bloccato: disconnesso, non può accedere, contenuti nascosti.'
 'admin.blocked_badge': Bloccato

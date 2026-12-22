@@ -11,6 +11,7 @@
 'action.optional': facultatif
 'action.save': Enregistrer
 'action.yes': Oui
+'admin.area': Espace admin
 'admin.block': Bloquer
 'admin.blocked': '%name% est bloqué : déconnecté, connexion impossible, contenus masqués.'
 'admin.blocked_badge': Bloqué

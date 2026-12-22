@@ -11,6 +11,7 @@
 'action.optional': opcjonalnie
 'action.save': Zapisz
 'action.yes': Tak
+'admin.area': Panel administratora
 'admin.block': Zablokuj
 'admin.blocked': '%name% jest teraz zablokowany(-a): wylogowany(-a), nie może się zalogować, treści są ukryte.'
 'admin.blocked_badge': Zablokowany

@@ -11,6 +11,7 @@
 'action.optional': optioneel
 'action.save': Opslaan
 'action.yes': Ja
+'admin.area': Beheer
 'admin.block': Blokkeren
 'admin.blocked': '%name% is nu geblokkeerd: uitgelogd, kan niet inloggen, inhoud verborgen.'
 'admin.blocked_badge': Geblokkeerd

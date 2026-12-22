@@ -37,14 +37,15 @@
         {'route': 'app_features',    'key': 'features.help',  'icon': 'help',     'match': ['/features'], 'params': {}},
         {'route': 'app_support_app', 'key': 'support.menu',   'icon': 'life',     'match': ['/app/support', '/support'], 'params': {}},
     ] %}
+    {# Sezioni dell'area admin: sostituiscono la navigazione laterale quando si
+       e' dentro /app/admin (il pulsante "Admin Bereich" apre questa area). #}
     {% set admin_nav = [
-        {'route': 'app_admin_users',      'key': 'admin.users',      'label': 'admin.users'|trans,           'icon': 'users', 'match': ['/app/admin/users']},
-        {'route': 'app_admin_support',    'key': 'support.admin',    'label': 'support.admin'|trans,         'icon': 'life',  'match': ['/app/admin/support']},
-        {'route': 'app_admin_moderation', 'key': 'admin.moderation', 'label': 'admin.moderation'|trans,      'icon': 'flag',  'match': ['/app/admin/moderation']},
-        {'route': 'app_admin_payments',   'key': 'pay.title',        'label': 'pay.title'|trans,             'icon': 'card',  'match': ['/app/admin/payments']},
-        {'route': 'app_admin_kpi',        'key': null,               'label': 'KPI',                          'icon': 'chart', 'match': ['/app/admin/kpi']},
+        {'route': 'app_admin_users',      'key': 'admin.users',      'icon': 'users', 'match': ['/app/admin/users']},
+        {'route': 'app_admin_support',    'key': 'support.admin',    'icon': 'life',  'match': ['/app/admin/support']},
+        {'route': 'app_admin_moderation', 'key': 'admin.moderation', 'icon': 'flag',  'match': ['/app/admin/moderation']},
+        {'route': 'app_admin_payments',   'key': 'pay.title',        'icon': 'card',  'match': ['/app/admin/payments']},
+        {'route': 'app_admin_kpi',        'key': 'kpi.title',        'icon': 'chart', 'match': ['/app/admin/kpi']},
     ] %}
-
     <div class="app">
         <header class="app-top">
             <div class="wrap bar">
@@ -79,9 +80,7 @@
                             {% endfor %}
                             {% if is_admin(user) %}
                                 <p class="side-label">Admin</p>
-                                {% for item in admin_nav %}
-                                    <a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.label }}</span></a>
-                                {% endfor %}
+                                <a href="{{ u('app_admin_users') }}"{% if ctx.matchesAny(['/app/admin']) %} aria-current="page"{% endif %}>{{ ui.icon('gear', 18) }}<span class="grow">{{ 'admin.area'|trans }}</span></a>
                             {% endif %}
                             <div class="um-foot">
                                 {% if is_paid(user) %}
@@ -99,7 +98,12 @@
 
         <div class="wrap app-grid{% if grid is defined and grid %} {{ grid }}{% endif %}">
             <nav class="side-nav{% if explore is defined and explore %} explore-nav{% endif %}" aria-label="App">
-                {% if explore is defined and explore %}
+                {% if ctx.matchesAny(['/app/admin']) %}
+                    <p class="side-label">{{ 'admin.area'|trans }}</p>
+                    {% for item in admin_nav %}
+                        <a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon) }}{{ item.key|trans }}</a>
+                    {% endfor %}
+                {% elseif explore is defined and explore %}
                     {% include 'layout/_explore_nav.html.twig' with {explore: explore} %}
                 {% else %}
                     {% for item in app_nav %}
@@ -120,11 +124,17 @@
 
         <nav class="bottom-nav" aria-label="App">
             <ul>
-                {% for item in app_nav %}
-                    {% if item.route in ['app_feed', 'app_explore', 'app_upload', 'app_critique', 'app_map'] %}
-                        <li><a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}><span class="ic{{ item.icon == 'plus' ? ' plus' : '' }}">{{ ui.icon(item.icon, 24) }}</span>{{ item.key|trans }}</a></li>
-                    {% endif %}
-                {% endfor %}
+                {% if ctx.matchesAny(['/app/admin']) %}
+                    {% for item in admin_nav %}
+                        <li><a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}><span class="ic">{{ ui.icon(item.icon, 24) }}</span>{{ item.key|trans }}</a></li>
+                    {% endfor %}
+                {% else %}
+                    {% for item in app_nav %}
+                        {% if item.route in ['app_feed', 'app_explore', 'app_upload', 'app_critique', 'app_map'] %}
+                            <li><a href="{{ u(item.route) }}"{% if ctx.matchesAny(item.match) %} aria-current="page"{% endif %}><span class="ic{{ item.icon == 'plus' ? ' plus' : '' }}">{{ ui.icon(item.icon, 24) }}</span>{{ item.key|trans }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
             </ul>
         </nav>
     </div>

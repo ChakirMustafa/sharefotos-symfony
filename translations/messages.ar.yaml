@@ -11,6 +11,7 @@
 'action.optional': اختياري
 'action.save': حفظ
 'action.yes': نعم
+'admin.area': لوحة الإدارة
 'admin.block': حظر
 'admin.blocked': 'تم حظر %name%: تم تسجيل خروجه، ولا يمكنه الدخول، والمحتوى مخفي.'
 'admin.blocked_badge': محظور

@@ -11,6 +11,7 @@
 'action.optional': optional
 'action.save': Speichern
 'action.yes': Ja
+'admin.area': Admin-Bereich
 'admin.block': Sperren
 'admin.blocked': '%name% ist jetzt gesperrt: abgemeldet, Login nicht möglich, Inhalte ausgeblendet.'
 'admin.blocked_badge': Gesperrt
