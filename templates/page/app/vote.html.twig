@@ -1,0 +1,53 @@
+{#
+ # Modalita' di voto a schermo intero: una foto alla volta, i voti partono in
+ # background e la foto successiva (gia' precaricata) compare subito.
+ # Porting di voter() di src/views/voting.ts. Pagina fuori dal guscio dell'app.
+ # Variabili attese: remaining (intero), start (id candidato o stringa vuota).
+ #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'voter.title'|trans }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}voter-body{% endblock %}
+
+{% block body %}
+{% set allowed = plan_feature(ctx.user, 'vote') %}
+{% set i18n = {voted: 'voter.toast_voted'|trans, undone: 'voter.toast_undone'|trans, error: 'voter.error'|trans} %}
+<si-voter class="voter" queue-url="/api/candidates/queue?lang={{ ctx.locale }}" start="{{ start }}" can-vote="{{ allowed ? 'true' : 'false' }}" pricing-url="{{ u('app_pricing', {from: 'vote'}) }}" remaining="{{ remaining }}" i18n="{{ i18n|json_encode }}">
+    <header class="voter-top">
+        <a href="{{ u('app_candidates') }}" class="icon-btn" aria-label="{{ 'voter.close'|trans }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+        <p class="voter-progress" aria-live="polite"><b data-ref="session">0</b> {{ 'voter.session'|trans }} · <span data-ref="remaining">{{ remaining }}</span> {{ 'voter.remaining'|trans }}</p>
+        <a href="{{ u('app_top') }}" class="small semi link">{{ 'vote.top'|trans }}</a>
+    </header>
+    <div class="voter-stage">
+        <figure class="voter-card" data-ref="card" hidden>
+            <div class="voter-img"><img alt="" data-ref="img" draggable="false"></div>
+            <span class="voter-stamp stamp-vote" aria-hidden="true">★</span><span class="voter-stamp stamp-skip" aria-hidden="true">→</span>
+            <figcaption><a data-ref="title" class="h3 truncate" style="display:block" href="#"></a><p class="small muted truncate"><a data-ref="author" href="#"></a> · <span data-ref="genre"></span> · <span data-ref="votes"></span></p></figcaption>
+        </figure>
+        <p class="voter-msg" data-ref="loading">{{ 'voter.loading'|trans }}</p>
+        <div class="voter-msg" data-ref="done" hidden><p class="h2">{{ 'voter.done_title'|trans }}</p><p class="soft mt-2">{{ 'voter.done_sub'|trans }}</p>
+            <div class="row mt-6" style="--gap:10px;justify-content:center"><a href="{{ u('app_top') }}" class="btn btn-lime">{{ 'vote.top'|trans }}</a><a href="{{ u('app_candidates_propose') }}" class="btn btn-ghost">{{ 'vote.propose_cta'|trans }}</a></div></div>
+    </div>
+    <div class="voter-actions" data-ref="actions" hidden>
+        <button type="button" class="voter-btn skip" data-ref="skip" aria-keyshortcuts="ArrowRight">
+            {%- if allowed -%}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{%- else -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endif -%}
+            <span>{{ (allowed ? 'voter.no' : 'voter.next')|trans }}</span>
+        </button>
+        {% if allowed %}
+        <button type="button" class="voter-btn vote" data-ref="vote" aria-keyshortcuts="ArrowUp V"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>{{ 'voter.yes'|trans }}</span></button>
+        {% else %}
+        <a href="{{ u('app_pricing', {from: 'vote'}) }}" class="voter-btn vote is-locked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>{{ 'vote.pro_to_vote'|trans }}</span></a>
+        {% endif %}
+    </div>
+    <p class="voter-hint xs muted">{{ (allowed ? 'voter.hint' : 'voter.hint_free')|trans }}</p>
+    <section class="voter-talk" data-ref="talk" hidden aria-labelledby="voter-talk-h">
+        <form class="voter-say" data-ref="say">
+            <div class="lb-input"><textarea data-ref="comment" name="body" rows="1" maxlength="1000" placeholder="{{ 'voter.comment'|trans }}" aria-label="{{ 'voter.comment'|trans }}"></textarea><button class="lb-send" data-ref="send" disabled aria-label="{{ 'comments.post'|trans }}" title="{{ 'comments.post'|trans }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+        </form>
+        <h2 class="semi" id="voter-talk-h">{{ 'comments.title'|trans }} <span class="muted" data-ref="comment-count"></span></h2>
+        <div data-ref="comments"></div>
+    </section>
+    <div class="voter-toast" data-ref="toast" role="status" aria-live="polite" hidden><span data-ref="toast-text"></span><button type="button" class="link-btn" data-ref="undo" hidden>{{ 'voter.undo'|trans }}</button></div>
+</si-voter>
+{% endblock %}

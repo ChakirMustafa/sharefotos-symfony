@@ -1,0 +1,30 @@
+
+services:
+###> doctrine/doctrine-bundle ###
+  database:
+    # Il volume dati e' stato inizializzato da PostgreSQL 17: la versione non
+    # puo' essere abbassata senza ricreare il volume.
+    image: postgres:${POSTGRES_VERSION:-17}-alpine
+    environment:
+      # Il volume dati esistente e' gia' inizializzato con database e ruolo
+      # "shareimage": questi valori servono solo a una prima inizializzazione
+      # e devono restare allineati alla DATABASE_URL dell'app.
+      POSTGRES_DB: ${POSTGRES_DB:-shareimage}
+      # Credenziali solo per lo sviluppo locale.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shareimage}
+      POSTGRES_USER: ${POSTGRES_USER:-shareimage}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-shareimage}", "-U", "${POSTGRES_USER:-shareimage}"]
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    volumes:
+      - database_data:/var/lib/postgresql/data:rw
+      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
+      # - ./docker/db/data:/var/lib/postgresql/data:rw
+###< doctrine/doctrine-bundle ###
+
+volumes:
+###> doctrine/doctrine-bundle ###
+  database_data:
+###< doctrine/doctrine-bundle ###

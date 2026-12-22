@@ -203,6 +203,44 @@ final class Voting
         return (int) $this->unvotedBy($user)->select('COUNT(c.id)')->getQuery()->getSingleScalarResult();
     }
 
+    /**
+     * Foto proponibili al concorso: proprie, fuori da una serie, non nascoste
+     * e non ancora candidate.
+     *
+     * @return list<Photo>
+     */
+    public function eligiblePhotos(User $user): array
+    {
+        /** @var list<Photo> $list */
+        $list = $this->em->createQueryBuilder()->select('p')->from(Photo::class, 'p')
+            ->andWhere('p.user = :me')->setParameter('me', $user)
+            ->andWhere('p.series IS NULL')
+            ->andWhere('p.hidden = false')
+            ->andWhere('NOT EXISTS (SELECT 1 FROM App\Entity\Candidate c WHERE c.photo = p)')
+            ->orderBy('p.createdAt', 'DESC')
+            ->getQuery()->getResult();
+
+        return $list;
+    }
+
+    /**
+     * Candidature proposte dall'utente, dalla piu' votata.
+     *
+     * @return list<Candidate>
+     */
+    public function proposedBy(User $user): array
+    {
+        /** @var list<Candidate> $list */
+        $list = $this->em->createQueryBuilder()->select('c')->addSelect('p')->addSelect('u')
+            ->from(Candidate::class, 'c')
+            ->join('c.photo', 'p')->join('p.user', 'u')
+            ->andWhere('c.proposer = :me')->setParameter('me', $user)
+            ->orderBy('c.votes', 'DESC')
+            ->getQuery()->getResult();
+
+        return $list;
+    }
+
     /** Propone una foto al concorso. Restituisce la chiave d'errore o null. */
     public function propose(User $user, Photo $photo): ?string
     {

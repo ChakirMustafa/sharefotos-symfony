@@ -12,6 +12,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity]
+// "User" e' parola riservata in PostgreSQL: la quotatura globale
+// (App\Doctrine\QuotingStrategy) la emette come "User".
 #[ORM\Table(name: 'User')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {

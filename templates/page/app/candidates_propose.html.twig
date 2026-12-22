@@ -1,0 +1,46 @@
+{#
+ # Proposta di una foto al concorso: scelta tra le proprie foto idonee e
+ # gestione delle candidature attive. Porting di propose() di src/views/voting.ts.
+ # Variabili attese: eligible (Photo), mine (Candidate), preselect (id o null).
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'vote.propose_title'|trans }}{% endblock %}
+
+{% block content %}
+{% set can_propose = plan_feature(ctx.user, 'propose') %}
+<a href="{{ u('app_candidates') }}" class="small muted">← {{ 'vote.candidates'|trans }}</a>
+{% if not can_propose %}
+    <div class="mt-3" style="max-width:640px">{{ ui.upgrade_box(plan_label(first_plan_with('propose')), 'vote.propose_title'|trans, 'upgrade.propose'|trans) }}</div>
+{% else %}
+    <h1 class="h2 mt-3">{{ 'vote.propose_title'|trans }}</h1>
+    <p class="soft mt-2" style="max-width:60ch">{{ 'vote.propose_sub'|trans }}</p>
+    {% if eligible|length %}
+        <form method="post" action="{{ u('app_candidates_propose') }}" class="mt-6 stack" style="--gap:16px">{{ ui.hidden() }}
+            <fieldset class="pick-grid"><legend class="label">{{ 'vote.pick'|trans }}</legend>
+                {% for p in eligible %}
+                    <label class="pick"><input type="radio" name="photo" value="{{ p.id }}" required{% if preselect == p.id.toRfc4122 or (not preselect and loop.first) %} checked{% endif %}>{{ ui.img(p, 'thumb', 'r-1') }}<span class="xs semi truncate">{{ p.title }}</span>{% if p.visibility == 'PRIVATE' %}<span class="badge pick-b">{{ 'upload.vis.PRIVATE'|trans }}</span>{% endif %}</label>
+                {% endfor %}
+            </fieldset>
+            <label class="check"><input type="checkbox" name="public" required> <span>{{ 'vote.consent'|trans }}</span></label>
+            <button class="btn btn-lime" style="width:fit-content">{{ 'vote.propose_submit'|trans }}</button>
+        </form>
+    {% else %}
+        <div class="empty mt-6">{{ 'vote.no_eligible'|trans }} <a class="link" href="{{ u('app_upload') }}">{{ 'nav.upload'|trans }}</a></div>
+    {% endif %}
+    {% if mine|length %}
+        <section class="mt-10"><h2 class="h3">{{ 'vote.mine'|trans }}</h2>
+            <ul class="list mt-3">
+                {% for k in mine %}
+                    <li class="li">
+                        <span class="rounded-sm" style="width:56px;flex-shrink:0">{{ ui.img(k.photo, 'thumb', 'r-1') }}</span>
+                        <span class="grow" style="min-width:0"><span class="semi truncate" style="display:block">{{ k.photo.title }}</span><span class="small muted">{{ 'vote.count'|trans({'%count%': k.votes}) }} · {{ time_ago(k.createdAt) }}</span></span>
+                        <form method="post" action="{{ u('app_candidates_withdraw', {id: k.id}) }}">{{ ui.hidden() }}<button class="btn btn-ghost btn-sm">{{ 'vote.withdraw'|trans }}</button></form>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+{% endif %}
+{% endblock %}

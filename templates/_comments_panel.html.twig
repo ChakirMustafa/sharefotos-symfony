@@ -1,0 +1,29 @@
+{#
+ # Pannello dei commenti del visore foto: le conversazioni e il modulo che
+ # pubblica senza uscire dal visore. E' il porting di commentsPanel() di
+ # src/views/site.ts. Variabili attese: photo_id, threads.
+ #}
+{% import '_macros.html.twig' as ui %}
+<div class="lb-comments-list">
+{%- if threads|length -%}
+    {%- for t in threads -%}
+    <div>{{ ui.comment(t.comment) }}{% if t.replies|length %}<div class="replies">{% for r in t.replies %}{{ ui.comment(r) }}{% endfor %}</div>{% endif %}</div>
+    {%- endfor -%}
+{%- else -%}
+    <div class="lb-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg><p class="small">{{ 'comments.empty'|trans }}</p></div>
+{%- endif -%}
+</div>
+{% if ctx.user %}
+<form class="lb-compose" data-url="{{ u('api_photo_comments', {id: photo_id}) }}?lang={{ ctx.locale }}">
+    <div class="lb-reply" hidden><span data-ref="reply-label"></span><button type="button" class="link-btn" data-ref="reply-cancel" aria-label="✕">✕</button></div>
+    <input type="hidden" name="parent" value="">
+    <div class="lb-field">{{ ui.avatar(ctx.user, 'sm') }}
+        <div class="lb-input"><label for="lb-body" class="sr-only">{{ 'comments.add'|trans }}</label>
+            <textarea id="lb-body" name="body" rows="1" minlength="2" maxlength="1000" required placeholder="{{ 'comments.placeholder_short'|trans }}" data-reply="{{ 'comments.reply_to'|trans({'%name%': '%name%'}) }}"></textarea>
+            <button class="lb-send" disabled aria-label="{{ 'comments.post'|trans }}" title="{{ 'comments.post'|trans }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
+    <p class="alert alert-error xs" data-ref="error" hidden></p>
+    <div class="lb-compose-meta"><span data-ref="light"></span><span>{{ 'comments.enter_hint'|trans }}</span></div>
+</form>
+{% else %}
+<p class="lb-login"><a class="link" href="{{ u('app_login', {next: u('app_photo', {id: photo_id})}) }}">{{ 'nav.login'|trans }}</a> {{ 'comments.login_to'|trans }}</p>
+{% endif %}

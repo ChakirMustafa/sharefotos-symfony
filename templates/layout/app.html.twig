@@ -22,7 +22,9 @@
 
 {% block body %}
     {% set user = ctx.user %}
-    {% set counts = ctx.counts %}
+    {# Nome dedicato: "counts" e' usato dalle singole pagine (es. admin/users)
+       e verrebbe sovrascritto se qui riutilizzassimo lo stesso nome. #}
+    {% set navCounts = ctx.counts %}
     {% set me_menu = [
         {'route': 'app_me',          'key': 'nav.me',         'icon': 'me',       'match': ['/app/me', '/app/photo'], 'params': {}},
         {'route': 'app_friends',     'key': 'friends.title',  'icon': 'friends',  'match': ['/app/friends'], 'params': {}},
@@ -60,20 +62,20 @@
                     </form>
                 </si-search>
                 <div class="row" style="--gap:4px">
-                    <a href="{{ u('app_light') }}" class="light-pill" aria-label="{{ 'light.pill_label'|trans({'%n%': user.light, '%s%': counts.streak}) }}">
-                        <span aria-hidden="true">✦</span> <b data-light-balance>{{ user.light }}</b>{% if counts.streak %} <span class="hide-xs" aria-hidden="true">· 🔥 <span data-light-streak>{{ counts.streak }}</span></span>{% endif %}
+                    <a href="{{ u('app_light') }}" class="light-pill" aria-label="{{ 'light.pill_label'|trans({'%n%': user.light, '%s%': navCounts.streak}) }}">
+                        <span aria-hidden="true">✦</span> <b data-light-balance>{{ user.light }}</b>{% if navCounts.streak %} <span class="hide-xs" aria-hidden="true">· 🔥 <span data-light-streak>{{ navCounts.streak }}</span></span>{% endif %}
                     </a>
                     <span class="row hide-narrow" style="--gap:4px">{{ ui.theme_switch() }}{{ ui.lang_switch() }}</span>
-                    <a href="{{ u('app_messages') }}" class="icon-btn bell" data-chat-inbox aria-label="{{ 'messages.title'|trans }}" title="{{ 'messages.title'|trans }}">{{ ui.icon('chat', 24) }}<span class="dot" data-msg-badge{% if not counts.messages %} hidden{% endif %}>{{ counts.messages > 9 ? '9+' : counts.messages }}</span></a>
+                    <a href="{{ u('app_messages') }}" class="icon-btn bell" data-chat-inbox aria-label="{{ 'messages.title'|trans }}" title="{{ 'messages.title'|trans }}">{{ ui.icon('chat', 24) }}<span class="dot" data-msg-badge{% if not navCounts.messages %} hidden{% endif %}>{{ navCounts.messages > 9 ? '9+' : navCounts.messages }}</span></a>
                     <si-bell>
-                        <a href="{{ u('app_notifications') }}" class="icon-btn bell" aria-label="{{ 'nav.notifications'|trans }}">{{ ui.icon('bell', 24) }}{% if counts.unread > 0 %}<span class="dot" data-ref="dot">{{ counts.unread > 9 ? '9+' : counts.unread }}</span>{% endif %}</a>
+                        <a href="{{ u('app_notifications') }}" class="icon-btn bell" aria-label="{{ 'nav.notifications'|trans }}">{{ ui.icon('bell', 24) }}{% if navCounts.unread > 0 %}<span class="dot" data-ref="dot">{{ navCounts.unread > 9 ? '9+' : navCounts.unread }}</span>{% endif %}</a>
                     </si-bell>
                     <details class="menu user-menu">
-                        <summary aria-label="{{ 'nav.account'|trans }}" title="{{ 'nav.account'|trans }}">{{ ui.avatar(user, 'xs') }}{% if counts.friends %}<span class="dot" aria-hidden="true"></span>{% endif %}</summary>
+                        <summary aria-label="{{ 'nav.account'|trans }}" title="{{ 'nav.account'|trans }}">{{ ui.avatar(user, 'xs') }}{% if navCounts.friends %}<span class="dot" aria-hidden="true"></span>{% endif %}</summary>
                         <div class="menu-pop">
                             <a href="{{ u('app_profile', {username: user.username}) }}" class="um-head">{{ ui.avatar(user, 'sm') }}<span style="min-width:0"><b class="truncate" style="display:block">{{ user.name }}</b><span class="xs muted truncate" style="display:block">@{{ user.username }} · {{ plan_label(user) }}</span></span></a>
                             {% for item in me_menu %}
-                                <a href="{{ u(item.route, item.params) }}"{% if item.match is not empty and ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.key|trans }}</span>{% if item.route == 'app_friends' and counts.friends %}<span class="badge badge-pink">{{ counts.friends }}</span>{% endif %}</a>
+                                <a href="{{ u(item.route, item.params) }}"{% if item.match is not empty and ctx.matchesAny(item.match) %} aria-current="page"{% endif %}>{{ ui.icon(item.icon, 18) }}<span class="grow">{{ item.key|trans }}</span>{% if item.route == 'app_friends' and navCounts.friends %}<span class="badge badge-pink">{{ navCounts.friends }}</span>{% endif %}</a>
                             {% endfor %}
                             {% if is_admin(user) %}
                                 <p class="side-label">Admin</p>
