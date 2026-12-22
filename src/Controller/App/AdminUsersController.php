@@ -31,7 +31,7 @@ final class AdminUsersController extends AbstractController
 {
     private const LOCALE = ['_locale' => '%app.locales_regex%'];
     private const USER_ID = ['id' => '[a-f0-9-]{36}'];
-    private const PER_PAGE = 30;
+    private const PER_PAGE = 20;
     private const FILTERS = ['all', 'admins', 'pro', 'blocked'];
 
 

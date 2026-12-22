@@ -33,8 +33,8 @@
             </div>
         </div>
         <dl class="cols mt-6" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">
-            {% for k, n in stat_items %}
-                <div class="card pad-sm stat"><dt>{{ k|trans }}</dt><dd class="big-num" style="font-size:24px">{{ n }}</dd></div>
+            {% for pair in stat_items %}
+                <div class="card pad-sm stat"><dt>{{ pair[0]|trans }}</dt><dd class="big-num" style="font-size:24px">{{ pair[1] }}</dd></div>
             {% endfor %}
         </dl>
     </section>

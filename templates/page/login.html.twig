@@ -24,7 +24,7 @@
             <label class="label" for="password">{{ 'login.password'|trans }}</label>
             <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
         </div>
-        {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}</p>{% endif %}
+        {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}{% if error == 'login.blocked' %} <a href="{{ u('app_support') }}">{{ 'support.menu'|trans }}</a>{% endif %}</p>{% endif %}
         <button class="btn btn-lime btn-block btn-lg">{{ 'nav.login'|trans }}</button>
         <p class="center small muted">{{ 'login.no_account'|trans }} <a class="link" href="{{ u('app_register') }}">{{ 'nav.join'|trans }}</a></p>
     </form>

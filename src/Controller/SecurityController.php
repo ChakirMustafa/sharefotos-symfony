@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 /**
  * Accesso e uscita. Il POST del modulo e' gestito dal firewall (`check_path`;
@@ -26,18 +27,21 @@ final class SecurityController extends AbstractController
         defaults: ['_locale' => '%app.default_locale%'],
         methods: ['GET', 'POST'],
     )]
-    public function login(Request $request, ViewContext $ctx): Response
+    public function login(Request $request, ViewContext $ctx, AuthenticationUtils $authenticationUtils): Response
     {
         if ($ctx->user()) {
             return $this->redirectToRoute('app_feed', ['_locale' => $request->getLocale()]);
         }
 
-        $session = $request->getSession();
+        // `getLastAuthenticationError()` legge l'eccezione salvata dal firewall
+        // sotto `_security.last_error`: mostra il motivo specifico (es. account
+        // bloccato) oppure un errore generico se il login non e' andato a buon fine.
+        $failure = $authenticationUtils->getLastAuthenticationError();
         $error = null;
-        $failure = $session->get('_security.main.error');
-        if ($failure) {
-            $session->remove('_security.main.error');
-            $error = $failure instanceof CustomUserMessageAccountStatusException ? $failure->getMessageKey() : 'login.error';
+        if ($failure instanceof CustomUserMessageAccountStatusException) {
+            $error = $failure->getMessageKey();
+        } elseif (null !== $failure) {
+            $error = 'login.error';
         }
 
         return $this->render('page/login.html.twig', [
