@@ -833,6 +833,7 @@
 'photo.make_private': 'اجعلها خاصة'
 'photo.make_public': 'انشرها في الخلاصة'
 'photo.manage': 'إدارة الصورة'
+'photo.saved': 'حُفظت الصورة.'
 'photo.meta': 'صورة %genre% بعدسة %name% على Fotoshare.'
 'photo.more': 'المزيد من %genre%'
 'photo.more_by': 'صور أخرى لـ%name%'

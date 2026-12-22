@@ -833,6 +833,7 @@
 'photo.make_private': 'Privé maken'
 'photo.make_public': 'In de feed plaatsen'
 'photo.manage': 'Foto beheren'
+'photo.saved': 'Foto opgeslagen.'
 'photo.meta': '%genre%-foto van %name% op Fotoshare.'
 'photo.more': 'Meer %genre%'
 'photo.more_by': 'Meer foto’s van %name%'

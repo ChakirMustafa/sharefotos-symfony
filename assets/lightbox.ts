@@ -16,6 +16,7 @@ const ICONS = {
   save: icon('M6 3h12v18l-6-4-6 4z'),
   minus: icon('M5 12h14'),
   plus: icon('M12 5v14M5 12h14'),
+  edit: icon('M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'),
 };
 
 const text = (root: Element, sel: string) => root.querySelector(sel)?.textContent?.trim() ?? '';
@@ -135,6 +136,7 @@ export function openLightbox(src: string, alt = '', post?: SiPost) {
         </div>
         <button type="button" class="lb-pill" data-act="comments">${ICONS.comment}<b class="tabular" data-ref="comments"></b></button>
         <button type="button" class="lb-btn" data-act="save" aria-pressed="false" aria-label="${post?.querySelector('[data-ref="save"]')?.getAttribute('aria-label') ?? ''}" hidden>${ICONS.save}</button>
+        <a class="lb-btn" data-ref="edit" hidden>${ICONS.edit}</a>
       </div>
       <a class="lb-author" data-ref="author" hidden>
         <span class="lb-author-copy">
@@ -176,6 +178,16 @@ export function openLightbox(src: string, alt = '', post?: SiPost) {
   back.setAttribute('aria-label', backLabel);
   back.title = backLabel;
   $('[data-ref="back-label"]').textContent = backLabel;
+  // The owner gets an icon-only "manage" link next to the actions
+  const editUrl = post?.getAttribute('edit-url') ?? '';
+  if (editUrl) {
+    const edit = $<HTMLAnchorElement>('[data-ref="edit"]');
+    const editLabel = post?.getAttribute('edit-label') ?? backLabel;
+    edit.href = editUrl;
+    edit.hidden = false;
+    edit.setAttribute('aria-label', editLabel);
+    edit.title = editLabel;
+  }
   const authorAvatar = head?.querySelector<HTMLElement>(':scope > a .avatar');
   const authorLink = head?.querySelector<HTMLAnchorElement>('.name-row a.name');
   if (authorAvatar && authorLink) {

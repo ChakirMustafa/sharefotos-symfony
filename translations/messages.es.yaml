@@ -833,6 +833,7 @@
 'photo.make_private': 'Hacer privada'
 'photo.make_public': 'Publicar en el feed'
 'photo.manage': 'Gestionar foto'
+'photo.saved': 'Foto guardada.'
 'photo.meta': 'Foto de %genre% de %name% en Fotoshare.'
 'photo.more': 'Más %genre%'
 'photo.more_by': 'Más fotos de %name%'

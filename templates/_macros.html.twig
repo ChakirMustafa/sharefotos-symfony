@@ -77,7 +77,8 @@
 {% macro post(item, zoom = false, eager = false, view = false) %}
 {%- set p = item.photo -%}
 {%- set me = ctx.user -%}
-<si-post class="post" id="post-{{ p.id }}" href="{{ u('app_photo', {id: p.id}) }}" url="{{ u('api_react', {id: p.id}) }}" save-url="{{ u('api_save', {id: p.id}) }}" back-label="{{ 'action.back'|trans }}" author-plan="{{ p.user.plan }}" mine="{{ item.mine|default('') }}"{{ view ? ' open-view' : '' }}>
+{%- set owner = me and me.id.toRfc4122 == p.user.id.toRfc4122 -%}
+<si-post class="post" id="post-{{ p.id }}" href="{{ u('app_photo', {id: p.id}) }}" url="{{ u('api_react', {id: p.id}) }}" save-url="{{ u('api_save', {id: p.id}) }}" back-label="{{ 'action.back'|trans }}" author-plan="{{ p.user.plan }}" mine="{{ item.mine|default('') }}"{{ view ? ' open-view' : '' }}{% if owner %} edit-url="{{ u('app_photo_edit', {id: p.id}) }}" edit-label="{{ 'photo.manage'|trans }}"{% endif %}>
   <header class="post-head">
     <a href="{{ u('app_profile', {username: p.user.username}) }}">{{ _self.avatar(p.user, 'sm', true) }}</a>
     <div class="who">

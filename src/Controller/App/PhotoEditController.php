@@ -26,15 +26,16 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Gestione di una fotografia caricata: titolo e dati, diritti e licenza,
- * luogo, categorie, visibilita' ed eliminazione. Rispecchia le rotte
- * /photo/:id/* di src/routes/app.ts e photo()/rightsCard()/placeCard() di
- * src/views/app.ts.
+ * Gestione di una fotografia caricata: titolo, categorie, descrizione,
+ * visibilita', diritti e luogo in un unico modulo (lo stesso del caricamento,
+ * ma con la foto gia' presente), piu' l'eliminazione. Rispecchia le rotte
+ * /photo/:id/* di src/routes/app.ts.
  */
 #[IsGranted('ROLE_USER')]
 final class PhotoEditController extends AbstractController
 {
-    private const MAX_PLACE = 80;
+    private const MAX_TITLE = 100;
+    private const MAX_DESCRIPTION = 2000;
     private const VISIBILITIES = ['PUBLIC', 'PRIVATE'];
 
     public function __construct(
@@ -50,6 +51,7 @@ final class PhotoEditController extends AbstractController
     #[Route(
         '/{_locale}/app/photo/{id}',
         name: 'app_photo_edit',
+        methods: ['GET'],
         requirements: ['_locale' => '%app.locales_regex%'],
         defaults: ['_locale' => '%app.default_locale%'],
     )]
@@ -63,82 +65,25 @@ final class PhotoEditController extends AbstractController
             ->findBy(['photo' => $photo], ['createdAt' => 'DESC']);
 
         return $this->render('page/app/photo.html.twig', [
+            'grid' => 'two',
             'photo' => $photo,
             'categories' => $this->categories->pathsOf($photo),
             'asks' => $asks,
         ]);
     }
 
-    /** Licenza concordata e filigrana della foto. */
+    /**
+     * Salva in un colpo solo tutti i dati modificabili della foto, come fa il
+     * modulo di caricamento.
+     */
     #[Route(
-        '/{_locale}/app/photo/{id}/rights',
-        name: 'app_photo_rights',
+        '/{_locale}/app/photo/{id}',
+        name: 'app_photo_update',
         methods: ['POST'],
         requirements: ['_locale' => '%app.locales_regex%'],
         defaults: ['_locale' => '%app.default_locale%'],
     )]
-    public function rights(string $id, Request $request, ViewContext $ctx): RedirectResponse
-    {
-        $photo = $this->owned($id, $this->me($ctx));
-
-        if ($this->validCsrf($request)) {
-            $license = (string) $request->request->get('license', $photo->getLicense());
-            if (!\in_array($license, AppExtension::LICENSES, true)) {
-                $license = $photo->getLicense();
-            }
-            $photo->setLicense($license)->setWatermark(null !== $request->request->get('watermark'));
-            $this->em->flush();
-            $this->flash->add('success', 'rights.saved');
-        }
-
-        return $this->back($id, '#rights');
-    }
-
-    /** Luogo di scatto: modalita' di pubblicazione e coordinate. */
-    #[Route(
-        '/{_locale}/app/photo/{id}/place',
-        name: 'app_photo_place',
-        methods: ['POST'],
-        requirements: ['_locale' => '%app.locales_regex%'],
-        defaults: ['_locale' => '%app.default_locale%'],
-    )]
-    public function place(string $id, Request $request, ViewContext $ctx): RedirectResponse
-    {
-        $photo = $this->owned($id, $this->me($ctx));
-
-        if (!$this->validCsrf($request)) {
-            return $this->back($id, '#place');
-        }
-
-        $mode = Places::mode($request->request->get('geo'));
-        $coords = Places::coords($request->request->get('lat'), $request->request->get('lng'));
-        if (null === $coords && null !== $photo->getLat() && null !== $photo->getLng()) {
-            $coords = ['lat' => $photo->getLat(), 'lng' => $photo->getLng()];
-        }
-        if ('off' !== $mode && null === $coords) {
-            $this->flash->add('error', 'place.pick');
-
-            return $this->back($id, '#place');
-        }
-
-        $geo = Places::data($mode, $coords, (string) $request->request->get('place', ''));
-        $photo->setLat($geo['lat'])->setLng($geo['lng'])
-            ->setGeoExact($geo['geoExact'])->setPlace($geo['place']);
-        $this->em->flush();
-        $this->flash->add('success', 'place.saved');
-
-        return $this->back($id, '#place');
-    }
-
-    /** Categorie di una foto: genere e sottosezione, secondo il piano. */
-    #[Route(
-        '/{_locale}/app/photo/{id}/category',
-        name: 'app_photo_category',
-        methods: ['POST'],
-        requirements: ['_locale' => '%app.locales_regex%'],
-        defaults: ['_locale' => '%app.default_locale%'],
-    )]
-    public function category(string $id, Request $request, ViewContext $ctx): RedirectResponse
+    public function update(string $id, Request $request, ViewContext $ctx): RedirectResponse
     {
         $me = $this->me($ctx);
         $photo = $this->owned($id, $me);
@@ -147,45 +92,65 @@ final class PhotoEditController extends AbstractController
             return $this->back($id);
         }
 
+        $title = trim((string) $request->request->get('title', ''));
+        if (mb_strlen($title) < 2 || mb_strlen($title) > self::MAX_TITLE) {
+            $this->flash->add('error', 'upload.error.title');
+
+            return $this->back($id);
+        }
+
         $picked = $this->categories->clean($request->request->all('categories'), $this->categoryLimit($me));
         if ([] === $picked) {
             $this->flash->add('error', 'upload.error.genre');
 
-            return $this->back($id, '#category');
+            return $this->back($id);
         }
 
+        $visibility = (string) $request->request->get('visibility', $photo->getVisibility());
+        if (!\in_array($visibility, self::VISIBILITIES, true)) {
+            $visibility = $photo->getVisibility();
+        }
+
+        $license = (string) $request->request->get('license', $photo->getLicense());
+        if (!\in_array($license, AppExtension::LICENSES, true)) {
+            $license = $photo->getLicense();
+        }
+
+        $mode = Places::mode($request->request->get('geo'));
+        $coords = Places::coords($request->request->get('lat'), $request->request->get('lng'))
+            ?? (null !== $photo->getLat() && null !== $photo->getLng()
+                ? ['lat' => $photo->getLat(), 'lng' => $photo->getLng()]
+                : null);
+        if ('off' !== $mode && null === $coords) {
+            $this->flash->add('error', 'place.pick');
+
+            return $this->back($id, '#place');
+        }
+
+        $description = trim((string) $request->request->get('description', ''));
+        $geo = Places::data($mode, $coords, (string) $request->request->get('place', ''));
+
+        $photo->setTitle($title)
+            ->setDescription('' === $description ? null : mb_substr($description, 0, self::MAX_DESCRIPTION))
+            ->setVisibility($visibility)
+            ->setLicense($license)
+            ->setWatermark(null !== $request->request->get('watermark'))
+            ->setLat($geo['lat'])
+            ->setLng($geo['lng'])
+            ->setGeoExact($geo['geoExact'])
+            ->setPlace($geo['place']);
+        $this->em->flush();
+
+        // Le categorie sono righe a parte; la prima resta nelle colonne storiche
         $this->categories->set($photo, $picked);
-        $this->flash->add('success', 'photo.category_saved');
 
-        return $this->back($id);
-    }
-
-    /** Pubblica la foto nel feed oppure la rende privata. */
-    #[Route(
-        '/{_locale}/app/photo/{id}/visibility',
-        name: 'app_photo_visibility',
-        methods: ['POST'],
-        requirements: ['_locale' => '%app.locales_regex%'],
-        defaults: ['_locale' => '%app.default_locale%'],
-    )]
-    public function visibility(string $id, Request $request, ViewContext $ctx): RedirectResponse
-    {
-        $me = $this->me($ctx);
-        $photo = $this->owned($id, $me);
-
-        if ($this->validCsrf($request)) {
-            $visibility = (string) $request->request->get('visibility', 'PRIVATE');
-            if (!\in_array($visibility, self::VISIBILITIES, true)) {
-                $visibility = 'PRIVATE';
-            }
-            $photo->setVisibility($visibility);
-            // Una foto privata non puo' restare in votazione
-            if ('PRIVATE' === $visibility) {
-                $this->voting->withdrawPhoto($photo);
-            }
-            $this->em->flush();
-            $this->tracker->track('photo_visibility', $me, ['visibility' => $visibility]);
+        // Una foto resa privata non puo' restare in votazione
+        if ('PRIVATE' === $visibility) {
+            $this->voting->withdrawPhoto($photo);
         }
+
+        $this->tracker->track('photo_visibility', $me, ['visibility' => $visibility]);
+        $this->flash->add('success', 'photo.saved');
 
         return $this->back($id);
     }
