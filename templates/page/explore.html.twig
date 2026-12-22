@@ -1,0 +1,68 @@
+{#
+ # Galleria pubblica: filtro per categoria, ordinamento Nuove/Top e ricerca,
+ # con la fascia delle persone trovate. Porting di explore() di src/views/site.ts.
+ # Variabili attese: layout, title (chiave di traduzione), explore, items, people,
+ # genre, section, order, q.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{# Opzioni del selettore di categoria: un ramo per ogni genere con le sue
+   sottosezioni, ricorsive, etichettate con il percorso completo. #}
+{% macro section_options(genre, nodes, selected, prefix) %}
+{%- for node in nodes -%}
+    {%- set path = prefix ? prefix ~ '.' ~ node.key : node.key -%}
+    {%- set parts = [] -%}
+    {%- for step in section_trail(path) -%}{%- set parts = parts|merge([('section.' ~ genre ~ '.' ~ step)|trans]) -%}{%- endfor -%}
+    <option value="{{ genre }}:{{ path }}"{% if selected == genre ~ ':' ~ path %} selected{% endif %}>{{ parts|join(' / ') }}</option>
+    {%- if node.children is defined and node.children -%}{{ _self.section_options(genre, node.children, selected, path) }}{%- endif -%}
+{%- endfor -%}
+{% endmacro %}
+
+{% block title %}{{ title|trans }}{% endblock %}
+{% block description %}{{ 'explore.meta'|trans }}{% endblock %}
+
+{% block content %}
+<div class="wrap page">
+    <h1 class="h1">{{ title|trans }}</h1>
+
+    {% set selected = genre ? (section ? genre ~ ':' ~ section : genre) : '' %}
+    <form action="{{ u('app_explore') }}" class="explore-mobile-filter mt-6">
+        {% if order == 'popular' %}<input type="hidden" name="sort" value="top">{% endif %}
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        <label class="label" for="explore-category">{{ 'explore.categories'|trans }}</label>
+        <select class="input explore-select" id="explore-category" name="category" data-explore-category>
+            <option value=""{% if not selected %} selected{% endif %}>{{ 'explore.all'|trans }}</option>
+            {% for g in genres %}
+                <optgroup label="{{ ('genre.' ~ g)|trans }}">
+                    <option value="{{ g }}"{% if selected == g %} selected{% endif %}>{{ ('genre.' ~ g)|trans }}</option>
+                    {{ _self.section_options(g, attribute(sections, g), selected, '') }}
+                </optgroup>
+            {% endfor %}
+        </select>
+    </form>
+
+    {% if people|length %}
+        <section class="mt-6">
+            <h2 class="eyebrow">{{ 'search.people'|trans }}</h2>
+            <div class="people-row mt-3">
+                {% for person in people %}
+                    <a href="{{ u('app_profile', {username: person.username}) }}" class="person-card">
+                        {{ ui.avatar(person, 'md') }}
+                        <b class="truncate">{{ person.name }}{{ ui.pro_tag(person) }}</b>
+                        <span class="xs muted truncate">@{{ person.username }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% if items|length %}<h2 class="eyebrow mt-6">{{ 'search.photos'|trans }}</h2>{% endif %}
+    {% endif %}
+
+    <div class="tabs mt-4">
+        <a href="{{ u('app_explore', {genre: genre, section: section, q: q ? q : null}) }}"{% if order == 'recent' %} aria-current="page"{% endif %}>{{ 'explore.new'|trans }}</a>
+        <a href="{{ u('app_explore', {genre: genre, section: section, sort: 'top', q: q ? q : null}) }}"{% if order == 'popular' %} aria-current="page"{% endif %}>{{ 'explore.top'|trans }}</a>
+    </div>
+
+    <div class="mt-6">{{ ui.masonry(items, 'explore.empty', true, true) }}</div>
+</div>
+{% endblock %}

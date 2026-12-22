@@ -1,0 +1,22 @@
+{#
+ # Conferma mostrata all'ospite dopo l'invio: il ticket non ha una casella in
+ # app, quindi si spiega che si rientra dal collegamento segreto ricevuto.
+ # Porting di guestSent() di src/views/support.ts.
+ # Variabili attese: layout, grid, ticket.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'support.sent_title'|trans }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<div class="wrap page" style="max-width:640px">
+    <div class="card pad">
+        <p class="eyebrow">#{{ ticket.number }}</p>
+        <h1 class="h2 mt-2">{{ 'support.sent_title'|trans }}</h1>
+        <p class="soft mt-3">{{ 'support.sent_guest'|trans({'%email%': ticket.email}) }}</p>
+        <a class="btn btn-lime mt-6" href="{{ u('app_support_guest', {token: ticket.token}) }}">{{ 'support.view'|trans }}</a>
+    </div>
+</div>
+{% endblock %}

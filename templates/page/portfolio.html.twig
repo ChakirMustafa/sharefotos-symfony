@@ -1,0 +1,38 @@
+{#
+ # Portfolio pubblico di un autore: pagina pensata per i clienti, senza la
+ # cornice della community. Estende il documento di base, non il layout.
+ # Porting di portfolio() di src/views/site.ts.
+ # Variabili attese: author, photos, own, host.
+ #}
+{% extends 'base.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ author.name }}{% if author.headline %} · {{ author.headline }}{% endif %}{% endblock %}
+{% block description %}{{ author.headline ?: (author.bio ?: 'portfolio.meta'|trans({'%name%': author.name})) }}{% endblock %}
+{% block head_seo %}{% if not author.portfolioOn %}<meta name="robots" content="noindex">{% else %}{{ parent() }}{% endif %}{% endblock %}
+{% block meta %}{% if photos|length %}<meta property="og:image" content="{{ absolute_media_url(photos|first) }}">{% endif %}{% endblock %}
+{% block body_class %}pf-body{% endblock %}
+
+{% block body %}
+{% if own %}<div class="pf-owner">{{ (author.portfolioOn ? 'portfolio.owner_live' : 'portfolio.owner_draft')|trans }} <a class="link" href="/{{ ctx.locale }}/app/portfolio">{{ 'portfolio.edit'|trans }}</a></div>{% endif %}
+<header class="pf-head wrap">
+    <h1 class="pf-name">{{ author.name }}</h1>
+    {% if author.headline %}<p class="pf-headline">{{ author.headline }}</p>{% endif %}
+    <p class="pf-meta">{% if author.city or host %}{{ author.city|default('') }}{% if author.city and host %} · {% endif %}{% if host %}<a href="{{ author.website }}" rel="me noopener" target="_blank">{{ host }}</a>{% endif %}{% endif %}</p>
+    {% if author.bio %}<p class="pf-bio">{{ author.bio }}</p>{% endif %}
+    <div class="row mt-6" style="--gap:10px;justify-content:center">
+        {% if author.contactEmail %}<a class="btn btn-lime" href="mailto:{{ author.contactEmail }}?subject={{ 'portfolio.mail_subject'|trans|url_encode }}">{{ 'portfolio.contact_btn'|trans }}</a>{% endif %}
+        <a class="btn btn-ghost" href="{{ u('app_profile', {username: author.username}) }}">{{ 'portfolio.community'|trans }}</a>
+    </div>
+</header>
+<main class="wrap pf-gallery pf-{{ author.portfolioLayout }}">
+    {% if photos|length %}
+        {% for p in photos %}
+            <figure class="pf-item">{{ ui.img(p, 'full', '', false, true) }}<figcaption>{{ p.title }}{% if p.place %} <span>· {{ p.place }}</span>{% endif %}</figcaption></figure>
+        {% endfor %}
+    {% else %}
+        <p class="empty">{{ (own ? 'portfolio.empty_own' : 'portfolio.empty')|trans }}</p>
+    {% endif %}
+</main>
+<footer class="pf-foot wrap"><span>© {{ 'now'|date('Y') }} {{ author.name }}</span><a href="{{ u('app_home') }}">Fotoshare</a></footer>
+{% endblock %}

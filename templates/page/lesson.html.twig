@@ -1,0 +1,33 @@
+{#
+ # Singola lezione dell'Academy: introduzione, sezioni con titolo e paragrafi,
+ # e l'esercizio finale con l'invito a caricare il risultato.
+ # Porting di lesson() di src/views/site.ts.
+ # Variabili attese: layout, grid, lesson, skills.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block description %}{{ lesson.intro }}{% endblock %}
+
+{% block content %}
+<article class="wrap narrow page">
+    <a href="{{ u('app_academy') }}" class="small muted">← Academy</a>
+    <p class="eyebrow mt-6">{{ ('skill.' ~ (skills[lesson.skill]|default(lesson.skill)))|trans }} · {{ 'academy.minutes'|trans({'%n%': lesson.minutes}) }}</p>
+    <h1 class="h1 mt-2">{{ lesson.title }}</h1>
+
+    <div class="prose mt-6">
+        <p style="font-size:19px;color:var(--text)">{{ lesson.intro }}</p>
+        {% for section in lesson.sections %}
+            <h2>{{ section.heading }}</h2>
+            {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
+        {% endfor %}
+    </div>
+
+    <div class="panel-lime mt-10">
+        <p class="eyebrow" style="color:var(--lime-ink)">{{ 'academy.exercise'|trans }}</p>
+        <p class="h3 mt-2">{{ lesson.exercise }}</p>
+        <a href="{{ u('app_upload') }}" class="btn mt-6" style="background:var(--lime-ink);color:#fff">{{ 'academy.upload'|trans }}</a>
+    </div>
+</article>
+{% endblock %}

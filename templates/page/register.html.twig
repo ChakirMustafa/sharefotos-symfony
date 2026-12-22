@@ -1,0 +1,61 @@
+{#
+ # Iscrizione: nome, username, email, password, livello e generi preferiti,
+ # con accettazione di termini e informativa. Porting di register() di
+ # src/views/site.ts.
+ # Variabili attese: form {name, username, email, level, genres}, error.
+ #}
+{% extends 'layout/site.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'register.title'|trans }}{% endblock %}
+{% block description %}{{ 'register.meta'|trans }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex"><link rel="canonical" href="{{ app_url }}{{ ctx.path }}">{% endblock %}
+
+{% block content %}
+<div class="wrap page" style="display:flex;justify-content:center;padding-block:56px"><div style="width:100%;max-width:32rem">
+    <h1 class="h1">{{ 'register.h1'|trans }}</h1>
+    <p class="soft mt-2">{{ 'register.sub'|trans }}</p>
+    <form method="post" action="{{ u('app_register') }}" class="card pad stack mt-6" data-busy>
+        {{ ui.hidden() }}
+        <div class="cols cols-2" style="gap:14px">
+            <div>
+                <label class="label" for="name">{{ 'register.name'|trans }}</label>
+                <input class="input" id="name" name="name" value="{{ form.name }}" autocomplete="name" required>
+            </div>
+            <div>
+                <label class="label" for="username">{{ 'register.username'|trans }}</label>
+                <input class="input" id="username" name="username" value="{{ form.username }}" autocomplete="username" required pattern="[a-zA-Z0-9_.]{3,24}">
+            </div>
+        </div>
+        <div>
+            <label class="label" for="email">E-Mail</label>
+            <input class="input" id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required>
+        </div>
+        <div>
+            <label class="label" for="password">{{ 'login.password'|trans }}</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="help">{{ 'register.password_help'|trans }}</p>
+        </div>
+        <fieldset>
+            <legend class="label">{{ 'register.level'|trans }}</legend>
+            <div class="chips">
+                {% for level in levels %}
+                    <label><input type="radio" name="level" value="{{ level }}" class="sr-only"{% if form.level == level %} checked{% endif %}><span class="chip">{{ ('level.' ~ level)|trans }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend class="label">{{ 'register.genres'|trans }}</legend>
+            <div class="chips">
+                {% for genre in genres %}
+                    <label><input type="checkbox" name="genres[]" value="{{ genre }}" class="sr-only"{% if genre in form.genres %} checked{% endif %}><span class="chip">{{ ('genre.' ~ genre)|trans }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="terms" required> <span>{{ 'register.terms'|trans({'%terms%': u('app_terms'), '%privacy%': u('app_privacy')})|raw }}</span></label>
+        {% if error %}<p class="alert alert-error" role="alert">{{ error|trans }}</p>{% endif %}
+        <button class="btn btn-lime btn-block btn-lg" data-busy-text="{{ 'register.creating'|trans }}">{{ 'register.submit'|trans }}</button>
+        <p class="center small muted">{{ 'register.have_account'|trans }} <a class="link" href="{{ u('app_login') }}">{{ 'nav.login'|trans }}</a></p>
+    </form>
+</div></div>
+{% endblock %}

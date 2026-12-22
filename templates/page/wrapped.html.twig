@@ -1,0 +1,52 @@
+{#
+ # Riepilogo mensile ("Wrapped"): storia a piena pagina con le statistiche del
+ # mese, la competenza piu' migliorata, l'abitudine quasi risolta e la migliore
+ # foto pubblica. Estende il documento di base, non il layout dell'app.
+ # Porting di wrapped() di src/views/coach.ts.
+ # Variabili attese: w, user, share, prev, isPublic.
+ #}
+{% extends 'base.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% set og = 'wrapped.og'|trans({'%name%': user.name, '%month%': month_long(w.from)}) %}
+
+{% block title %}{{ 'wrapped.title'|trans }} · {{ month_long(w.from) }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+{% block meta %}<meta property="og:title" content="{{ og }}">{% endblock %}
+{% block body_class %}wrapped-body{% endblock %}
+
+{% block body %}
+<main class="wrapped-page"><article class="story" aria-labelledby="story-title">
+    <header class="row between">{{ ui.logo(u(isPublic ? 'app_home' : 'app_feed')) }}<span class="badge">{{ month_long(w.from) }}</span></header>
+    <p class="eyebrow mt-8">{{ 'wrapped.eyebrow'|trans }}</p>
+    <h1 id="story-title" class="h1 mt-2" style="font-size:clamp(34px,9vw,48px)">{{ 'wrapped.headline'|trans({'%name%': user.name|split(' ')|first}) }}</h1>
+    {% if not w.analyses and not w.photos %}
+        <p class="soft mt-6">{{ 'wrapped.empty'|trans }}</p>
+    {% else %}
+        <dl class="story-stats mt-8">
+            <div class="big"><dt>{{ 'wrapped.analyses'|trans }}</dt><dd>{{ w.analyses }}</dd></div>
+            {% for k in ['photos', 'exercises', 'reactions', 'critiques'] %}<div><dt>{{ ('wrapped.' ~ k)|trans }}</dt><dd>{{ attribute(w, k) }}</dd></div>{% endfor %}
+        </dl>
+        {% if w.improved %}
+            <div class="story-hl mt-6"><p class="xs">{{ 'wrapped.improved'|trans }}</p><p class="h2">{{ ('skill.' ~ w.improved.skill)|trans }} <span class="grad-text">+{{ w.improved.delta }}</span></p></div>
+        {% endif %}
+        {% if w.fixed %}
+            <div class="story-hl alt mt-3"><p class="xs">{{ 'wrapped.fixed'|trans }}</p><p class="h3">{{ ('issue.' ~ w.fixed.issue)|trans }}</p><p class="small mt-1">{{ 'wrapped.fixed_from_to'|trans({'%before%': w.fixed.before, '%now%': w.fixed.now}) }}</p></div>
+        {% endif %}
+        {% if w.best %}
+            <figure class="mt-6" style="margin-inline:0"><div class="rounded">{{ ui.img(w.best, 'thumb') }}</div><figcaption class="xs muted mt-2">{{ 'wrapped.best'|trans }} · {{ w.best.title }}</figcaption></figure>
+        {% endif %}
+    {% endif %}
+    <footer class="mt-8">
+        {% if isPublic %}
+            {% if not ctx.user %}<a href="{{ u('app_register') }}" class="btn btn-lime btn-block">{{ 'wrapped.join'|trans }}</a>{% endif %}
+        {% else %}
+            <si-share class="stack" style="--gap:10px" url="{{ share }}" title="{{ og }}" copied="{{ 'wrapped.copied'|trans }}">
+                <button type="button" class="btn btn-lime btn-block"><span data-ref="label">{{ 'wrapped.share'|trans }}</span></button>
+                <p class="xs muted center">{{ 'wrapped.privacy'|trans }}</p>
+                <div class="row between small"><a href="{{ u('app_wrapped', {month: prev}) }}" class="link">← {{ 'wrapped.prev'|trans }}</a><a href="{{ u('app_coach') }}" class="link">AI Coach →</a></div>
+            </si-share>
+        {% endif %}
+    </footer>
+</article></main>
+{% endblock %}

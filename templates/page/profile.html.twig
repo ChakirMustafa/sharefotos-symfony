@@ -1,0 +1,144 @@
+{#
+ # Profilo pubblico di un autore: intestazione con avatar, badge e azioni,
+ # statistiche, poi le schede Attivita', Foto pubbliche (con ordinamento) e,
+ # per il proprietario, Foto private e Reazioni. Porting di user() di
+ # src/views/site.ts e di profileActivity() di src/views/ui.ts.
+ # Variabili attese: layout, user, own, order, items, counts, reactions_count,
+ # is_following, rel, can_write, comments, private_photos, reactions.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ user.name }} (@{{ user.username }}){% endblock %}
+{% block description %}{{ user.headline ?: (user.bio ?: ('profile.meta'|trans({'%name%': user.name}))) }}{% endblock %}
+
+{% block meta %}
+    {# Immagine di copertina: la foto piu' apprezzata tra quelle pubbliche. #}
+    {% set cover = null %}
+    {% for item in items %}{% if cover is null or item.likes > cover.likes %}{% set cover = item %}{% endif %}{% endfor %}
+    {% if cover %}<meta property="og:image" content="{{ absolute_media_url(cover.photo) }}">{% endif %}
+{% endblock %}
+
+{% block content %}
+{% set can_portfolio = user.portfolioOn and plan_feature(user, 'portfolio') %}
+<div class="wrap page">
+    <section class="card pad">
+        <div class="row" style="--gap:20px;align-items:flex-start">
+            {% if own %}{{ ui.avatar_edit() }}{% else %}{{ ui.avatar(user, 'lg', true) }}{% endif %}
+            <div class="grow" style="min-width:240px">
+                <div class="row" style="--gap:8px">
+                    <h1 class="h1">{{ user.name }}</h1>
+                    {% if is_pro(user) %}<span class="badge badge-solid">Prime</span>{% endif %}
+                    {% if user.karma > 0 %}<span class="badge badge-lime">★ {{ 'profile.karma'|trans({'%count%': user.karma}) }}</span>{% endif %}
+                </div>
+                <p class="muted mt-1">@{{ user.username }} · {{ ('level.' ~ user.level)|trans }}{% if user.city %} · 📍 {{ user.city }}{% endif %} · {{ 'profile.since'|trans({'%d%': month_long(user.createdAt)}) }}</p>
+                {% if user.headline %}<p class="semi mt-3">{{ user.headline }}</p>{% endif %}
+                {% if user.bio %}<p class="soft mt-2" style="max-width:40rem">{{ user.bio }}</p>{% endif %}
+                <div class="chips mt-4">
+                    {% for g in genre_list(user) %}<a class="chip" href="{{ u('app_explore', {genre: g}) }}">{{ ('genre.' ~ g)|trans }}</a>{% endfor %}
+                </div>
+            </div>
+            <div class="row" style="--gap:8px">
+                {% if own %}
+                    <a href="{{ u('app_settings') }}" class="btn btn-ghost">{{ 'profile.edit'|trans }}</a>
+                {% else %}
+                    {{ ui.follow(user, is_following, false) }}
+                    {{ ui.friend_button(user, rel) }}
+                    {% if can_write %}<button type="button" class="btn btn-ghost" data-chat="{{ user.username }}">{{ 'messages.write'|trans }}</button>{% endif %}
+                {% endif %}
+                {% if can_portfolio %}<a href="{{ u('app_portfolio_public', {username: user.username}) }}" class="btn btn-ghost">{{ 'portfolio.title'|trans }} ↗</a>{% endif %}
+                <si-share url="{{ app_url }}{{ u('app_profile', {username: user.username}) }}" title="{{ user.name }}" copied="{{ 'wrapped.copied'|trans }}"><button type="button" class="btn btn-ghost"><span data-ref="label">{{ 'profile.share'|trans }}</span></button></si-share>
+            </div>
+        </div>
+    </section>
+
+    <dl class="cols mt-4" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+        <div class="card pad-sm stat"><dt>{{ 'profile.photos'|trans }}</dt><dd class="big-num" style="font-size:28px">{{ items|length }}</dd></div>
+        <div class="card pad-sm stat"><dt>{{ 'friends.title'|trans }}</dt><dd class="big-num" style="font-size:28px">{{ counts.friends }}</dd></div>
+        <div class="card pad-sm stat"><dt>{{ 'profile.followers'|trans }}</dt><dd class="big-num" style="font-size:28px" data-follow-count-for="{{ user.username }}">{{ counts.followers }}</dd></div>
+        <div class="card pad-sm stat"><dt>{{ 'profile.following'|trans }}</dt><dd class="big-num" style="font-size:28px">{{ counts.following }}</dd></div>
+        <div class="card pad-sm stat"><dt>{{ 'profile.reactions'|trans }}</dt><dd class="big-num" style="font-size:28px">{{ reactions_count }}</dd></div>
+    </dl>
+
+    <si-tabs class="profile-tabs mt-10">
+        <nav class="tabs profile-tab-list" role="tablist" aria-label="{{ 'profile.public'|trans }}">
+            <a href="#activity" role="tab" id="user-tab-activity" aria-controls="user-panel-activity" aria-current="page">{{ 'profile.tab.activity'|trans }}</a>
+            <a href="#public-photos" role="tab" id="user-tab-public" aria-controls="user-panel-public">{{ 'profile.tab.public_photos'|trans }}</a>
+            {% if own %}
+                <a href="#private-photos" role="tab" id="user-tab-private" aria-controls="user-panel-private">{{ 'profile.tab.private_photos'|trans }}</a>
+                <a href="#reactions" role="tab" id="user-tab-reactions" aria-controls="user-panel-reactions">{{ 'profile.tab.reactions'|trans }}</a>
+            {% endif %}
+        </nav>
+
+        {# Attivita': le foto pubblicate e i commenti scritti, fusi e ordinati dal piu' recente. #}
+        <section id="user-panel-activity" class="profile-tab-panel" role="tabpanel" aria-labelledby="user-tab-activity">
+            <h2 class="h3">{{ 'profile.tab.activity'|trans }}</h2>
+            {% set activity = [] %}
+            {% for item in items %}
+                {% set activity = activity|merge([{key: 'photo-' ~ item.photo.id, date: item.photo.createdAt, type: 'photo', item: item}]) %}
+            {% endfor %}
+            {% for c in comments %}
+                {% set activity = activity|merge([{key: 'comment-' ~ c.id, date: c.createdAt, type: 'comment', item: c}]) %}
+            {% endfor %}
+            {% if activity|length %}
+                <div class="mt-4">
+                    <div class="stack profile-activity" style="--gap:18px">
+                        {% for entry in activity|sort((a, b) => b.date <=> a.date) %}
+                            <div id="activity-{{ entry.key }}">
+                                {% if entry.type == 'photo' %}
+                                    {{ ui.post(entry.item, true) }}
+                                {% else %}
+                                    {% set c = entry.item %}
+                                    <article class="card pad-sm">
+                                        <div class="row nowrap">
+                                            <a href="{{ u('app_profile', {username: c.user.username}) }}">{{ ui.avatar(c.user, 'sm', true) }}</a>
+                                            <div class="grow">
+                                                <p class="small"><a class="semi" href="{{ u('app_profile', {username: c.user.username}) }}">{{ c.user.name }}</a> · {{ time_ago(c.createdAt) }}</p>
+                                                {{ ui.translatable('comment', c.id, c.body, c.lang, 'small soft mt-1') }}
+                                                <a class="row nowrap small muted mt-2" href="{{ u('app_photo', {id: c.photo.id}) }}#comments">{{ ui.img(c.photo, 'thumb', 'r-1 activity-thumb') }}<span>{{ 'profile.activity.comment'|trans }} · {{ c.photo.title }} →</span></a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty mt-4">{{ (own ? 'profile.empty_own' : 'profile.empty')|trans }}{% if own %}<div class="mt-4"><a href="{{ u('app_upload') }}" class="btn btn-lime">{{ 'nav.upload'|trans }}</a></div>{% endif %}</div>
+            {% endif %}
+        </section>
+
+        <section id="user-panel-public" class="profile-tab-panel" role="tabpanel" aria-labelledby="user-tab-public">
+            <div class="row between">
+                <h2 class="h3">{{ 'profile.tab.public_photos'|trans }} <span class="small muted">{{ 'profile.photos_count'|trans({'%count%': items|length}) }}</span></h2>
+                <nav class="tabs" aria-label="{{ 'profile.photos'|trans }}">
+                    <a href="{{ u('app_profile', {username: user.username}) }}#public-photos"{% if order == 'recent' %} aria-current="page"{% endif %}>{{ 'explore.new'|trans }}</a>
+                    <a href="{{ u('app_profile', {username: user.username, sort: 'top'}) }}#public-photos"{% if order == 'popular' %} aria-current="page"{% endif %}>{{ 'explore.top'|trans }}</a>
+                </nav>
+            </div>
+            <div class="mt-4">
+                {% if items|length %}{{ ui.masonry(items, 'profile.empty', false, true) }}{% else %}<div class="empty">{{ (own ? 'profile.empty_own' : 'profile.empty')|trans }}</div>{% endif %}
+            </div>
+        </section>
+
+        {% if own %}
+            <section id="user-panel-private" class="profile-tab-panel" role="tabpanel" aria-labelledby="user-tab-private">
+                <div class="row between"><h2 class="h3">{{ 'profile.tab.private_photos'|trans }}</h2><a href="{{ u('app_upload') }}" class="link small">+ {{ 'nav.upload'|trans }}</a></div>
+                {% if private_photos|length %}
+                    <div class="thumbs mt-4" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))" data-gallery data-gallery-previous="{{ 'photo.previous'|trans }}" data-gallery-next="{{ 'photo.next'|trans }}">
+                        {% for p in private_photos %}<a href="{{ u('app_photo', {id: p.id}) }}" data-gallery-photo>{{ ui.img(p, 'thumb', 'r-1') }}<span class="b bl badge">🔒</span></a>{% endfor %}
+                    </div>
+                {% else %}
+                    <p class="empty mt-3">{{ 'profile.empty_private'|trans }}</p>
+                {% endif %}
+            </section>
+
+            <section id="user-panel-reactions" class="profile-tab-panel" role="tabpanel" aria-labelledby="user-tab-reactions">
+                <h2 class="h3">{{ 'profile.tab.reactions'|trans }}</h2>
+                {% if reactions|length %}{{ ui.masonry(reactions, 'profile.empty_reactions', false) }}{% else %}<p class="empty mt-3">{{ 'profile.empty_reactions'|trans }}</p>{% endif %}
+            </section>
+        {% endif %}
+    </si-tabs>
+</div>
+{% endblock %}

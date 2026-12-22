@@ -1,0 +1,13 @@
+{#
+ # Blocco di foto del feed piu' il caricatore differito della pagina successiva.
+ # Viene reso sia dentro page/feed.html.twig sia da solo quando <si-more> carica
+ # la pagina seguente. Porting di feedPage() di src/views/app.ts.
+ # Variabili attese: tab, page, items, page_size.
+ #}
+{% import '_macros.html.twig' as ui %}
+{% for item in items %}{{ ui.post(item, true) }}{% endfor %}
+{%- if items|length >= page_size -%}
+<si-more src="{{ u('app_feed_page', {tab: tab, page: page + 1}) }}"><div class="load-more">{{ 'feed.loading'|trans }}</div></si-more>
+{%- elseif page > 1 or items|length -%}
+<div class="load-more">{{ 'feed.end'|trans }} ✨ <a href="{{ u('app_explore') }}" class="link" style="margin-left:6px">{{ 'nav.explore'|trans }}</a></div>
+{%- endif -%}

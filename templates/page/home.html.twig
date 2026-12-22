@@ -1,0 +1,105 @@
+{#
+ # Vetrina pubblica: sezione hero, i tre pilastri del prodotto, la galleria
+ # delle foto migliori, la sfida della settimana, gli autori piu' attivi e
+ # l'invito finale con il modulo per la lista d'attesa.
+ #}
+{% extends 'layout/site.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block description %}{{ 'meta.description'|trans }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="wrap inner">
+        <div>
+            <p class="eyebrow">{{ 'home.eyebrow'|trans }}</p>
+            <h1 class="mt-4">{{ 'home.h1a'|trans }}<br><span class="grad-text">{{ 'home.h1b'|trans }}</span></h1>
+            <p class="sub">{{ 'home.sub'|trans }}</p>
+            <div class="row mt-8">
+                <a href="{{ u('app_register') }}" class="btn btn-lime btn-lg">{{ 'home.cta'|trans }}</a>
+                <a href="{{ u('app_explore') }}" class="btn btn-outline btn-lg">{{ 'home.cta2'|trans }}</a>
+            </div>
+            <p class="small muted mt-4">{{ 'home.note'|trans({'%n%': analyses_limit(null)}) }}</p>
+        </div>
+        <div class="stack-photos" aria-hidden="true">
+            {% for item in live|slice(0, 3) %}
+                <div class="ph-card">{{ ui.img(item.photo, 'thumb', 'r-45', true) }}</div>
+            {% endfor %}
+            <div class="float-card a">
+                <p class="xs muted semi">{{ 'home.float_coach'|trans }}</p>
+                <div class="row mt-2" style="--gap:10px">
+                    <span class="pill" style="background:var(--lime);color:var(--lime-ink)">78</span>
+                    <span class="small soft">{{ 'home.float_tip'|trans }}</span>
+                </div>
+            </div>
+            <div class="float-card b"><span style="font-size:20px">❤️‍🔥✨</span> <b class="small">+248</b></div>
+        </div>
+    </div>
+</section>
+
+<section class="wrap">
+    <div class="cols cols-3">
+        {% for feature in ['feed', 'critique', 'coach'] %}
+            <div class="feature glow">
+                <p class="num grad-text">0{{ loop.index }}</p>
+                <h2 class="h3 mt-2">{{ ('home.f.' ~ feature ~ '.t')|trans }}</h2>
+                <p class="soft mt-2 small">{{ ('home.f.' ~ feature ~ '.d')|trans }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="wrap mt-16">
+    <div class="row between">
+        <h2 class="h2">{{ 'home.live'|trans }}</h2>
+        <a href="{{ u('app_explore') }}" class="link small">{{ 'home.see_all'|trans }} →</a>
+    </div>
+    <div class="mt-6">{{ ui.masonry(live) }}</div>
+</section>
+
+<section class="wrap mt-16">
+    <div class="cols cols-2">
+        <div class="panel-aurora">
+            <p class="eyebrow" style="color:var(--lime-ink)">{{ 'challenge.weekly'|trans }}</p>
+            {% if active %}
+                <h2 class="display mt-3" style="font-size:40px">{{ challenge_text(active, 'title') }}</h2>
+                <p class="mt-2" style="opacity:.8">{{ challenge_text(active, 'brief') }}</p>
+                <a href="{{ u('app_challenge', {slug: active.slug}) }}" class="btn btn-white mt-6" style="background:var(--lime-ink);color:#fff">{{ 'challenge.join'|trans }}</a>
+            {% endif %}
+        </div>
+        <div class="card pad">
+            <h2 class="h3">{{ 'home.people'|trans }}</h2>
+            <ul class="mt-4" style="display:grid;gap:12px">
+                {% for entry in authors %}
+                    <li class="row nowrap">
+                        <a href="{{ u('app_profile', {username: entry.user.username}) }}" class="row nowrap grow">
+                            {{ ui.avatar(entry.user, 'sm', true) }}
+                            <span class="grow">
+                                <b class="small">{{ entry.user.name }}</b>{{ ui.pro_tag(entry.user) }}
+                                <span class="xs muted" style="display:block">{{ 'profile.photos_count'|trans({'%count%': entry.n}) }} · {{ ('level.' ~ entry.user.level)|trans }}</span>
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="wrap mt-16" id="waitlist">
+    <div class="card pad glow center" style="padding:48px 24px">
+        <h2 class="h1">{{ 'home.final'|trans }}</h2>
+        <p class="lead mt-3">{{ 'home.final_sub'|trans }}</p>
+        <a href="{{ u('app_register') }}" class="btn btn-lime btn-lg mt-6">{{ 'home.cta'|trans }}</a>
+        <form method="post" action="{{ u('app_waitlist') }}" class="row nowrap mt-8" style="max-width:420px;margin-inline:auto">
+            {{ ui.hidden() }}
+            <label for="wl" class="sr-only">E-Mail</label>
+            <input id="wl" name="email" type="email" required placeholder="{{ 'home.waitlist_ph'|trans }}" class="input">
+            <button class="btn btn-ghost">{{ 'home.waitlist'|trans }}</button>
+        </form>
+        {% if ctx.param('account') == 'deleted' %}
+            <p class="alert alert-ok mt-4">{{ 'flash.account_deleted'|trans }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

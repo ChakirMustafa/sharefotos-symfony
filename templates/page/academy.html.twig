@@ -1,0 +1,31 @@
+{#
+ # Academy: elenco delle lezioni, ciascuna con la competenza, il titolo e i
+ # minuti di lettura. Porting di academy() di src/views/site.ts.
+ # Variabili attese: layout, grid, lessons, skills.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'academy.title'|trans }}{% endblock %}
+{% block description %}{{ 'academy.meta'|trans }}{% endblock %}
+
+{% block content %}
+<div class="wrap page">
+    <p class="eyebrow">Academy</p>
+    <h1 class="h1 mt-2">{{ 'academy.h1'|trans }}</h1>
+    <p class="lead mt-3" style="max-width:40rem">{{ 'academy.sub'|trans }}</p>
+
+    <ul class="cols cols-3 mt-10">
+        {% for lesson in lessons %}
+            <li>
+                <a href="{{ u('app_academy_lesson', {slug: lesson.slug}) }}" class="card pad" style="display:block;height:100%">
+                    <span class="badge badge-lime">{{ ('skill.' ~ (skills[lesson.skill]|default(lesson.skill)))|trans }}</span>
+                    <h2 class="h3 mt-3">{{ lesson.title }}</h2>
+                    <p class="small soft mt-2 clamp-3">{{ lesson.intro }}</p>
+                    <p class="xs muted semi mt-4">{{ 'academy.minutes'|trans({'%n%': lesson.minutes}) }}</p>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

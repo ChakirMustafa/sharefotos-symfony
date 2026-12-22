@@ -1,0 +1,59 @@
+{#
+ # Dettaglio di una sfida: tema e obiettivo, il modulo per presentare una foto e
+ # la galleria delle partecipazioni. Porting di challenge() di src/views/site.ts.
+ # Variabili attese: layout, grid, ch (Challenge), gallery (FeedItem),
+ # myPhotos (foto dell'utente), mine (id della foto presentata, o null).
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% set st = challenge_status(ch) %}
+{% set open = st == 'open' %}
+
+{% block title %}{{ 'challenge.title_one'|trans({'%t%': challenge_text(ch, 'title')}) }}{% endblock %}
+{% block description %}{{ challenge_text(ch, 'brief') }}{% endblock %}
+
+{% block content %}
+<div class="wrap page">
+    <a href="{{ u('app_challenges') }}" class="small muted">← {{ 'challenge.all'|trans }}</a>
+
+    <div class="split mt-6">
+        <div class="{{ open ? 'panel-aurora' : 'card pad' }}" style="padding:32px">
+            <p class="eyebrow"{% if open %} style="color:var(--lime-ink)"{% endif %}>{{ ('challenge.status.' ~ st)|trans }}</p>
+            <h1 class="display mt-3" style="font-size:clamp(36px,6vw,56px)">{{ challenge_text(ch, 'title') }}</h1>
+            <p class="mt-3" style="font-size:18px;opacity:.85">{{ challenge_text(ch, 'brief') }}</p>
+            <div class="mt-6" style="background:rgba(0,0,0,.12);border-radius:16px;padding:16px">
+                <p class="small bold">{{ 'challenge.goal'|trans }}</p>
+                <p class="mt-1">{{ challenge_text(ch, 'goal') }}</p>
+            </div>
+            <p class="small mt-6" style="opacity:.7">{{ date_long(ch.startsAt) }} – {{ date_long(ch.endsAt) }}</p>
+        </div>
+
+        <div class="card pad">
+            {% if not open %}
+                <p class="small muted">{{ ('challenge.closed_' ~ st)|trans }}</p>
+            {% elseif not ctx.user %}
+                <p class="h3">{{ 'challenge.want'|trans }}</p>
+                <p class="small soft mt-2">{{ 'challenge.want_sub'|trans }}</p>
+                <a href="{{ u('app_register') }}" class="btn btn-lime mt-4">{{ 'nav.join'|trans }}</a>
+            {% elseif not myPhotos|length %}
+                <p class="small">{{ 'challenge.upload_first'|trans }} <a class="link" href="{{ u('app_upload') }}">{{ 'nav.upload'|trans }}</a></p>
+            {% else %}
+                <form method="post" action="{{ u('app_challenge_enter', {slug: ch.slug}) }}" class="stack" style="--gap:12px">
+                    {{ ui.hidden() }}
+                    <label class="label" for="photo">{{ (mine ? 'challenge.change' : 'challenge.pick')|trans }}</label>
+                    <select id="photo" name="photo" class="input" required>
+                        <option value="" disabled{% if not mine %} selected{% endif %}>…</option>
+                        {% for p in myPhotos %}<option value="{{ p.id }}"{% if mine == p.id.toRfc4122 %} selected{% endif %}>{{ p.title }}</option>{% endfor %}
+                    </select>
+                    <label class="check"><input type="checkbox" name="public" required> <span>{{ 'challenge.public_consent'|trans }}</span></label>
+                    <button class="btn btn-lime">{{ (mine ? 'challenge.update' : 'challenge.join')|trans }}</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 class="h2 mt-10">{{ 'challenge.entries'|trans({'%count%': gallery|length}) }}</h2>
+    <div class="mt-6">{{ ui.masonry(gallery, 'challenge.empty') }}</div>
+</div>
+{% endblock %}

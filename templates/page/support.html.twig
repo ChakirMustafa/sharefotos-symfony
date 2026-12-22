@@ -1,0 +1,67 @@
+{#
+ # Pagina di assistenza: prima l'aiuto, poi il modulo di contatto. Gli utenti
+ # autenticati non ripetono nome ed e-mail, che l'applicazione conosce gia'.
+ # Porting di contact() di src/views/support.ts.
+ # Variabili attese: layout, grid, error, mine, values.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'support.title'|trans }}{% endblock %}
+{% block description %}{{ 'support.lead'|trans }}{% endblock %}
+
+{% block content %}
+{% set help = [
+    {'route': 'app_features', 'title': 'support.help.features', 'sub': 'support.help.features_d'},
+    {'route': 'app_pricing', 'hash': '#faq', 'title': 'support.help.faq', 'sub': 'support.help.faq_d'},
+    {'route': 'app_privacy', 'title': 'support.help.privacy', 'sub': 'support.help.privacy_d'},
+] %}
+<div class="wrap page support">
+    <p class="eyebrow">{{ 'support.eyebrow'|trans }}</p>
+    <div class="row between mt-2" style="align-items:flex-end">
+        <div>
+            <h1 class="h1">{{ 'support.title'|trans }}</h1>
+            <p class="lead mt-3" style="max-width:44rem">{{ 'support.lead'|trans }}</p>
+        </div>
+        {% if ctx.user %}
+            <a href="/{{ ctx.locale }}/app/support" class="btn btn-ghost">{{ 'support.mine'|trans }}{% if mine %} <span class="badge">{{ mine }}</span>{% endif %}</a>
+        {% endif %}
+    </div>
+
+    <div class="cols cols-3 mt-6">
+        {% for card in help %}
+            <a href="{{ u(card.route) }}{{ card.hash|default('') }}" class="card pad support-help"><b>{{ card.title|trans }}</b><span class="small muted">{{ card.sub|trans }}</span></a>
+        {% endfor %}
+    </div>
+
+    <form method="post" action="{{ u('app_support') }}" enctype="multipart/form-data" class="card pad mt-6 support-form" data-support-context>
+        {{ ui.hidden() }}
+        <h2 class="h3">{{ 'support.form_title'|trans }}</h2>
+        {% if error %}<p class="alert alert-error mt-4" role="alert">{{ error|trans }}</p>{% endif %}
+
+        <div class="cols cols-2 mt-4" style="gap:14px">
+            {% if not ctx.user %}
+                <div><label class="label" for="s-name">{{ 'register.name'|trans }}</label><input class="input" id="s-name" name="name" value="{{ values.name|default('') }}" required maxlength="60" autocomplete="name"></div>
+                <div><label class="label" for="s-email">E-Mail</label><input class="input" id="s-email" name="email" type="email" value="{{ values.email|default('') }}" required maxlength="200" autocomplete="email"></div>
+            {% endif %}
+            <div>
+                <label class="label" for="s-cat">{{ 'support.category'|trans }}</label>
+                <select class="input" id="s-cat" name="category" required>
+                    {% for cat in constant('App\\Service\\Support::CATEGORIES') %}
+                        <option value="{{ cat }}"{% if cat == values.category|default('other') %} selected{% endif %}>{{ ('support.cat.' ~ cat)|trans }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div><label class="label" for="s-subject">{{ 'support.subject'|trans }}</label><input class="input" id="s-subject" name="subject" value="{{ values.subject|default('') }}" required minlength="4" maxlength="120"></div>
+        </div>
+
+        <div class="mt-4"><label class="label" for="s-body">{{ 'support.message'|trans }}</label><textarea class="input" id="s-body" name="body" rows="7" required minlength="10" maxlength="5000" placeholder="{{ 'support.message_ph'|trans }}">{{ values.body|default('') }}</textarea></div>
+        <div class="mt-4"><label class="label" for="s-file">{{ 'support.screenshot'|trans }}</label><input class="input" id="s-file" name="file" type="file" accept="image/jpeg,image/png,image/webp"><p class="help">{{ 'support.screenshot_help'|trans }}</p></div>
+
+        <input type="hidden" name="page" value="{{ values.page|default('') }}"><input type="hidden" name="screen" value=""><input type="hidden" name="timezone" value="">
+        <div class="support-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="xs muted mt-4">{{ 'support.context_note'|trans }}</p>
+        <div class="set-foot"><button class="btn btn-lime">{{ 'support.send'|trans }}</button></div>
+    </form>
+</div>
+{% endblock %}

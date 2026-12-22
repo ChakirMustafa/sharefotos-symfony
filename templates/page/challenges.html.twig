@@ -1,0 +1,33 @@
+{#
+ # Archivio delle sfide fotografiche: ogni scheda mostra lo stato, il titolo, il
+ # tema e il numero di partecipazioni. Porting di challenges() di src/views/site.ts.
+ # Variabili attese: layout, grid, rows (elenco di {challenge, n}).
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'challenge.title'|trans }}{% endblock %}
+{% block description %}{{ 'challenge.meta'|trans }}{% endblock %}
+
+{% block content %}
+<div class="wrap page">
+    <p class="eyebrow">{{ 'nav.challenges'|trans }}</p>
+    <h1 class="h1 mt-2">{{ 'challenge.h1'|trans }}</h1>
+    <p class="lead mt-3" style="max-width:40rem">{{ 'challenge.sub'|trans }}</p>
+
+    <ul class="cols cols-2 mt-10">
+        {% for row in rows %}
+            {% set ch = row.challenge %}
+            {% set open = challenge_status(ch) == 'open' %}
+            <li>
+                <a href="{{ u('app_challenge', {slug: ch.slug}) }}" class="{{ open ? 'panel-aurora' : 'card pad' }}" style="display:block;height:100%">
+                    <span class="badge {{ open ? '' : 'badge-lime' }}"{% if open %} style="background:var(--lime-ink);color:var(--lime)"{% endif %}>{{ ('challenge.status.' ~ challenge_status(ch))|trans }}</span>
+                    <h2 class="display mt-3" style="font-size:30px">{{ challenge_text(ch, 'title') }}</h2>
+                    <p class="mt-2" style="opacity:.8">{{ challenge_text(ch, 'brief') }}</p>
+                    <p class="small mt-4" style="opacity:.7">{{ date_long(ch.startsAt) }} – {{ date_long(ch.endsAt) }} · {{ 'challenge.entries'|trans({'%count%': row.n}) }}</p>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

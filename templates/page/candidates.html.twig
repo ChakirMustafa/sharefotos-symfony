@@ -1,0 +1,62 @@
+{#
+ # Elenco delle candidature al concorso, filtrabile per genere e a pagine.
+ # Porting di candidates() di src/views/voting.ts.
+ # Variabili attese: layout, grid, list (Candidate), voted, genre, page, more.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'vote.candidates'|trans }}{% endblock %}
+{% block description %}{{ 'vote.candidates_meta'|trans }}{% endblock %}
+
+{% block content %}
+{% set can_vote = plan_feature(ctx.user, 'vote') %}
+{% set qs = genre ? {genre: genre} : {} %}
+<div class="wrap page">
+    <p class="eyebrow">{{ 'nav.voting'|trans }}</p>
+    <div class="row between mt-2" style="align-items:flex-end">
+        <div>
+            <h1 class="h1">{{ 'vote.candidates'|trans }}</h1>
+            <p class="lead mt-3" style="max-width:44rem">{{ 'vote.candidates_lead'|trans }}</p>
+        </div>
+        <div class="row" style="--gap:8px">
+            {% if ctx.user %}<a href="{{ u('app_vote') }}" class="btn btn-lime">{{ (can_vote ? 'voter.start' : 'voter.start_free')|trans }}</a>{% endif %}
+            <a href="{{ u(ctx.user ? 'app_candidates_propose' : 'app_register') }}" class="btn {{ ctx.user ? 'btn-ghost' : 'btn-lime' }}">{{ 'vote.propose_cta'|trans }}</a>
+        </div>
+    </div>
+
+    <nav class="tabs mt-6" aria-label="{{ 'nav.voting'|trans }}">
+        <a href="{{ u('app_candidates') }}" aria-current="page">{{ 'vote.candidates'|trans }}</a>
+        <a href="{{ u('app_top') }}">{{ 'vote.top'|trans }}</a>
+    </nav>
+    {% if not can_vote %}<p class="alert alert-warn small mt-4">{{ 'vote.rules_free'|trans }} <a class="link" href="{{ u('app_pricing') }}">{{ 'upgrade.cta'|trans({'%plan%': plan_label(first_plan_with('vote'))}) }}</a></p>{% endif %}
+
+    <div class="chips scroll mt-6">
+        <a href="{{ u('app_candidates') }}" class="chip{{ genre ? '' : ' active' }}">{{ 'explore.all'|trans }}</a>
+        {% for g in genres %}<a href="{{ u('app_candidates', {genre: g}) }}" class="chip{{ genre == g ? ' active' : '' }}">{{ ('genre.' ~ g)|trans }}</a>{% endfor %}
+    </div>
+
+    {% if list|length %}
+        <div class="cand-grid mt-6">
+            {% for k in list %}
+                <article class="cand">
+                    <a href="{{ ctx.user ? u('app_vote', {start: k.id}) : u('app_photo', {id: k.photo.id}) }}" class="cand-img">{{ ui.img(k.photo, 'thumb') }}</a>
+                    <div class="cand-body">
+                        <div style="min-width:0">
+                            <a href="{{ u('app_photo', {id: k.photo.id}) }}" class="semi truncate" style="display:block">{{ k.photo.title }}</a>
+                            <a href="{{ u('app_profile', {username: k.photo.user.username}) }}" class="xs muted truncate" style="display:block">{{ k.photo.user.name }}</a>
+                        </div>
+                        {{ ui.vote_button(k, voted[k.id.toRfc4122]|default(false)) }}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        <div class="row between mt-8">
+            {% if page > 1 %}<a class="btn btn-ghost" href="{{ u('app_candidates', qs|merge({page: page - 1})) }}">← {{ 'vote.newer'|trans }}</a>{% else %}<span></span>{% endif %}
+            {% if more %}<a class="btn btn-ghost" href="{{ u('app_candidates', qs|merge({page: page + 1})) }}">{{ 'vote.older'|trans }} →</a>{% endif %}
+        </div>
+    {% else %}
+        <div class="empty mt-6">{{ 'vote.empty'|trans }}</div>
+    {% endif %}
+</div>
+{% endblock %}

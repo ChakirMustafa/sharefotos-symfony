@@ -1,0 +1,89 @@
+{#
+ # Feed dell'area autenticata: schede "Per te", "Seguiti" e "Da accogliere",
+ # colonna centrale dei post e barra laterale con la sfida attiva e i
+ # suggerimenti. Porting di feed() e rail() di src/views/app.ts.
+ # Variabili attese: tab, page, items, welcome, welcome_count, active,
+ # suggestions, page_size.
+ #}
+{% extends 'layout/app.html.twig' %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'nav.feed'|trans }}{% endblock %}
+
+{% block content %}
+<div class="feed-col">
+    {% if welcome %}
+        <div class="panel-aurora" style="margin-bottom:20px">
+            <p class="h3">{{ 'feed.welcome'|trans({'%name%': ctx.user.name|split(' ')|first}) }}</p>
+            <p class="small mt-2" style="opacity:.8">{{ 'feed.welcome_sub'|trans }}</p>
+            <div class="row mt-4"><a href="{{ u('app_upload') }}" class="btn" style="background:var(--lime-ink);color:#fff">{{ 'feed.welcome_cta'|trans }}</a></div>
+        </div>
+    {% endif %}
+
+    <div class="row between" style="margin-bottom:18px">
+        <nav class="tabs" aria-label="Feed">
+            <a href="{{ u('app_feed') }}"{% if tab == 'foryou' %} aria-current="page"{% endif %}>{{ 'feed.foryou'|trans }}</a>
+            <a href="{{ u('app_feed', {tab: 'following'}) }}"{% if tab == 'following' %} aria-current="page"{% endif %}>{{ 'feed.following'|trans }}</a>
+            <a href="{{ u('app_feed', {tab: 'welcome'}) }}"{% if tab == 'welcome' %} aria-current="page"{% endif %}>{{ 'light.tab_welcome'|trans }}{% if welcome_count > 0 %} <span class="badge badge-pink">{{ welcome_count }}</span>{% endif %}</a>
+        </nav>
+        <a href="{{ u('app_upload') }}" class="btn btn-lime btn-sm hide-sm">+ {{ 'nav.upload'|trans }}</a>
+    </div>
+
+    {% if tab == 'welcome' %}<p class="alert alert-ok small" style="margin-bottom:16px">{{ 'light.welcome_intro'|trans({'%n%': 8}) }}</p>{% endif %}
+
+    {% if not items|length and tab == 'welcome' %}
+        <div class="empty">{{ 'light.welcome_empty'|trans }}</div>
+    {% elseif not items|length and tab == 'following' %}
+        <div class="empty">
+            <p class="h3" style="color:var(--text)">{{ 'feed.following_empty'|trans }}</p>
+            <p class="small mt-2">{{ 'feed.following_empty_sub'|trans }}</p>
+            <div class="stack mt-6" style="text-align:left;max-width:360px;margin-inline:auto;--gap:12px">
+                {% for person in suggestions %}
+                    <div class="row nowrap">
+                        {{ ui.avatar(person, 'sm', true) }}
+                        <a href="{{ u('app_profile', {username: person.username}) }}" class="grow small semi">{{ person.name }}{{ ui.pro_tag(person) }}</a>
+                        {{ ui.follow(person, false) }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="feed">{% include 'page/_feed_items.html.twig' %}</div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block rail %}
+<aside class="rail">
+    {{ ui.critique_queue_card(queue) }}
+    {% if active %}
+        <a href="{{ u('app_challenge', {slug: active.slug}) }}" class="panel-aurora" style="display:block;padding:18px">
+            <p class="eyebrow" style="color:var(--lime-ink)">{{ 'challenge.weekly'|trans }}</p>
+            <p class="display mt-2" style="font-size:24px">{{ challenge_text(active, 'title') }}</p>
+            <p class="small mt-1" style="opacity:.8">{{ challenge_text(active, 'brief') }}</p>
+        </a>
+    {% endif %}
+    {% if suggestions|length %}
+        <div class="card pad-sm">
+            <p class="semi">{{ 'feed.suggestions'|trans }}</p>
+            <ul class="mt-3" style="display:grid;gap:12px">
+                {% for person in suggestions %}
+                    <li class="row nowrap">
+                        <a href="{{ u('app_profile', {username: person.username}) }}">{{ ui.avatar(person, 'sm', true) }}</a>
+                        <a href="{{ u('app_profile', {username: person.username}) }}" class="grow" style="min-width:0">
+                            <span class="small semi truncate" style="display:block">{{ person.name }}{{ ui.pro_tag(person) }}</span>
+                            <span class="xs muted">
+                                {%- set gl = [] -%}
+                                {%- for g in genre_list(person)|slice(0, 2) -%}{%- set gl = gl|merge([('genre.' ~ g)|trans]) -%}{%- endfor -%}
+                                {{ gl|join(' · ') }}
+                            </span>
+                        </a>
+                        {{ ui.follow(person, false) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    <p class="xs muted" style="padding-inline:4px">{{ 'feed.algo_note'|trans }}</p>
+</aside>
+{% endblock %}

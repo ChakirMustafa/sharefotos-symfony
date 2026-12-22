@@ -1,0 +1,54 @@
+{#
+ # Presentazione dell'AI Coach: cosa fa, una scheda d'esempio con le
+ # valutazioni per competenza e la nota sulla trasparenza.
+ # Porting di aiCoach() di src/views/site.ts.
+ # Variabili attese: layout, grid, grades.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'coach.page_title'|trans }}{% endblock %}
+{% block description %}{{ 'coach.meta'|trans }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="wrap inner">
+        <div>
+            <p class="eyebrow">AI Coach</p>
+            <h1 class="mt-4" style="font-size:clamp(40px,7vw,76px)">{{ 'coach.h1'|trans }}</h1>
+            <p class="sub">{{ 'coach.sub'|trans }}</p>
+            <a href="{{ u('app_register') }}" class="btn btn-lime btn-lg mt-8">{{ 'coach.try'|trans }}</a>
+        </div>
+        <div class="card pad glow">
+            <p class="xs muted">{{ 'genre.landscape'|trans }} · {{ 'coach.example'|trans }}</p>
+            <div class="next-step mt-3">
+                <p class="eyebrow" style="color:var(--lime-ink)">{{ 'coach.next_step'|trans }}</p>
+                <p class="h3 mt-1">{{ 'coach.example_next'|trans }}</p>
+            </div>
+            <p class="mono small mt-4">1/30 s · f/4 · ISO 800 · 85 mm</p>
+            <p class="small soft mt-1">{{ 'coach.example_exif'|trans }}</p>
+            <div class="rubric mt-4">
+                {% for skill, grade in grades %}
+                    <div class="rubric-skill static"><span class="semi">{{ ('skill.' ~ skill)|trans }}</span><span class="grade grade-{{ grade }}">{{ ('grade.' ~ grade)|trans }}</span></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="wrap cols cols-3">
+    {% for key in ['exif', 'visual', 'memory', 'series', 'verify', 'genre'] %}
+        <div class="feature">
+            <h2 class="h3">{{ ('coach.b.' ~ key ~ '.t')|trans }}</h2>
+            <p class="small soft mt-2">{{ ('coach.b.' ~ key ~ '.d')|trans }}</p>
+        </div>
+    {% endfor %}
+</section>
+
+<section class="wrap mt-10">
+    <div class="card pad small soft">
+        <h2 class="semi" style="color:var(--text);font-size:15px">{{ 'coach.transparency'|trans }}</h2>
+        <p class="mt-2">{{ 'coach.transparency_d'|trans }}</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{#
+ # Mappa dei fotospot: filtro per genere e mappa a tutto schermo con i punti
+ # delle foto pubbliche che hanno un luogo. Porting di map() di src/views/site.ts.
+ # Variabili attese: layout, grid, genre, focus.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'map.title'|trans }}{% endblock %}
+{% block description %}{{ 'map.meta'|trans }}{% endblock %}
+
+{% block content %}
+<div class="wrap page" style="padding-top:28px">
+    <div class="row between">
+        <div>
+            <h1 class="h1">{{ 'map.title'|trans }}</h1>
+            <p class="lead mt-2">{{ 'map.sub'|trans }}</p>
+        </div>
+    </div>
+
+    <div class="chips scroll mt-6">
+        <a href="{{ u('app_map') }}" class="chip{{ genre ? '' : ' active' }}">{{ 'explore.all'|trans }}</a>
+        {% for g in genres %}
+            <a href="{{ u('app_map', {genre: g}) }}" class="chip{{ genre == g ? ' active' }}">{{ ('genre.' ~ g)|trans }}</a>
+        {% endfor %}
+    </div>
+
+    <si-map class="map map-full mt-4"
+            src="{{ u('api_map') }}?lang={{ ctx.locale }}{{ genre ? '&genre=' ~ genre }}"
+            focus="{{ focus }}"
+            base="{{ '/' ~ ctx.locale ~ '/p/' }}"
+            t-by="{{ 'map.by'|trans }}"
+            t-taken="{{ 'map.taken'|trans }}"
+            t-approx="{{ 'place.approx_short'|trans }}"
+            t-empty="{{ 'map.empty'|trans }}"></si-map>
+
+    <p class="xs muted mt-3">{{ 'map.privacy'|trans }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{#
+ # Pagine legali: note legali, informativa sulla privacy e condizioni d'uso,
+ # con l'avviso che si tratta di una bozza per la fase beta.
+ # Porting di legal() di src/views/site.ts.
+ # Variabili attese: layout, grid, page (imprint|privacy|terms), sections.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ ('legal.' ~ page ~ '.title')|trans }}{% endblock %}
+{% block head_seo %}{% if page == 'imprint' %}<meta name="robots" content="noindex">{% else %}{{ parent() }}{% endif %}{% endblock %}
+
+{% block content %}
+<article class="wrap narrow page prose">
+    <h1 class="h1">{{ ('legal.' ~ page ~ '.title')|trans }}</h1>
+    <p class="alert alert-warn">{{ 'legal.draft'|trans }}</p>
+
+    {% if page == 'imprint' %}
+        <h2>{{ 'legal.imprint.h_provider'|trans }}</h2>
+        <p>[Name / Firma]<br>[Straße, Hausnummer]<br>[PLZ, Ort, Land]</p>
+        <h2>{{ 'legal.imprint.h_contact'|trans }}</h2>
+        <p>E-Mail: [kontakt@…]</p>
+        <h2>{{ 'legal.imprint.h_responsible'|trans }}</h2>
+        <p>[Name, Anschrift]</p>
+    {% else %}
+        {% for key in sections %}
+            <h2>{{ ('legal.' ~ page ~ '.' ~ key ~ '.h')|trans }}</h2>
+            <p>{{ ('legal.' ~ page ~ '.' ~ key ~ '.p')|trans }}</p>
+        {% endfor %}
+    {% endif %}
+</article>
+{% endblock %}

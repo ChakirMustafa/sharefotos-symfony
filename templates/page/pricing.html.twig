@@ -1,0 +1,133 @@
+{#
+ # Pagina dei prezzi: i tre piani, il selettore del periodo di fatturazione con
+ # i risparmi e le domande frequenti. Porting di pricing() di src/views/site.ts.
+ # Variabili attese: layout, grid, from_vote, checkout, faq.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'pricing.title'|trans }}{% endblock %}
+{% block description %}{{ 'pricing.meta'|trans }}{% endblock %}
+
+{# Prezzo con i decimali solo quando servono: 5 -> "5", 13.5 -> "13.50". #}
+{% macro euro(n) %}{{ n == n|round ? n|number_format(0, '.', '') : n|number_format(2, '.', '') }}{% endmacro %}
+
+{# Prezzo per mese e totale fatturato di ogni periodo: il selettore in alto ne mostra uno. #}
+{% macro prices(plan, grad) %}
+{%- for i in plan_intervals -%}
+    <div class="price-v" data-interval="{{ i }}">
+        <p class="mt-3"><span class="big-num{{ grad ? ' grad-text' }}" style="font-size:44px">€{{ _self.euro(plan_price_month(plan, i)) }}</span><span class="muted"> / {{ 'pricing.month'|trans }}</span></p>
+        <p class="xs muted mt-1">{{ ('pricing.billed.' ~ i)|trans({'%total%': '€' ~ _self.euro(plan_price(plan, i))}) }}{% if plan_saving(plan, i) %} · −{{ plan_saving(plan, i) }}&nbsp;%{% endif %}</p>
+    </div>
+{%- endfor -%}
+{% endmacro %}
+
+{% block content %}
+{% set me = ctx.user %}
+<div class="wrap page pricing-page">
+    <div class="center">
+        <p class="eyebrow">{{ 'nav.pricing'|trans }}</p>
+        <h1 class="h1 mt-2">{{ 'pricing.h1'|trans }}</h1>
+        <p class="lead mt-3">{{ 'pricing.sub'|trans }}</p>
+        {% if from_vote %}<p class="alert alert-ok mt-4" style="max-width:560px;margin-inline:auto">{{ 'vote.pricing_note'|trans }}</p>{% endif %}
+    </div>
+
+    {% if me and checkout %}<form method="post" action="{{ u('app_plan_subscribe') }}" id="checkout">{{ ui.hidden() }}</form>{% endif %}
+
+    <fieldset class="billing-switch mt-8">
+        <legend class="sr-only">{{ 'pricing.billing'|trans }}</legend>
+        {% for i in plan_intervals %}
+            {% set most = plan_max_saving(i) %}
+            <label><input type="radio" name="interval" value="{{ i }}" form="checkout"{% if i == 'month' %} checked{% endif %}><span>{{ ('pricing.interval.' ~ i)|trans }}{% if most %} <b class="billing-save">{{ 'pricing.save_upto'|trans({'%n%': most}) }}</b>{% endif %}</span></label>
+        {% endfor %}
+    </fieldset>
+
+    <div class="cols cols-3 mt-6 plans">
+        <div class="plan">
+            <h2 class="h3">Free</h2>
+            <p class="mt-3"><span class="big-num" style="font-size:44px">€0</span><span class="muted"> / {{ 'pricing.month'|trans }}</span></p>
+            <ul>
+                <li>{{ 'pricing.f.feed'|trans }}</li>
+                <li>{{ 'pricing.f.uploads_one'|trans }}</li>
+                <li>{{ 'pricing.f.categories'|trans({'%n%': plan_feature('FREE', 'categories')}) }}</li>
+                <li>{{ 'pricing.f.analyses_full'|trans({'%n%': analyses_limit('FREE')}) }}</li>
+                <li>{{ 'pricing.f.memory_teaser'|trans }}</li>
+                <li>{{ 'pricing.f.wrapped'|trans }}</li>
+                <li>{{ 'pricing.f.critique_free'|trans }}</li>
+            </ul>
+            <a href="{{ u(me ? 'app_settings' : 'app_register') }}" class="btn btn-ghost btn-block mt-8">{{ (me ? 'settings.plan' : 'pricing.start')|trans }}</a>
+        </div>
+
+        <div class="plan">
+            <h2 class="h3">{{ plan_label('PLUS') }}</h2>
+            {{ _self.prices('PLUS', false) }}
+            <ul>
+                <li><b>{{ 'pricing.f.all_free'|trans }}</b></li>
+                <li><b>{{ 'pricing.f.uploads'|trans({'%n%': plan_feature('PLUS', 'uploads_week')}) }}</b></li>
+                <li><b>{{ 'pricing.f.categories'|trans({'%n%': plan_feature('PLUS', 'categories')}) }}</b></li>
+                <li><b>{{ 'pricing.f.vote_propose'|trans }}</b></li>
+                <li>{{ 'pricing.f.analyses'|trans({'%n%': analyses_limit('PLUS')}) }}</li>
+                <li>{{ 'pricing.f.chat'|trans({'%n%': plan_feature('PLUS', 'chat')}) }}</li>
+                <li>{{ 'pricing.f.series_pro'|trans({'%n%': plan_feature('PLUS', 'series_photos'), '%m%': plan_feature('PLUS', 'series_month')}) }}</li>
+                <li>{{ 'pricing.f.critique_pro'|trans }}</li>
+                <li>{{ 'pricing.f.portfolio'|trans({'%n%': plan_feature('PLUS', 'portfolio_photos')}) }}</li>
+                <li>{{ 'pricing.f.translate'|trans }}</li>
+            </ul>
+            <div class="mt-8">
+                {% if not me %}
+                    <a href="{{ u('app_register') }}" class="btn btn-ghost btn-block">{{ 'pricing.go_plus'|trans }}</a>
+                {% elseif me.plan == 'PLUS' %}
+                    <span class="btn btn-ghost btn-block">{{ 'pricing.current'|trans }}</span>
+                {% elseif is_pro(me) %}
+                    <span class="btn btn-ghost btn-block" aria-disabled="true">{{ 'pricing.in_pro'|trans }}</span>
+                {% else %}
+                    <button form="checkout" name="plan" value="PLUS" class="btn btn-white btn-block">{{ 'pricing.go_plus'|trans }}</button>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="plan hot">
+            <div class="row between">
+                <h2 class="h3">{{ plan_label('PRO') }}</h2>
+                <span class="badge badge-lime">{{ 'pricing.popular'|trans }}</span>
+            </div>
+            {{ _self.prices('PRO', true) }}
+            <ul>
+                <li><b>{{ 'pricing.f.uploads'|trans({'%n%': plan_feature('PRO', 'uploads_week')}) }}</b></li>
+                <li><b>{{ 'pricing.f.categories'|trans({'%n%': plan_feature('PRO', 'categories')}) }}</b></li>
+                <li><b>{{ 'pricing.f.memory'|trans }}</b></li>
+                <li><b>{{ 'pricing.f.plan'|trans }}</b></li>
+                <li>{{ 'pricing.f.vote_propose'|trans }}</li>
+                <li>{{ 'pricing.f.light_pro'|trans }}</li>
+                <li>{{ 'pricing.f.verify'|trans }}</li>
+                <li>{{ 'pricing.f.chat'|trans({'%n%': plan_feature('PRO', 'chat')}) }}</li>
+                <li>{{ 'pricing.f.series_pro'|trans({'%n%': plan_feature('PRO', 'series_photos'), '%m%': plan_feature('PRO', 'series_month')}) }}</li>
+                <li>{{ 'pricing.f.analyses'|trans({'%n%': analyses_limit('PRO')}) }}</li>
+                <li>{{ 'pricing.f.critique_pro'|trans }}</li>
+                <li>{{ 'pricing.f.portfolio'|trans({'%n%': plan_feature('PRO', 'portfolio_photos')}) }}</li>
+                <li>{{ 'pricing.f.translate'|trans }}</li>
+            </ul>
+            <div class="mt-8">
+                {% if is_pro(me) %}
+                    <span class="btn btn-ghost btn-block">{{ 'pricing.current'|trans }}</span>
+                {% elseif me %}
+                    <button form="checkout" name="plan" value="PRO" class="btn btn-lime btn-block">{{ (me.plan == 'PLUS' ? 'pricing.upgrade' : 'pricing.go_pro')|trans }}</button>
+                {% else %}
+                    <a href="{{ u('app_register') }}" class="btn btn-lime btn-block">{{ 'pricing.try_pro'|trans }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <p class="center small muted mt-6">{{ 'pricing.b2b'|trans }}</p>
+
+    <section id="faq" class="narrow faq" style="margin:72px auto 0">
+        <h2 class="h2">FAQ</h2>
+        <div class="mt-4">
+            {% for key in faq %}
+                <details><summary>{{ ('faq.' ~ key ~ '.q')|trans }}</summary><p class="soft mt-2">{{ ('faq.' ~ key ~ '.a')|trans({'%cost%': 2}) }}</p></details>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

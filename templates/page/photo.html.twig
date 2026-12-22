@@ -1,0 +1,174 @@
+{#
+ # Pagina di una fotografia: immagine a piena larghezza con il visore, poi
+ # sotto i dati di scatto, i diritti, il luogo, le reazioni, i commenti e le
+ # foto correlate. Porting di photo() e photoDetails() di src/views/site.ts.
+ # Variabili attese: item, isOwner, categories, more, threads, reactors,
+ # byAuthor, critiques, critique_open, layout, grid, media_url_abs, json_ld.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ item.photo.title }} · {{ item.photo.user.name }}{% endblock %}
+{% block description %}{{ 'photo.meta'|trans({'%genre%': ('genre.' ~ item.photo.genre)|trans, '%name%': item.photo.user.name}) }}{% endblock %}
+
+{% block meta %}
+<meta property="og:title" content="{{ item.photo.title }} · {{ item.photo.user.name }}">
+<meta property="og:image" content="{{ media_url_abs }}">
+<script type="application/ld+json">{{ json_ld|raw }}</script>
+{% endblock %}
+
+{% block content %}
+{% set p = item.photo %}
+{% set count = 0 %}
+{% for thread in threads %}{% set count = count + 1 + thread.replies|length %}{% endfor %}
+
+<div class="wrap page photo-direct">{{ ui.post(item, true, true, true) }}</div>
+<div class="lb-details">
+<div class="lbd">
+    <header class="lbd-head">
+        <h2 class="lbd-title">{{ p.title }}</h2>
+        {% if p.description %}{{ ui.translatable('photo', p.id, p.description, p.lang, 'lbd-caption') }}{% endif %}
+    </header>
+
+    <div class="lbd-grid">
+        <div class="lbd-main">
+            {% if critiques|length or critiqueOpen %}{{ ui.critique_section(critiques, critiqueOpen, isOwner, p.user.name) }}{% endif %}
+            <section class="lbd-comments">
+                <header class="lbd-comments-head">
+                    <h3 class="lbd-card-title">{{ 'comments.title'|trans }} <span class="lbd-count">{{ count }}</span></h3>
+                    {% if count > 1 %}<select class="lbd-sort" aria-label="{{ 'comments.sort'|trans }}"><option value="old">{{ 'comments.sort_old'|trans }}</option><option value="new">{{ 'comments.sort_new'|trans }}</option></select>{% endif %}
+                </header>
+
+                {% if ctx.user %}
+                    <form class="lbd-form" method="post" action="{{ u('app_photo_comment', {id: p.id}) }}" data-url="{{ u('api_photo_comments', {id: p.id}) }}?lang={{ ctx.locale }}">
+                        {{ ui.hidden() }}
+                        <input type="hidden" name="back" value="{{ u('app_photo', {id: p.id}) }}#comments">
+                        <input type="hidden" name="parent" value="">
+                        {{ ui.avatar(ctx.user, 'sm') }}
+                        <div class="lbd-field">
+                            <p class="lbd-reply" hidden><span></span><button type="button" class="link-btn">✕</button></p>
+                            <label class="sr-only" for="lbd-body">{{ 'comments.add'|trans }}</label>
+                            <textarea id="lbd-body" name="body" class="input" rows="3" required minlength="2" maxlength="1000" placeholder="{{ 'comments.placeholder'|trans }}" data-reply="{{ 'comments.reply_to'|trans({'%name%': '%name%'}) }}"></textarea>
+                            <p class="lbd-error small" role="alert" hidden></p>
+                            <div class="lbd-send"><button class="btn btn-lime btn-sm">{{ 'comments.post'|trans }}</button></div>
+                        </div>
+                    </form>
+                {% else %}
+                    <p class="small muted"><a class="link" href="{{ u('app_login', {next: u('app_photo', {id: p.id})}) }}">{{ 'nav.login'|trans }}</a> {{ 'comments.login_to'|trans }}</p>
+                {% endif %}
+
+                <div class="lbd-list">
+                    {% for thread in threads %}
+                        <div class="lbd-thread">{{ ui.comment(thread.comment) }}{% if thread.replies|length %}<div class="replies">{% for reply in thread.replies %}{{ ui.comment(reply) }}{% endfor %}</div>{% endif %}</div>
+                    {% else %}
+                        <p class="muted small">{{ 'comments.empty'|trans }}</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <aside class="lbd-side">
+            <div class="card pad">
+                <div class="row nowrap">
+                    <a href="{{ u('app_profile', {username: p.user.username}) }}">{{ ui.avatar(p.user, 'md', true) }}</a>
+                    <div class="grow">
+                        <a href="{{ u('app_profile', {username: p.user.username}) }}" class="h3" style="display:block">{{ p.user.name }}</a>
+                        <p class="xs muted">@{{ p.user.username }} · {{ ('level.' ~ p.user.level)|trans }}</p>
+                    </div>
+                </div>
+                {% if p.user.bio %}<p class="small soft mt-3">{{ p.user.bio }}</p>{% endif %}
+                <div class="mt-4">
+                    {% if isOwner %}
+                        <a href="{{ u('app_photo_edit', {id: p.id}) }}" class="btn btn-ghost btn-block">{{ 'photo.manage'|trans }}</a>
+                    {% else %}
+                        {{ ui.follow(p.user, item.following, false) }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card pad" id="license">
+                <h2 class="semi">© {{ 'rights.title'|trans }}</h2>
+                <p class="small mt-2"><b>© {{ p.createdAt|date('Y') }} {{ p.user.name }}</b> · {% set deed = license_deeds[p.license] ?? null %}{% if deed %}<a class="link" href="{{ deed }}" target="_blank" rel="license noopener">{{ ('license.' ~ p.license)|trans }}</a>{% else %}{{ ('license.' ~ p.license)|trans }}{% endif %}</p>
+                <p class="xs muted mt-1">{{ ('license.d.' ~ p.license)|trans }}</p>
+                {% if isOwner %}
+                    <a href="{{ u('app_photo_edit', {id: p.id}) }}#rights" class="link small mt-3" style="display:inline-block">{{ 'rights.manage'|trans }} →</a>
+                {% elseif p.license != 'CC0' %}
+                    {% if ctx.user %}
+                        <details class="mt-3"><summary class="btn btn-ghost btn-sm">{{ 'license.ask'|trans }}</summary>
+                            <form method="post" action="{{ u('app_photo_license', {id: p.id}) }}" class="stack mt-3" style="--gap:10px">
+                                {{ ui.hidden() }}
+                                <div><label class="label" for="usage">{{ 'license.usage'|trans }}</label><select class="input" id="usage" name="usage" required>{% for use in license_uses %}<option value="{{ use }}">{{ ('license.use.' ~ use)|trans }}</option>{% endfor %}</select></div>
+                                <div><label class="label" for="lic-msg">{{ 'license.message'|trans }}</label><textarea class="input" id="lic-msg" name="message" rows="4" minlength="10" maxlength="1500" required placeholder="{{ 'license.message_ph'|trans }}"></textarea></div>
+                                <p class="xs muted">{{ 'license.consent'|trans }}</p>
+                                <div><button class="btn btn-lime btn-sm">{{ 'license.send'|trans }}</button></div>
+                            </form>
+                        </details>
+                    {% else %}
+                        <a class="btn btn-ghost btn-sm mt-3" href="{{ u('app_login', {next: u('app_photo', {id: p.id})}) }}">{{ 'license.ask'|trans }}</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            {% if p.lat is not null %}
+                <div class="card pad">
+                    <h2 class="semi">📍 {{ p.place ?: ('place.title'|trans) }}</h2>
+                    <si-map class="map map-mini mt-3" pins="{{ [{'lat': p.lat, 'lng': p.lng, 'exact': p.geoExact}]|json_encode }}" zoom="{{ p.geoExact ? 13 : 10 }}"></si-map>
+                    <p class="xs muted mt-2">{{ (p.geoExact ? 'place.exact_note' : 'place.approx_note')|trans }} · <a class="link" href="{{ u('app_map') }}?photo={{ p.id }}">{{ 'map.open'|trans }} →</a></p>
+                </div>
+            {% endif %}
+
+            <div class="panel-lime">
+                <p class="eyebrow" style="color:var(--lime-ink)">AI Coach</p>
+                <p class="h3 mt-2">{{ 'photo.coach_cta'|trans }}</p>
+                <a href="{{ u(ctx.user ? 'app_upload' : 'app_register') }}" class="btn mt-4" style="background:var(--lime-ink);color:#fff">{{ 'photo.coach_btn'|trans }}</a>
+            </div>
+
+            {% if more|length %}
+                <div>
+                    <h2 class="small bold">{{ 'photo.more'|trans({'%genre%': ('genre.' ~ p.genre)|trans}) }}</h2>
+                    <div class="thumbs mt-3">{% for m in more %}<a href="{{ u('app_photo', {id: m.photo.id}) }}">{{ ui.img(m.photo, 'thumb', 'r-1') }}</a>{% endfor %}</div>
+                </div>
+            {% endif %}
+
+            <div data-reactors>
+                {% if reactors|length %}
+                    <section class="lbd-card">
+                        <h3 class="lbd-card-title">{{ 'photo.reacted_by'|trans }}</h3>
+                        <div class="lbd-faces">{% for r in reactors %}<a href="{{ u('app_profile', {username: r.user.username}) }}" title="{{ r.user.name }}">{{ ui.avatar(r.user, 'sm') }}<span class="lbd-em" aria-hidden="true">{{ reaction_emoji(r.kind) }}</span></a>{% endfor %}</div>
+                    </section>
+                {% endif %}
+            </div>
+
+            {% if byAuthor|length %}
+                <section class="lbd-card">
+                    <h3 class="lbd-card-title">{{ 'photo.more_by'|trans({'%name%': p.user.name}) }}</h3>
+                    <div class="lbd-thumbs">{% for m in byAuthor %}<a href="{{ u('app_photo', {id: m.photo.id}) }}">{{ ui.img(m.photo, 'thumb') }}</a>{% endfor %}</div>
+                </section>
+            {% endif %}
+
+            <section class="lbd-card">
+                <h3 class="lbd-card-title">{{ 'photo.info'|trans }}</h3>
+                <dl class="lbd-facts">
+                    <dt>{{ 'upload.genre'|trans }}</dt><dd>{{ ui.category_trail(categories) }}</dd>
+                    {% if p.place %}<dt>{{ 'place.title'|trans }}</dt><dd>{% if p.lat is not null %}<a href="{{ u('app_map') }}?photo={{ p.id }}">📍 {{ p.place }}</a>{% else %}{{ p.place }}{% endif %}</dd>{% endif %}
+                    <dt>{{ 'rights.license'|trans }}</dt><dd>{{ ('license.' ~ p.license)|trans }}</dd>
+                    <dt>{{ 'photo.published'|trans }}</dt><dd>{{ date_long(p.createdAt, true) }}</dd>
+                    {% set e = p.exif %}
+                    {% if e %}
+                        {% set brand = (e.make|default('')) ? (e.make|split(' ')|first) : '' %}
+                        {% set camera = (e.model|default('') and brand and ((e.model|lower) starts with (brand|lower))) ? e.model : ([e.make|default(''), e.model|default('')]|filter(v => v)|join(' ')) %}
+                        {% set settings = exif_line(e) %}
+                        {% if camera %}<dt>{{ 'photo.camera'|trans }}</dt><dd>{{ camera }}</dd>{% endif %}
+                        {% if e.lens|default('') %}<dt>{{ 'photo.lens'|trans }}</dt><dd>{{ e.lens }}</dd>{% endif %}
+                        {% if settings %}<dt>{{ 'photo.settings'|trans }}</dt><dd>{{ settings }}{% if e.flash|default(false) %} · {{ 'photo.flash'|trans }}{% endif %}</dd>{% endif %}
+                        {% if e.takenAt|default('') %}<dt>{{ 'photo.taken'|trans }}</dt><dd>{{ date_long(date(e.takenAt), true) }}</dd>{% endif %}
+                    {% endif %}
+                </dl>
+            </section>
+
+            {% if ctx.user and not isOwner %}<div class="lbd-report">{{ ui.report_button(photoId: p.id) }}</div>{% endif %}
+        </aside>
+    </div>
+</div>
+</div>
+{% endblock %}

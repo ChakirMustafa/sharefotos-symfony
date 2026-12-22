@@ -1,0 +1,26 @@
+{#
+ # Disiscrizione dalle e-mail di notifica: la pagina conferma l'operazione
+ # prima di compierla, per non agire su un clic accidentale.
+ # Porting di unsubscribe() di src/views/site.ts.
+ # Variabili attese: layout, grid, user, done.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'unsub.title'|trans }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<div class="wrap page" style="display:flex;justify-content:center;padding-block:64px">
+    <div class="card pad" style="width:100%;max-width:30rem">
+        <h1 class="h2">{{ 'unsub.title'|trans }}</h1>
+        {% if done %}
+            <p class="alert alert-ok mt-4">{{ 'unsub.done'|trans }}</p>
+            <a href="/{{ ctx.locale }}/app/settings" class="btn btn-ghost mt-4">{{ 'email.settings'|trans }}</a>
+        {% else %}
+            <p class="soft mt-3">{{ 'unsub.question'|trans({'%email%': user.email}) }}</p>
+            <form method="post" class="mt-6"><button class="btn btn-lime">{{ 'unsub.confirm'|trans }}</button></form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

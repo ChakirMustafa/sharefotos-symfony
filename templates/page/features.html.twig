@@ -1,0 +1,45 @@
+{#
+ # Pagina "Funzioni": cinque schede (Condividere, Imparare, Community, Per
+ # professionisti, Account) con l'elenco delle capacita' della piattaforma.
+ # I numeri nei testi vengono dai limiti dei piani, cosi' la pagina non si
+ # discosta mai da cio' che l'applicazione applica davvero.
+ # Variabili attese: layout, grid, tabs (App\Content\Features::TABS).
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}{{ 'features.title'|trans }}{% endblock %}
+{% block description %}{{ 'features.meta'|trans }}{% endblock %}
+
+{% block content %}
+{% set limits = {
+    coach: {'%free%': analyses_limit('FREE'), '%pro%': analyses_limit('PRO')},
+    portfolio: {'%plus%': plan_feature('PLUS', 'portfolio_photos'), '%pro%': plan_feature('PRO', 'portfolio_photos')},
+} %}
+<div class="wrap page">
+    <h1 class="h1">{{ 'features.title'|trans }}</h1>
+    <p class="sub soft mt-2">{{ 'features.sub'|trans }}</p>
+
+    <si-tabs class="feat mt-8">
+        <nav class="tabs feat-tabs" role="tablist">
+            {% for tab in tabs %}
+                <a href="#{{ tab.key }}" role="tab" id="tab-{{ tab.key }}" aria-controls="panel-{{ tab.key }}"{% if loop.first %} aria-current="page"{% endif %}>{{ ('features.tab.' ~ tab.key)|trans }}</a>
+            {% endfor %}
+        </nav>
+        {% for tab in tabs %}
+            <section id="panel-{{ tab.key }}" class="feat-panel" role="tabpanel" aria-labelledby="tab-{{ tab.key }}">
+                <h2 class="feat-heading">{{ ('features.tab.' ~ tab.key)|trans }}</h2>
+                <div class="feat-grid">
+                    {% for f in tab.features %}
+                        <article class="card pad feat-card">
+                            <h3 class="feat-title">{{ ('features.' ~ f.key ~ '.t')|trans }}{% if f.pro %}<span class="pro-tag">{{ 'features.pro_tag'|trans }}</span>{% endif %}</h3>
+                            <p class="small soft">{{ ('features.' ~ f.key ~ '.d')|trans(limits[f.key]|default({})) }}</p>
+                            <a href="{{ u(f.route, f.params|default({})) }}" class="feat-link small">{{ 'features.open'|trans }} →</a>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </si-tabs>
+</div>
+{% endblock %}

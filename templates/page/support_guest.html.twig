@@ -1,0 +1,50 @@
+{#
+ # Una richiesta di assistenza come la vede la persona che l'ha aperta: ospite
+ # con il collegamento segreto oppure utente autenticato.
+ # Porting di ticket() e userPage() di src/views/support.ts.
+ # Variabili attese: layout, grid, ticket, messages, base, token.
+ #}
+{% extends layout %}
+{% import '_macros.html.twig' as ui %}
+
+{% block title %}#{{ ticket.number }} {{ ticket.subject }}{% endblock %}
+{% block head_seo %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<div class="wrap page">
+    <div class="stack support" style="max-width:760px;--gap:20px">
+        {% if ctx.user %}<a href="/{{ ctx.locale }}/app/support" class="small muted">← {{ 'support.mine'|trans }}</a>{% endif %}
+
+        <div>
+            <p class="xs muted">#{{ ticket.number }} · {{ ('support.cat.' ~ ticket.category)|trans }} · {{ date_long(ticket.createdAt, true) }}</p>
+            <div class="row mt-1" style="--gap:10px">
+                <h1 class="h2">{{ ticket.subject }}</h1>
+                <span class="badge{% if ticket.status == 'OPEN' %} badge-lime{% endif %}">{{ ('support.status.' ~ ticket.status)|trans }}</span>
+            </div>
+        </div>
+
+        {% if ticket.status == 'WAITING' %}<p class="alert alert-warn small">{{ 'support.waiting_you'|trans }}</p>{% endif %}
+
+        <ol class="support-thread">
+            {% for m in messages %}
+                <li class="support-msg{{ m.staff ? ' is-staff' : '' }}{{ m.internal ? ' is-note' : '' }}">
+                    <p class="xs muted"><b class="semi">{{ m.staff ? 'support.team'|trans : (m.author ? m.author.name : ticket.name) }}</b>{% if m.internal %} · {{ 'support.note'|trans }}{% endif %} · <time datetime="{{ m.createdAt|date('c') }}" title="{{ date_long(m.createdAt, true) }}">{{ time_ago(m.createdAt) }}</time></p>
+                    <div class="support-body">{{ m.body }}</div>
+                    {% if m.attachment %}<a href="{{ u('app_support_file', {id: m.id}) }}{% if token %}?t={{ token }}{% endif %}" target="_blank" rel="noopener" class="support-shot"><img src="{{ u('app_support_file', {id: m.id}) }}{% if token %}?t={{ token }}{% endif %}" alt="{{ 'support.screenshot'|trans }}" loading="lazy"></a>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+
+        <form method="post" action="{{ base }}/reply" enctype="multipart/form-data" class="card pad">
+            {{ ui.hidden() }}
+            <label class="label" for="r-body">{{ (ticket.status == 'CLOSED' ? 'support.reopen' : 'support.reply')|trans }}</label>
+            <textarea class="input" id="r-body" name="body" rows="4" required minlength="2" maxlength="5000"></textarea>
+            <div class="row between mt-3"><input name="file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="{{ 'support.screenshot'|trans }}" class="small"><button class="btn btn-lime">{{ 'support.send'|trans }}</button></div>
+        </form>
+
+        {% if ticket.status != 'CLOSED' %}
+            <form method="post" action="{{ base }}/close">{{ ui.hidden() }}<button class="btn btn-ghost btn-sm">✓ {{ 'support.solved'|trans }}</button></form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
